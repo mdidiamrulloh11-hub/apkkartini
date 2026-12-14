@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rumah Kartini — KKG R.A. Kartini Kecamatan Bumiayu</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    .header-flex {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px;
+    }
+    .badge {
+      display: inline-block; background: rgba(255,255,255,.16);
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; margin-bottom: 4px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; margin-top: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    h2 { font-size: 18px; margin-bottom: 10px; color: var(--primary-dark); }
+    h3 { font-size: 15px; margin-bottom: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 8px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 14px; background: #fff;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    button {
+      background: var(--primary); color: #fff; border: none;
+      padding: 9px 14px; border-radius: 8px; font-size: 14px;
+      font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: var(--primary-dark); }
+    button.secondary { background: #e2e8f0; color: var(--text); }
+    button.secondary:hover { background: #cbd5e1; }
+    button.danger { background: var(--danger); }
+    .row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tab-btn { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .alert {
+      padding: 10px 14px; border-radius: 8px; margin-top: 12px;
+      font-size: 14px; display: none;
+    }
+    .alert.show { display: block; }
+    .alert.ok { background: #dcfce7; color: var(--success); border: 1px solid #86efac; }
+    .alert.err { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f8fafc; }
+    .hidden { display: none !important; }
+    .small { font-size: 12px; color: var(--muted); }
+    .menu-item {
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; background: #f8fafc;
+    }
+    a.link-btn {
+      display: inline-block; margin-top: 6px; color: var(--primary);
+      font-weight: 600; text-decoration: none; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-flex">
+      <div>
+        <span class="badge">Portal Terintegrasi</span>
+        <h1 id="portalTitle">Rumah Kartini</h1>
+        <div class="small" style="color:#e2e8f0" id="portalSub">KKG R.A. Kartini Kecamatan Bumiayu</div>
+      </div>
+      <div id="userBar" class="hidden" style="text-align:right">
+        <div id="userInfo" style="font-weight:700"></div>
+        <div class="small" style="color:#e2e8f0" id="userRoleInfo"></div>
+        <button class="secondary" style="margin-top:6px;padding:6px 10px;font-size:12px" onclick="logoutUser()">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="alertBox" class="alert"></div>
+
+    <!-- Pengaturan URL Backend -->
+    <div class="card">
+      <h3>Koneksi Backend Apps Script</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/XXXX/exec" style="flex:1;min-width:240px" />
+        <button onclick="saveApiUrl()">Simpan URL</button>
+        <button class="secondary" onclick="testConnection()">Tes Koneksi</button>
+      </div>
+      <div class="small" style="margin-top:6px">
+        Pastikan deploy Apps Script menggunakan <b>Execute as: Me</b> dan <b>Who has access: Anyone</b>.
+      </div>
+    </div>
+
+    <!-- Bagian Auth (Login / Daftar) -->
+    <div id="authSection" class="card">
+      <div class="row-btns" style="margin-top:0;margin-bottom:12px">
+        <button id="btnShowLogin" onclick="switchAuth('login')">Masuk</button>
+        <button id="btnShowRegister" class="secondary" onclick="switchAuth('register')">Daftar Akun Baru</button>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <h2>Masuk ke Rumah Kartini</h2>
+        <label>Nama Lengkap</label>
+        <input type="text" id="loginNama" required placeholder="Contoh: M. Didi Amrulloh, S.Pd." />
+        <label>Password Pribadi</label>
+        <input type="password" id="loginPass" required placeholder="Masukkan password" />
+        <div class="row-btns">
+          <button type="submit">Masuk</button>
+          <button type="button" class="secondary" onclick="openWaReset()">Lupa Password (WA)</button>
+        </div>
+      </form>
+
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <h2>Daftar Akun Anggota / Pengurus</h2>
+        <div class="grid-2">
+          <div>
+            <label>Nama Lengkap</label>
+            <input type="text" id="regNama" required />
+            <label>Jabatan / Role</label>
+            <select id="regJabatan">
+              <option value="Guru">Guru</option>
+              <option value="Kepala Sekolah">Kepala Sekolah</option>
+              <option value="Pengawas">Pengawas</option>
+              <option value="Super Admin">Super Admin</option>
+            </select>
+            <label>Asal Sekolah / Instansi</label>
+            <input type="text" id="regInstansi" required />
+            <label>Kode Akses</label>
+            <input type="text" id="regKode" required placeholder="Masukkan kode akses sesuai role" />
+          </div>
+          <div>
+            <label>NIP (Opsional)</label>
+            <input type="text" id="regNip" />
+            <label>No. WhatsApp (Opsional)</label>
+            <input type="text" id="regWa" />
+            <label>Password Pribadi</label>
+            <input type="password" id="regPass" required />
+          </div>
+        </div>
+        <div class="row-btns">
+          <button type="submit">Daftar Sekarang</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Bagian Aplikasi Setelah Login -->
+    <div id="appSection" class="hidden">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="beranda" onclick="showTab('beranda')">Beranda & Lentera Kartini</button>
+        <button class="tab-btn" data-tab="kegiatan" onclick="showTab('kegiatan')">Kegiatan & Presensi</button>
+        <button class="tab-btn" data-tab="karya" onclick="showTab('karya')">Kumpulan Karya</button>
+        <button class="tab-btn" data-tab="info" onclick="showTab('info')">Informasi & Undangan</button>
+        <button class="tab-btn" data-tab="keuangan" onclick="showTab('keuangan')">Keuangan & Tabungan</button>
+        <button class="tab-btn" data-tab="profil" onclick="showTab('profil')">Profil & KTA</button>
+      </div>
+
+      <!-- Tab Beranda -->
+      <div id="tab-beranda" class="card tab-panel">
+        <h2>Selamat Datang di Rumah Kartini</h2>
+        <p id="lenteraDesc" class="small" style="margin-bottom:12px"></p>
+        <a id="lenteraLink" class="link-btn" href="#" target="_blank" rel="noopener">Buka Lentera Kartini →</a>
+        <h3 style="margin-top:16px">Menu Aplikasi Eksternal</h3>
+        <div id="extMenuList" class="grid-3" style="margin-top:8px"></div>
+      </div>
+
+      <!-- Tab Kegiatan & Presensi -->
+      <div id="tab-kegiatan" class="card tab-panel hidden">
+        <h2>Jadwal Kegiatan & Presensi KKG</h2>
+        <div class="row-btns">
+          <button onclick="loadKegiatan()">Muat Ulang Kegiatan</button>
+        </div>
+        <div id="kegiatanList" style="margin-top:12px"></div>
+
+        <hr style="margin:18px 0;border:none;border-top:1px solid var(--border)" />
+        <h3>Kirim Presensi Kehadiran / Izin</h3>
+        <form onsubmit="handlePresensi(event)">
+          <label>Pilih Kegiatan</label>
+          <select id="presensiKegSelect" required></select>
+          <label>Jenis Presensi</label>
+          <select id="presensiJenis" onchange="toggleIzinFields()">
+            <option value="HADIR">Hadir (GPS)</option>
+            <option value="IZIN">Izin / Tugas Dinas</option>
+          </select>
+          <div id="izinFields" class="hidden">
+            <label>Keterangan Izin</label>
+            <input type="text" id="presensiKetIzin" placeholder="Contoh: Tugas dinas kedinasan" />
+            <label>Tautan Surat / Bukti (Opsional)</label>
+            <input type="url" id="presensiBukti" placeholder="https://..." />
+          </div>
+          <div class="row-btns">
+            <button type="submit">Kirim Presensi</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab Karya -->
+      <div id="tab-karya" class="card tab-panel hidden">
+        <h2>Kumpulan Karya KKG</h2>
+        <form onsubmit="handleSimpanKarya(event)">
+          <div class="grid-2">
+            <div>
+              <label>Judul Karya</label>
+              <input type="text" id="karyaJudul" required />
+              <label>Kategori</label>
+              <select id="karyaKategori" onchange="toggleCustomKategori()">
+                <option value="Modul Ajar">Modul Ajar</option>
+                <option value="Media Pembelajaran">Media Pembelajaran</option>
+                <option value="Artikel / Best Practice">Artikel / Best Practice</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <div id="karyaKategoriCustomWrap" class="hidden">
+                <label>Kategori Kustom</label>
+                <input type="text" id="karyaKategoriCustom" placeholder="Tulis kategori..." />
+              </div>
+            </div>
+            <div>
+              <label>Tautan Karya (Google Drive / Link)</label>
+              <input type="url" id="karyaLink" required placeholder="https://..." />
+              <label>Deskripsi</label>
+              <textarea id="karyaDeskripsi"></textarea>
+            </div>
+          </div>
+          <div class="row-btns">
+            <button type="submit">Publikasikan Karya</button>
+            <button type="button" class="secondary" onclick="loadKarya()">Muat Ulang Karya</button>
+          </div>
+        </form>
+        <div id="karyaList" style="margin-top:16px"></div>
+      </div>
+
+      <!-- Tab Informasi & Undangan -->
+      <div id="tab-info" class="card tab-panel hidden">
+        <h2>Informasi & Undangan KKG</h2>
+        <div class="row-btns">
+          <button onclick="loadNotifikasi()">Muat Informasi</button>
+          <button class="secondary" onclick="markAllRead()">Tandai Semua Dibaca</button>
+        </div>
+        <div id="notifList" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Tab Keuangan & Tabungan -->
+      <div id="tab-keuangan" class="card tab-panel hidden">
+        <h2>Ringkasan Keuangan & Tabungan KKG</h2>
+        <div class="row-btns">
+          <button onclick="loadKeuanganTabungan()">Muat Data Keuangan & Tabungan</button>
+        </div>
+        <div id="keuanganSummary" class="grid-3" style="margin-top:12px"></div>
+        <div id="keuanganTableWrap" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Tab Profil & KTA -->
+      <div id="tab-profil" class="card tab-panel hidden">
+        <h2>Profil Anggota & Kartu Tanda Anggota (KTA)</h2>
+        <div id="ktaCard" class="menu-item" style="margin-bottom:14px"></div>
+        <form onsubmit="handleUpdateProfil(event)">
+          <div class="grid-2">
+            <div>
+              <label>Nama Lengkap Baru</label>
+              <input type="text" id="profNama" required />
+              <label>Asal Sekolah / Instansi</label>
+              <input type="text" id="profInstansi" required />
+              <label>NIP</label>
+              <input type="text" id="profNip" />
+            </div>
+            <div>
+              <label>No. WhatsApp</label>
+              <input type="text" id="profWa" />
+              <label>Password Saat Ini (Wajib)</label>
+              <input type="password" id="profPassLama" required />
+              <label>Password Baru (Kosongkan jika tidak diubah)</label>
+              <input type="password" id="profPassBaru" />
+            </div>
+          </div>
+          <div class="row-btns">
+            <button type="submit">Simpan Perubahan Profil</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // GANTI URL DI BAWAH INI DENGAN WEB APP URL (/exec) DARI APPS SCRIPT ANDA
+    const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec';
+
+    let state = {
+      apiUrl: localStorage.getItem('rk_api_url') || DEFAULT_WEB_APP_URL,
+      user: JSON.parse(localStorage.getItem('rk_user') || 'null'),
+      portalConfig: null,
+      kegiatan: []
+    };
+
+    document.getElementById('apiUrlInput').value = state.apiUrl;
+
+    function showAlert(msg, type = 'ok') {
+      const box = document.getElementById('alertBox');
+      box.textContent = msg;
+      box.className = 'alert show ' + type;
+    }
+
+    function saveApiUrl() {
+      const val = document.getElementById('apiUrlInput').value.trim();
+      if (!val) return showAlert('URL Web App tidak boleh kosong.', 'err');
+      state.apiUrl = val;
+      localStorage.setItem('rk_api_url', val);
+      showAlert('URL Web App berhasil disimpan.');
+      loadPortalConfig();
+    }
+
+    async function callApi(action, payload = {}) {
+      if (!state.apiUrl || state.apiUrl.includes('GANTI_DENGAN_ID_DEPLOYMENT_ANDA')) {
+        throw new Error('Silakan isi Web App URL Apps Script (/exec) terlebih dahulu.');
+      }
+      const res = await fetch(state.apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...payload })
+      });
+      const data = await res.json();
+      if (!res.ok || data.status === 'error') {
+        throw new Error(data.message || 'Permintaan gagal diproses.');
+      }
+      return data;
+    }
+
+    async function testConnection() {
+      try {
+        const res = await callApi('ambilKonfigurasiPortal');
+        state.portalConfig = res;
+        applyPortalConfig(res);
+        showAlert('Koneksi ke Backend Rumah Kartini berhasil!');
+      } catch (err) {
+        showAlert(err.message, 'err');
+      }
+    }
+
+    async function loadPortalConfig() {
+      try {
+        const res = await callApi('ambilKonfigurasiPortal');
+        state.portalConfig = res;
+        applyPortalConfig(res);
+      } catch (_) {}
+    }
+
+    function applyPortalConfig(res) {
+      if (!res || !res.portal) return;
+      document.getElementById('portalTitle').textContent = res.portal.namaRumah || 'Rumah Kartini';
+      document.getElementById('portalSub').textContent = res.portal.namaKkg || 'KKG R.A. Kartini Kecamatan Bumiayu';
+      document.getElementById('lenteraDesc').textContent = res.portal.aplikasiUtama?.deskripsi || '';
+      const linkEl = document.getElementById('lenteraLink');
+      linkEl.href = res.portal.aplikasiUtama?.url || '#';
+      linkEl.textContent = 'Buka ' + (res.portal.aplikasiUtama?.nama || 'Lentera Kartini') + ' →';
+
+      const extWrap = document.getElementById('extMenuList');
+      extWrap.innerHTML = '';
+      (res.menuEksternal || []).filter(m => m.aktif).forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'menu-item';
+        div.style.background = m.warna || '#f8fafc';
+        div.innerHTML = `<strong>${m.ikon} ${escapeHtml(m.judul)}</strong><p class="small">${escapeHtml(m.deskripsi)}</p><a class="link-btn" href="${escapeHtml(m.url)}" target="_blank" rel="noopener">Buka →</a>`;
+        extWrap.appendChild(div);
+      });
+    }
+
+    function openWaReset() {
+      const wa = state.portalConfig?.portal?.waLupaPassword || '085877507497';
+      const cleanWa = wa.replace(/\D/g, '').replace(/^0/, '62');
+      window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent('Halo Admin Rumah Kartini, saya lupa password akun saya.')}`, '_blank');
+    }
+
+    function switchAuth(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+      document.getElementById('btnShowLogin').className = isLogin ? '' : 'secondary';
+      document.getElementById('btnShowRegister').className = isLogin ? 'secondary' : '';
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      try {
+        const nama = document.getElementById('loginNama').value.trim();
+        const pass = document.getElementById('loginPass').value;
+        const res = await callApi('prosesLogin', { nama, pass });
+        setSession(res);
+        showAlert('Berhasil masuk sebagai ' + res.nama);
+      } catch (err) {
+        showAlert(err.message, 'err');
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      try {
+        const res = await callApi('prosesDaftar', {
+          nama: document.getElementById('regNama').value.trim(),
+          jabatan: document.getElementById('regJabatan').value,
+          instansi: document.getElementById('regInstansi').value.trim(),
+          kode: document.getElementById('regKode').value.trim(),
+          nip: document.getElementById('regNip').value.trim(),
+          noWa: document.getElementById('regWa').value.trim(),
+          pass: document.getElementById('regPass').value
+        });
+        setSession(res);
+        showAlert('Pendaftaran berhasil! Selamat datang, ' + res.nama);
+      } catch (err) {
+        showAlert(err.message, 'err');
+      }
+    }
+
+    function setSession(userData) {
+      state.user = userData;
+      localStorage.setItem('rk_user', JSON.stringify(userData));
+      renderAuthState();
+      loadPortalConfig();
+      loadKegiatan();
+      fillProfileForm();
+    }
+
+    function logoutUser() {
+      state.user = null;
+      localStorage.removeItem('rk_user');
+      renderAuthState();
+    }
+
+    function renderAuthState() {
+      const loggedIn = !!state.user;
+      document.getElementById('authSection').classList.toggle('hidden', loggedIn);
+      document.getElementById('appSection').classList.toggle('hidden', !loggedIn);
+      document.getElementById('userBar').classList.toggle('hidden', !loggedIn);
+      if (loggedIn) {
+        document.getElementById('userInfo').textContent = state.user.nama;
+        document.getElementById('userRoleInfo').textContent = `${state.user.role} • ${state.user.instansi}`;
+      }
+    }
+
+    function showTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      if (tabName === 'kegiatan') loadKegiatan();
+      if (tabName === 'karya') loadKarya();
+      if (tabName === 'info') loadNotifikasi();
+      if (tabName === 'keuangan') loadKeuanganTabungan();
+      if (tabName === 'profil') fillProfileForm();
+    }
+
+    async function loadKegiatan() {
+      try {
+        const res = await callApi('ambilDaftarKegiatan', { nama: state.user?.nama || '' });
+        state.kegiatan = res.kegiatan || [];
+        const select = document.getElementById('presensiKegSelect');
+        select.innerHTML = '';
+        const listEl = document.getElementById('kegiatanList');
+        listEl.innerHTML = '';
+
+        if (!state.kegiatan.length) {
+          listEl.innerHTML = '<p class="small">Belum ada jadwal kegiatan.</p>';
+          return;
+        }
+
+        const tbl = document.createElement('table');
+        tbl.innerHTML = '<thead><tr><th>Kegiatan</th><th>Tanggal</th><th>Lokasi</th><th>Presensi</th><th>Notula</th></tr></thead><tbody></tbody>';
+        const tbody = tbl.querySelector('tbody');
+
+        state.kegiatan.forEach(k => {
+          const opt = document.createElement('option');
+          opt.value = k.id;
+          opt.textContent = `${k.namaKegiatan} (${k.tanggalTampil}) — ${k.statusPresensi}`;
+          select.appendChild(opt);
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td><strong>${escapeHtml(k.namaKegiatan)}</strong></td><td>${escapeHtml(k.tanggalTampil)} ${escapeHtml(k.waktuMulai)}</td><td>${escapeHtml(k.lokasi)}</td><td>${escapeHtml(k.statusPresensi)} (${k.jumlahPeserta})</td><td>${escapeHtml(k.notula || '-')}</td>`;
+          tbody.appendChild(tr);
+        });
+        listEl.appendChild(tbl);
+      } catch (err) {
+        showAlert(err.message, 'err');
+      }
+    }
+
+    function toggleIzinFields() {
+      const isIzin = document.getElementById('presensiJenis').value === 'IZIN';
+      document.getElementById('izinFields').classList.toggle('hidden', !isIzin);
+    }
+
+    async function handlePresensi(e) {
+      e.preventDefault();
+      try {
+        const jenis = document.getElementById('presensiJenis').value;
+        const payload = {
+          idKegiatan: document.getElementById('presensiKegSelect').value,
+          nama: state.user.nama,
+          nip: state.user.nip || '-',
+          jabatan: state.user.role || 'Guru',
+          instansi: state.user.instansi || '-',
+          jenisPresensi: jenis,
+          verifikasi: 'Web App'
+        };
+
+        if (jenis === 'IZIN') {
+          payload.keteranganIzin = document.getElementById('presensiKetIzin').value;
+          payload.tautanBukti = document.getElementById('presensiBukti').value;
+        } else {
+          const pos = await getCurrentPositionPromise();
+          payload.lat = pos.coords.latitude;
+          payload.lng = pos.coords.longitude;
+        }
+
+        const res = await callApi('kirimPresensiKegiatan', payload);
+        showAlert(res.message);
+        loadKegiatan();
+      } catch (err) {
+        showAlert(err.message, 'err');
+      }
+    }
+
+    function getCurrentPositionPromise() {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) return reject(new Error('Browser tidak mendukung GPS/Geolocation.'));
+        navigator.geolocation.getCurrentPosition(resolve, () => reject(new Error('Gagal mengambil lokasi GPS. Izinkan akses lokasi di browser.')));
+      });
+    }
+
+    function toggleCustomKategori() {
+      const isOther = document.getElementById('karyaKategori').value === 'Lainnya';
+      document.getElementById('karyaKategoriCustomWrap').classList.toggle('hidden', !isOther);
+    }
+
+    async function handleSimpanKarya(e) {
+      e.preventDefault();
+      try {
+        const res = await callApi('simpanKaryaKKG', {
+          nama: state.user.nama,
+          jabatan: state.user.role,
+          instansi: state.user.instansi,
+          judul: document.getElementById('karyaJudul').value.trim(),
+          kategori: document.getElementById('karyaKategori').value,
+          kategoriCustom: document.getElementById('karyaKategoriCustom').value.trim(),
+          linkManual: document.getElementById('karyaLink').value.trim(),
+          deskripsi: document.getElementById('karyaDeskripsi').value.trim()
+        });
+        showAlert(res.message);
+        e.target.reset();
+        loadKarya();
+      } catch (err) {
+        showAlert(err.message, 'err');
+      }
+    }
+
+    async function loadKarya() {
+      try {
+        const res = await callApi('ambilDaftarKarya', { nama: state.user?.nama || '' });
+        const el = document.getElementById('karyaList');
+        const list = res.karya || [];
+        if (!list.length) return (el.innerHTML = '<p class="small">Belum ada karya terunggah.</p>');
+        el.innerHTML = list.map(item => `
+          <div class="menu-item" style="margin-bottom:10px">
+            <strong>${escapeHtml(item.judul)}</strong> <span class="small">(${escapeHtml(item.kategori)} • ${escapeHtml(item.pembuat)})</span>
+            <p class="small">${escapeHtml(item.deskripsi)}</p>
+            ${item.tautan ? `<a class="link-btn" href="${escapeHtml(item.tautan)}" target="_blank" rel="noopener">Buka / Unduh Karya →</a>` : ''}
+          </div>
+        `).join('');
+      } catch (err) {
+        showAlert(err.message, 'err');
+      }
+    }
+
+    async function loadNotifikasi() {
+      try {
+        const res = await callApi('ambilNotifikasiKKG', { nama: state.user?.nama || '' });
+        const el = document.getElementById('notifList');
+        const list = res.notifikasi || [];
+        if (!list.length) return (el.innerHTML = '<p class="small">Belum ada informasi atau undangan.</p>');
+        el.innerHTML = list.map(n => `
+          <div class="menu-item" style="margin-bottom:10px">
+            <strong>${n.unread ? '🔔 ' : ''}${escapeHtml(n.judul)}</strong> <span class="small">[${escapeHtml(n.kategori)} • ${escapeHtml(n.waktu)}]</span>
+            <p style="margin-top:4px;font-size:14px">${escapeHtml(n.pesan)}</p>
+            <div class="small">Tanggal: ${escapeHtml(n.tanggalKegiatan)} | Lokasi: ${escapeHtml(n.lokasi)}</div>
+            ${n.tautanPdf ? `<a class="link-btn" href="${escapeHtml(n.tautanPdf)}" target="_blank" rel="noopener">Lihat Lampiran PDF →</a>` : ''}
+          </div>
+        `).join('');
+      } catch (err) {
+        showAlert(err.message, 'err');
+      }
+    }
+
+    async function markAllRead() {
+      try {
+        await callApi('tandaiSemuaNotifDibaca', { nama: state.user.nama });
+        showAlert('Semua notifikasi ditandai sudah dibaca.');
+        loadNotifikasi();
+      } catch (err) {
+        showAlert(err.message, 'err');
+      }
+    }
+
+    async function loadKeuanganTabungan() {
+      try {
+        const [kas, tab] = await Promise.all([
+          callApi('ambilLaporanKeuangan', { nama: state.user?.nama || '' }),
+          callApi('ambilLaporanTabungan', { nama: state.user?.nama || '' })
+        ]);
+        const fmt = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+        document.getElementById('keuanganSummary').innerHTML = `
+          <div class="menu-item"><div class="small">Total Debet Kas</div><strong>${fmt(kas.totalDebet)}</strong></div>
+          <div class="menu-item"><div class="small">Total Kredit Kas</div><strong>${fmt(kas.totalKredit)}</strong></div>
+          <div class="menu-item"><div class="small">Sisa Kas / Total Tabungan</div><strong>${fmt(kas.sisaKas)} / ${fmt(tab.totalTabungan)}</strong></div>
+        `;
+        const rows = (kas.transaksi || []).slice(0, 15).map(t =>
+          `<tr><td>${escapeHtml(t.tanggal)}</td><td>${escapeHtml(t.uraian)}</td><td>${escapeHtml(t.jenis)}</td><td>${fmt(t.nominal)}</td><td>${escapeHtml(t.statusAudit)}</td></tr>`
+        ).join('');
+        document.getElementById('keuanganTableWrap').innerHTML = `
+          <table><thead><tr><th>Tanggal</th><th>Uraian</th><th>Jenis</th><th>Nominal</th><th>Status</th></tr></thead><tbody>${rows || '<tr><td colspan="5">Belum ada transaksi</td></tr>'}</tbody></table>
+        `;
+      } catch (err) {
+        showAlert(err.message, 'err');
+      }
+    }
+
+    function fillProfileForm() {
+      if (!state.user) return;
+      document.getElementById('profNama').value = state.user.nama || '';
+      document.getElementById('profInstansi').value = state.user.instansi || '';
+      document.getElementById('profNip').value = state.user.nip || '';
+      document.getElementById('profWa').value = state.user.noWa || '';
+      document.getElementById('ktaCard').innerHTML = `
+        <strong>Kartu Tanda Anggota — KKG R.A. Kartini Kecamatan Bumiayu</strong><br/>
+        Nama: <strong>${escapeHtml(state.user.nama)}</strong><br/>
+        Jabatan: ${escapeHtml(state.user.role)} | NIP: ${escapeHtml(state.user.nip || '-')}<br/>
+        Instansi: ${escapeHtml(state.user.instansi)} | No. WA: ${escapeHtml(state.user.noWa || '-')}
+      `;
+    }
+
+    async function handleUpdateProfil(e) {
+      e.preventDefault();
+      try {
+        const res = await callApi('prosesUbahAkun', {
+          namaLama: state.user.nama,
+          namaBaru: document.getElementById('profNama').value.trim(),
+          instansiBaru: document.getElementById('profInstansi').value.trim(),
+          nipBaru: document.getElementById('profNip').value.trim(),
+          noWaBaru: document.getElementById('profWa').value.trim(),
+          passLama: document.getElementById('profPassLama').value,
+          passBaru: document.getElementById('profPassBaru').value
+        });
+        const updated = {
+          ...state.user,
+          nama: res.nama,
+          instansi: res.instansi,
+          nip: res.nip,
+          noWa: res.noWa,
+          menuTerkelola: res.menuTerkelola
+        };
+        setSession(updated);
+        document.getElementById('profPassLama').value = '';
+        document.getElementById('profPassBaru').value = '';
+        showAlert(res.message);
+      } catch (err) {
+        showAlert(err.message, 'err');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    renderAuthState();
+    loadPortalConfig();
+    if (state.user) {
+      loadKegiatan();
+      fillProfileForm();
+    }
+  </script>
+</body>
+</html>
