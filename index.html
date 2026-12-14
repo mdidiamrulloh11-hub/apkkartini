@@ -28,53 +28,49 @@
 
   <!-- HERO / TAMPILAN AWAL -->
   <header class="pt-5 pb-3 px-4 no-print">
-    <div class="max-w-3xl mx-auto space-y-3">
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 text-white shadow-lg px-6 py-8 text-center">
+    <div class="max-w-xl mx-auto space-y-3">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 text-white shadow-lg px-6 py-7 text-center">
         <div class="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full bg-blue-500/20"></div>
         <div class="pointer-events-none absolute -bottom-16 -left-12 w-52 h-52 rounded-full bg-indigo-400/15"></div>
 
-        <div class="relative flex justify-end mb-2">
+        <div class="relative flex justify-end mb-1">
           <button type="button" id="soundToggleBtn" onclick="toggleSoundMode()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-950/50 hover:bg-blue-950/70 border border-white/15 text-xs font-semibold text-blue-50 transition">
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-950/50 hover:bg-blue-950/70 border border-white/15 text-[11px] font-semibold text-blue-50 transition">
             <span id="soundToggleIcon">🔔</span>
             <span id="soundToggleLabel">Suara Aktif</span>
           </button>
         </div>
 
-        <div class="relative mx-auto w-20 h-20 rounded-2xl bg-white shadow-md flex items-center justify-center overflow-hidden">
+        <div class="relative mx-auto w-16 h-16 rounded-2xl bg-white shadow-md flex items-center justify-center overflow-hidden">
           <img id="kartiniLogoImg" src="" alt="Logo Kartini" class="hidden w-full h-full object-contain p-1" />
           <div id="kartiniLogoFallback" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-50 to-orange-100">
-            <svg class="w-11 h-11 text-orange-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg class="w-9 h-9 text-orange-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 3L2 10h3v10h6v-6h2v6h6V10h3L12 3zm0 2.5L18.5 10H17v8h-2v-6H9v6H7v-8H5.5L12 5.5z" />
             </svg>
           </div>
         </div>
 
-        <h1 class="relative mt-4 text-3xl sm:text-4xl font-black tracking-wide uppercase">
+        <h1 class="relative mt-3 text-2xl sm:text-3xl font-black tracking-wide uppercase">
           RUMAH KARTINI
         </h1>
-        <p class="relative mt-1 text-sm sm:text-base font-medium text-blue-100">
+        <p class="relative mt-1 text-xs sm:text-sm font-medium text-blue-100">
           Pusat Informasi, Edukasi, Inovasi, dan Transparansi
         </p>
 
-        <div class="relative mt-4 inline-block px-5 py-1.5 rounded-full bg-blue-950/45 border border-white/20">
-          <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-white">
-            KKG R.A. KARTINI SEKBIN 1
+        <div class="relative mt-3 inline-block px-4 py-1 rounded-full bg-blue-950/45 border border-white/20">
+          <p class="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white">
+            KKG R.A. KARTINI SEKBIN 1 • KEC. BUMIAYU
           </p>
         </div>
-
-        <p class="relative mt-2.5 text-sm font-medium text-blue-100">
-          Kecamatan Bumiayu
-        </p>
       </div>
 
       <!-- PILL INFO + TEKS BERJALAN -->
       <div class="rounded-2xl bg-emerald-50/90 border border-emerald-200/80 shadow-sm px-3 py-2 flex items-center gap-3 overflow-hidden">
-        <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold tracking-wide uppercase">
+        <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold tracking-wide uppercase">
           <span>📢</span>
           <span>INFO</span>
         </span>
-        <div class="flex-1 overflow-hidden text-xs sm:text-sm font-semibold text-emerald-950">
+        <div class="flex-1 overflow-hidden text-xs font-semibold text-emerald-950">
           <div id="marqueeText" class="animate-marquee whitespace-nowrap">
             Selamat datang di Rumah Kartini — Mewujudkan pembelajaran kreatif, kolaboratif, dan inovatif bersama KKG R.A. Kartini Sekbin 1, Kecamatan Bumiayu.
           </div>
@@ -84,10 +80,10 @@
   </header>
 
   <!-- MAIN CONTAINER -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-4 space-y-6">
+  <main class="flex-1 max-w-xl w-full mx-auto px-4 py-3 space-y-5">
 
     <!-- AUTH / LOGIN & REGISTER VIEW -->
-    <section id="authSection" class="max-w-xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+    <section id="authSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
       <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Akses Portal Rumah Kartini</h2>
@@ -213,207 +209,272 @@
     </section>
 
     <!-- DASHBOARD / PORTAL VIEW -->
-    <section id="portalSection" class="hidden space-y-6">
+    <section id="portalSection" class="hidden space-y-4">
 
-      <!-- USER BAR + LONCENG + UNDUH E-SERTIFIKAT + SIDIK JARI -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <p class="text-xs text-slate-500">Selamat datang,</p>
-            <h2 id="userDisplayName" class="text-xl font-extrabold text-slate-900">M. Didi Amrulloh, S.Pd.</h2>
-            <p id="userMetaInfo" class="text-xs text-slate-600 mt-0.5">@didi_super • Guru • SDN Bumiayu 05</p>
-            <div class="mt-2 flex flex-wrap items-center gap-2">
-              <span id="userRoleBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">
-                SUPER ADMIN
+      <!-- KARTU PROFIL & AKSI CEPAT -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs text-slate-500">Selamat Datang.</p>
+            <h2 id="userDisplayName" class="text-lg font-extrabold text-slate-900 leading-snug">M. Didi Amrulloh, S.Pd.</h2>
+            <p id="userMetaInfo" class="text-xs text-slate-600">KKG R.A. Kartini • SDN Bumiayu 05</p>
+
+            <div class="mt-2 flex flex-wrap items-center gap-1.5">
+              <span id="userRoleBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-amber-500 text-white">
+                🛡️ SUPER ADMIN
               </span>
-              <span id="userAdminScope" class="text-xs text-slate-500">Admin Semua Menu</span>
-              <span id="fingerprintStatusBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+              <span id="userAdminScope" class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900">
+                ⚡ Admin Semua Menu (13/13)
+              </span>
+              <span id="fingerprintStatusBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
                 Sidik Jari HP Belum Diaktifkan
               </span>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5 no-print">
-            <button type="button" onclick="enrollFingerprintForCurrentUser()"
-              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-semibold text-xs transition">
-              <span>🫆</span>
-              <span>Aktifkan Sidik Jari HP</span>
-            </button>
+          <div class="flex flex-col items-end gap-2 shrink-0 no-print">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openNotifModal()"
+                class="relative w-9 h-9 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-700 flex items-center justify-center transition"
+                title="Notifikasi & Undangan">
+                <span>🔔</span>
+                <span id="notifBadgeCount"
+                  class="hidden -top-1.5 -right-1.5 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold inline-flex items-center justify-center">
+                  0
+                </span>
+              </button>
+              <button type="button" onclick="handleLogout()"
+                class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition">
+                Keluar
+              </button>
+            </div>
 
-            <button type="button" onclick="openNotifModal()"
-              class="relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-semibold text-sm transition">
-              <span class="text-base">🔔</span>
-              <span>Notifikasi</span>
-              <span id="notifBadgeCount"
-                class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-rose-600 text-white text-xs font-bold inline-flex items-center justify-center">
-                0
-              </span>
-            </button>
-
-            <button type="button" onclick="handleLogout()"
-              class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition">
-              Keluar
+            <button type="button" onclick="openProfileModal()"
+              class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition">
+              ✏️ Ubah Nama & Pass
             </button>
           </div>
         </div>
 
-        <div id="certQuickBar"
-          class="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2">
-            <span id="certQuickDot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-            <span id="certQuickStatusText" class="text-slate-600 font-medium">
-              Unduh E-Sertifikat: Belum ada sertifikat kegiatan terbaru.
-            </span>
-          </div>
+        <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] no-print">
+          <button type="button" onclick="enrollFingerprintForCurrentUser()"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-semibold">
+            <span>🫆</span>
+            <span>Aktifkan Sidik Jari HP</span>
+          </button>
+
           <button type="button" id="certQuickActionBtn" onclick="openMenuView('sertifikat')"
-            class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition self-start sm:self-auto">
-            Unduh E-Sertifikat
+            class="px-3 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold">
+            🏅 <span id="certQuickStatusText">Unduh E-Sertifikat</span>
           </button>
         </div>
       </div>
 
-      <!-- PANEL KONTROL SUPER ADMIN / ADMIN -->
-      <div id="adminControlPanel" class="hidden bg-indigo-950 text-white rounded-2xl shadow-sm p-5 space-y-4 no-print">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-indigo-800 pb-3">
+      <!-- BANNER PANEL KONTROL SUPER ADMIN (HANYA UNTUK SUPER ADMIN) -->
+      <div id="superAdminBanner" onclick="toggleSuperAdminPanel()"
+        class="hidden cursor-pointer bg-amber-50/90 hover:bg-amber-100/80 border border-amber-300/80 rounded-2xl p-3.5 shadow-sm transition flex items-center gap-3.5 no-print">
+        <div class="w-11 h-11 rounded-xl bg-white border border-amber-200 flex items-center justify-center text-xl shrink-0 shadow-xs">
+          🛡️
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="text-sm font-extrabold text-slate-900">Panel Kontrol Super Admin</h3>
+          <p class="text-[11px] text-slate-600 leading-snug">
+            Atur admin tiap menu, jadikan anggota jadi admin, kirim undangan & PDF, laporan kegiatan & GPS
+          </p>
+        </div>
+        <span id="superAdminPanelChevron" class="text-xs font-bold text-amber-900">▼</span>
+      </div>
+
+      <!-- PANEL KONTROL SUPER ADMIN DETAIL (HANYA MUNCUL UNTUK SUPER ADMIN) -->
+      <div id="superAdminPanelBody" class="hidden bg-indigo-950 text-white rounded-2xl shadow-sm p-4 space-y-5 no-print">
+        <div class="flex items-center justify-between border-b border-indigo-800 pb-2.5">
           <div>
-            <h3 class="text-base font-bold text-white">Panel Kontrol Super Admin & Admin</h3>
-            <p class="text-xs text-indigo-200">
-              Atur lokasi GPS & buka/tutup presensi, teks berjalan, undangan PDF & sertifikat, laporan kegiatan & kas, serta social media.
-            </p>
+            <h4 class="text-sm font-extrabold text-white">Pengaturan Utama Super Admin</h4>
+            <p class="text-[11px] text-indigo-200">Hanya muncul pada Super Admin • Admin hanya mengelola menu yang ditunjuk</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="toggleDemoSuperAdmin()"
-              class="px-3 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-xs font-semibold border border-indigo-600">
-              Demo Super Admin
-            </button>
-            <button type="button" onclick="fillDemoData()"
-              class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">
-              Isi Otomatis Demo
-            </button>
-          </div>
+          <button type="button" onclick="fillDemoData()"
+            class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-bold">
+            Isi Demo
+          </button>
         </div>
 
-        <form id="settingsForm" onsubmit="handleSaveSettings(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div class="md:col-span-3">
+        <!-- 1. JADIKAN ANGGOTA MENJADI ADMIN -->
+        <div class="bg-indigo-900/60 border border-indigo-800 rounded-xl p-3.5 space-y-2.5 text-xs">
+          <h5 class="font-bold text-amber-300">1. Jadikan Anggota Menjadi Admin / Kelola Role Anggota</h5>
+          <div id="memberRoleList" class="space-y-2 max-h-48 overflow-y-auto"></div>
+        </div>
+
+        <!-- 2. TUNJUK ADMIN TIAP MENU -->
+        <form onsubmit="handleAssignMenuAdminSubmit(event)" class="bg-indigo-900/60 border border-indigo-800 rounded-xl p-3.5 space-y-2.5 text-xs">
+          <h5 class="font-bold text-amber-300">2. Tunjuk Admin Penanggung Jawab Tiap Menu</h5>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-indigo-200 mb-1">Pilih Menu</label>
+              <select id="assignMenuSelect" class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white"></select>
+            </div>
+            <div>
+              <label class="block text-indigo-200 mb-1">Pilih Anggota / Admin</label>
+              <select id="assignAdminUserSelect" class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white"></select>
+            </div>
+          </div>
+          <button type="submit"
+            class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">
+            Simpan Penunjukan Admin Menu
+          </button>
+        </form>
+
+        <!-- 3. PENGATURAN SISTEM, GPS & TEKS BERJALAN -->
+        <form id="settingsForm" onsubmit="handleSaveSettings(event)" class="space-y-3 text-xs">
+          <h5 class="font-bold text-amber-300">3. Teks Berjalan, Status Presensi & Lokasi GPS</h5>
+          <div>
             <label class="block text-indigo-200 font-semibold mb-1">Teks Berjalan (Marquee)</label>
             <input id="cfgMarquee" type="text"
-              class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          </div>
-          <div>
-            <label class="block text-indigo-200 font-semibold mb-1">Status Presensi</label>
-            <select id="cfgPresensiOpen" class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white">
-              <option value="true">DIBUKA</option>
-              <option value="false">DITUTUP</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-indigo-200 font-semibold mb-1">Latitude GPS Kegiatan</label>
-            <input id="cfgGpsLat" type="text"
               class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
           </div>
-          <div>
-            <label class="block text-indigo-200 font-semibold mb-1">Longitude GPS Kegiatan</label>
-            <input id="cfgGpsLng" type="text"
-              class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-indigo-200 font-semibold mb-1">Status Presensi</label>
+              <select id="cfgPresensiOpen" class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white">
+                <option value="true">DIBUKA</option>
+                <option value="false">DITUTUP</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-indigo-200 font-semibold mb-1">Radius GPS (Meter)</label>
+              <input id="cfgGpsRadius" type="number"
+                class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
+            </div>
+            <div>
+              <label class="block text-indigo-200 font-semibold mb-1">Latitude GPS</label>
+              <input id="cfgGpsLat" type="text"
+                class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
+            </div>
+            <div>
+              <label class="block text-indigo-200 font-semibold mb-1">Longitude GPS</label>
+              <input id="cfgGpsLng" type="text"
+                class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
+            </div>
           </div>
-          <div>
-            <label class="block text-indigo-200 font-semibold mb-1">Radius GPS (Meter)</label>
-            <input id="cfgGpsRadius" type="number"
-              class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
-          </div>
-          <div class="md:col-span-2 flex items-end justify-end">
-            <button type="submit"
-              class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
-              Simpan Pengaturan Sistem
-            </button>
-          </div>
+          <button type="submit"
+            class="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
+            Simpan Pengaturan Sistem
+          </button>
         </form>
       </div>
 
-      <!-- MENU GRID UTAMA -->
-      <div id="menuGridSection" class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-bold text-slate-900">Menu Utama Rumah Kartini</h3>
-          <span class="text-xs text-slate-500">KKG R.A. Kartini Sekbin 1</span>
-        </div>
+      <!-- DAFTAR LAYANAN APLIKASI (VERTIKAL PASTEL) -->
+      <div id="menuGridSection" class="space-y-2.5">
+        <h3 class="text-xs font-bold text-slate-700 px-1">Pilih Layanan Aplikasi:</h3>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <button type="button" onclick="openMenuView('sertifikat')"
-            class="text-left bg-white hover:bg-blue-50/60 border border-slate-200 rounded-2xl p-4 shadow-sm transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xl">🏅</span>
-              <span id="cardCertStatusTag" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                Sertifikat
-              </span>
-            </div>
-            <h4 class="font-bold text-slate-900 mt-2">Sertifikat Kegiatan KKG</h4>
-            <p class="text-xs text-slate-500 mt-1">Studio desain & penetapan peran (Admin/Super Admin) serta verifikasi & unduh sertifikat anggota.</p>
-          </button>
-
-          <button type="button" onclick="openNotifModal()"
-            class="text-left bg-white hover:bg-blue-50/60 border border-slate-200 rounded-2xl p-4 shadow-sm transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xl">📨</span>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
-                Undangan & Notif
-              </span>
-            </div>
-            <h4 class="font-bold text-slate-900 mt-2">Informasi & Undangan KKG</h4>
-            <p class="text-xs text-slate-500 mt-1">Siaran notifikasi WA & bunyi (Admin/Super Admin) serta unduh file PDF undangan untuk anggota.</p>
-          </button>
-
-          <button type="button" onclick="openMenuView('laporan_kegiatan')"
-            class="text-left bg-white hover:bg-blue-50/60 border border-slate-200 rounded-2xl p-4 shadow-sm transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xl">📂</span>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">
-                Arsip PDF
-              </span>
-            </div>
-            <h4 class="font-bold text-slate-900 mt-2">Laporan Kegiatan KKG</h4>
-            <p class="text-xs text-slate-500 mt-1">Folder tahun & laporan PDF per bulan untuk diunduh anggota; pengaturan oleh Admin/Super Admin.</p>
-          </button>
-
-          <button type="button" onclick="openMenuView('laporan_keuangan')"
-            class="text-left bg-white hover:bg-blue-50/60 border border-slate-200 rounded-2xl p-4 shadow-sm transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xl">💰</span>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                Kas KKG
-              </span>
-            </div>
-            <h4 class="font-bold text-slate-900 mt-2">Laporan Keuangan KKG</h4>
-            <p class="text-xs text-slate-500 mt-1">Total uang kas & sisa kas KKG untuk dilihat anggota; input & pengaturan oleh Admin/Super Admin.</p>
-          </button>
-
-          <button type="button" onclick="openMenuView('social_media')"
-            class="text-left bg-white hover:bg-blue-50/60 border border-slate-200 rounded-2xl p-4 shadow-sm transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xl">🌐</span>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">
-                4 Kanal Resmi
-              </span>
-            </div>
-            <h4 class="font-bold text-slate-900 mt-2">Social Media KKG</h4>
-            <p class="text-xs text-slate-500 mt-1">YouTube, TikTok, Instagram, dan FB — anggota melihat, Admin/Super Admin mengelola.</p>
-          </button>
-
-          <button type="button" onclick="openMenuView('presensi')"
-            class="text-left bg-white hover:bg-blue-50/60 border border-slate-200 rounded-2xl p-4 shadow-sm transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xl">📍</span>
-              <span id="presensiStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+        <!-- 1. Presensi Kehadiran KKG -->
+        <button type="button" onclick="openMenuView('presensi')"
+          class="w-full text-left bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200/90 rounded-2xl p-3.5 shadow-2xs transition flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-white/90 border border-emerald-200 flex items-center justify-center text-xl shrink-0">
+            👆
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-extrabold text-sm text-slate-900">Presensi Kehadiran KKG</h4>
+              <span id="presensiStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                 DIBUKA
               </span>
             </div>
-            <h4 class="font-bold text-slate-900 mt-2">Presensi Kehadiran KKG</h4>
-            <p class="text-xs text-slate-500 mt-1">Catat kehadiran kegiatan KKG sebagai dasar identitas & penetapan peran kegiatan.</p>
-          </button>
-        </div>
+            <p class="text-[11px] text-slate-600 mt-0.5">Verifikasi Sidik Jari HP & Lokasi GPS</p>
+          </div>
+        </button>
+
+        <!-- 2. Lentera Kartini -->
+        <button type="button" onclick="openMenuView('lentera_kartini')"
+          class="w-full text-left bg-sky-50/80 hover:bg-sky-100/80 border border-sky-200/90 rounded-2xl p-3.5 shadow-2xs transition flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-white/90 border border-sky-200 flex items-center justify-center text-xl shrink-0">
+            💡
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-extrabold text-sm text-slate-900">Lentera Kartini</h4>
+            <p class="text-[11px] text-slate-600 mt-0.5">Aplikasi utama Lentera Kartini</p>
+          </div>
+        </button>
+
+        <!-- 3. Sertifikat Kegiatan KKG -->
+        <button type="button" onclick="openMenuView('sertifikat')"
+          class="w-full text-left bg-amber-50/80 hover:bg-amber-100/80 border border-amber-200/90 rounded-2xl p-3.5 shadow-2xs transition flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-white/90 border border-amber-200 flex items-center justify-center text-xl shrink-0">
+            🏅
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-extrabold text-sm text-slate-900">Sertifikat Kegiatan KKG</h4>
+              <span id="cardCertStatusTag" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-600 border border-amber-200">
+                Sertifikat
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-0.5">Unduh & verifikasi e-Sertifikat kegiatan KKG</p>
+          </div>
+        </button>
+
+        <!-- 4. Kumpulan Karya KKG R.A. Kartini -->
+        <button type="button" onclick="openMenuView('karya')"
+          class="w-full text-left bg-purple-50/80 hover:bg-purple-100/80 border border-purple-200/90 rounded-2xl p-3.5 shadow-2xs transition flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-white/90 border border-purple-200 flex items-center justify-center text-xl shrink-0">
+            📚
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-extrabold text-sm text-slate-900">Kumpulan Karya KKG R.A. Kartini</h4>
+            <p class="text-[11px] text-slate-600 mt-0.5">Unggah & jelajahi Modul Ajar, RPP, Media, PTK & Praktik Baik</p>
+          </div>
+        </button>
+
+        <!-- 5. Social Media KKG R.A. Kartini -->
+        <button type="button" onclick="openMenuView('social_media')"
+          class="w-full text-left bg-rose-50/80 hover:bg-rose-100/80 border border-rose-200/90 rounded-2xl p-3.5 shadow-2xs transition flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-white/90 border border-rose-200 flex items-center justify-center text-xl shrink-0">
+            📱
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-extrabold text-sm text-slate-900">Social Media KKG R.A. Kartini</h4>
+            <p class="text-[11px] text-slate-600 mt-0.5">YouTube, Instagram, Facebook & TikTok resmi KKG</p>
+          </div>
+        </button>
+
+        <!-- 6. Laporan Keuangan KKG -->
+        <button type="button" onclick="openMenuView('laporan_keuangan')"
+          class="w-full text-left bg-teal-50/80 hover:bg-teal-100/80 border border-teal-200/90 rounded-2xl p-3.5 shadow-2xs transition flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-white/90 border border-teal-200 flex items-center justify-center text-xl shrink-0">
+            💰
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-extrabold text-sm text-slate-900">Laporan Keuangan KKG</h4>
+            <p class="text-[11px] text-slate-600 mt-0.5">Debet, kredit bulanan & sisa kas (edit Admin/Super Admin)</p>
+          </div>
+        </button>
+
+        <!-- 7. Laporan Kegiatan Folder Tahun 2026 -->
+        <button type="button" onclick="openMenuView('laporan_kegiatan')"
+          class="w-full text-left bg-indigo-50/80 hover:bg-indigo-100/80 border border-indigo-200/90 rounded-2xl p-3.5 shadow-2xs transition flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-white/90 border border-indigo-200 flex items-center justify-center text-xl shrink-0">
+            🗓️
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-extrabold text-sm text-slate-900">Laporan Kegiatan Folder Tahun 2026</h4>
+            <p class="text-[11px] text-slate-600 mt-0.5">Upload Admin/Super Admin • Download semua anggota</p>
+          </div>
+        </button>
+
+        <!-- 8. Laporan Tabungan KKG -->
+        <button type="button" onclick="openMenuView('laporan_tabungan')"
+          class="w-full text-left bg-orange-50/80 hover:bg-orange-100/80 border border-orange-200/90 rounded-2xl p-3.5 shadow-2xs transition flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-white/90 border border-orange-200 flex items-center justify-center text-xl shrink-0">
+            🏦
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-extrabold text-sm text-slate-900">Laporan Tabungan KKG</h4>
+            <p class="text-[11px] text-slate-600 mt-0.5">Tabungan bulanan per nama guru (input Admin/Super Admin)</p>
+          </div>
+        </button>
       </div>
 
       <!-- DETAIL VIEW PER MENU -->
-      <div id="activeMenuContainer" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-5">
+      <div id="activeMenuContainer" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3 no-print">
           <button type="button" onclick="closeMenuView()"
             class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs">
@@ -423,138 +484,233 @@
         </div>
 
         <!-- 1. SERTIFIKAT KEGIATAN KKG -->
-        <div id="view_sertifikat" class="hidden space-y-6">
+        <div id="view_sertifikat" class="hidden space-y-5">
           <div>
-            <h3 class="text-xl font-bold text-slate-900">🏅 Sertifikat Kegiatan KKG</h3>
+            <h3 class="text-lg font-bold text-slate-900">🏅 Sertifikat Kegiatan KKG</h3>
             <p class="text-xs text-slate-500">
               Verifikasi kehadiran dari presensi berdasarkan Nama Lengkap, NIP & Asal Sekolah sebagai Peserta / Panitia / Narasumber.
             </p>
           </div>
 
-          <div id="certAdminStudio" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 sm:p-5 space-y-4 no-print">
+          <div id="certAdminStudio" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 space-y-3.5 no-print">
             <div class="flex items-center justify-between">
-              <h4 class="text-sm font-extrabold uppercase tracking-wide text-indigo-950">
-                🎨 Studio Desain Sertifikat (Admin / Super Admin)
+              <h4 class="text-xs font-extrabold uppercase tracking-wide text-indigo-950">
+                🎨 Studio Desain & Template Sertifikat
               </h4>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-200 text-indigo-950">
-                Kontrol Admin
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-200 text-indigo-950">
+                Kelola Terbatas
               </span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Pilih / Nama Kegiatan Selesai</label>
+                <label class="block font-semibold text-slate-700 mb-1">Nama Kegiatan Selesai</label>
                 <input id="certActivityName" type="text" value="Pertemuan Rutin KKG R.A. Kartini Sekbin 1"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
-              </div>
-              <div>
-                <label class="block font-semibold text-slate-700 mb-1">Mode Desain Sertifikat</label>
-                <select id="certDesignMode" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                  <option value="AI Generator — Emas Klasik KKG">✨ AI Generator — Emas Klasik KKG</option>
-                  <option value="AI Generator — Biru Kartini Modern">✨ AI Generator — Biru Kartini Modern</option>
-                  <option value="Template Resmi KKG Sekbin 1">📄 Template Resmi KKG Sekbin 1</option>
-                </select>
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">Tanggal Kegiatan</label>
                 <input id="certEventDate" type="text" value="14 Desember 2026"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
               </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Mode Desain Sertifikat</label>
+                <select id="certDesignMode" onchange="updateCertificatePreview()"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                  <option value="Template Unggahan / Kustom">🖼️ Template Unggahan / Kustom</option>
+                  <option value="AI Generator — Emas Klasik KKG">✨ AI Generator — Emas Klasik KKG</option>
+                  <option value="AI Generator — Biru Kartini Modern">✨ AI Generator — Biru Kartini Modern</option>
+                  <option value="Template Resmi KKG Sekbin 1">📄 Template Resmi KKG Sekbin 1</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Unggah Desain Template Sertifikat</label>
+                <input id="certTemplateFile" type="file" accept="image/*,application/pdf"
+                  onchange="handleCertTemplateUpload(this)"
+                  class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-[11px]" />
+              </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Instruksi Gaya AI Sertifikat</label>
-              <input id="certAiPrompt" type="text" placeholder="Contoh: Bingkai elegan nuansa biru tua & emas dengan lambang KKG Sekbin 1"
-                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+            <div class="text-xs">
+              <label class="block font-semibold text-slate-700 mb-1">Atau Tautan Desain Template (URL)</label>
+              <input id="certTemplateUrl" type="url" placeholder="https://..."
+                onchange="updateCertificatePreview()"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
             </div>
 
-            <div class="space-y-2">
+            <div class="space-y-2 text-xs">
               <div class="flex items-center justify-between">
-                <label class="text-xs font-bold text-indigo-950">Tetapkan Peran dari Data Presensi (Peserta / Narasumber / Panitia)</label>
+                <label class="font-bold text-indigo-950">Tetapkan Peran (Peserta / Narasumber / Panitia)</label>
                 <button type="button" onclick="addManualRoleRow()"
-                  class="text-xs font-semibold text-indigo-700 hover:underline">+ Tambah Baris Peran</button>
+                  class="font-semibold text-indigo-700 hover:underline">+ Tambah Baris</button>
               </div>
               <div id="roleAssignmentList" class="space-y-2"></div>
             </div>
 
             <button type="button" onclick="handleIssueCertificateSubmit()"
-              class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm transition">
+              class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs transition">
               Simpan & Terbitkan Sertifikat Kegiatan
             </button>
           </div>
 
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3.5">
             <div>
-              <h4 class="text-sm font-bold text-slate-900">Verifikasi & Penyesuaian Identitas Anggota</h4>
-              <p class="text-xs text-slate-500">
-                Lengkapi atau sesuaikan Nama Lengkap, NIP, dan Asal Sekolah sesuai data presensi Anda untuk mengunduh sertifikat.
+              <h4 class="text-sm font-bold text-slate-900">Verifikasi & Unduh E-Sertifikat Anggota</h4>
+              <p class="text-[11px] text-slate-500">
+                Sesuaikan Nama Lengkap, NIP, dan Asal Sekolah sesuai data presensi untuk mencetak/mengunduh sertifikat.
               </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs no-print">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs no-print">
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">Nama Lengkap</label>
                 <input id="memberCertNama" type="text" placeholder="Nama lengkap & gelar"
+                  oninput="updateCertificatePreview()"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">NIP</label>
                 <input id="memberCertNip" type="text" placeholder="NIP Anda"
+                  oninput="updateCertificatePreview()"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">Asal Sekolah</label>
                 <input id="memberCertSekolah" type="text" placeholder="Asal sekolah Anda"
+                  oninput="updateCertificatePreview()"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
               </div>
             </div>
 
             <div class="flex flex-wrap gap-2 no-print">
               <button type="button" onclick="syncIdentityFromAttendance()"
-                class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-semibold text-xs">
-                Sesuaikan dari Data Presensi
+                class="px-3.5 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-semibold text-xs">
+                Sesuaikan dari Presensi
               </button>
               <button type="button" onclick="window.print()"
-                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">
+                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">
                 Unduh / Cetak Sertifikat (PDF)
               </button>
             </div>
 
             <div id="certificatePreviewCard"
-              class="bg-white border-4 border-double border-amber-500 rounded-2xl p-6 text-center space-y-2 shadow-inner">
-              <p class="text-[11px] font-bold uppercase tracking-widest text-amber-700">Sertifikat Kegiatan Resmi</p>
-              <h5 class="text-lg sm:text-xl font-extrabold text-blue-950">KKG R.A. KARTINI SEKBIN 1 — KECAMATAN BUMIAYU</h5>
-              <p class="text-xs text-slate-500">Diberikan kepada:</p>
-              <p id="certPreviewName" class="text-xl font-extrabold text-slate-900 underline decoration-amber-400">
-                M. Didi Amrulloh, S.Pd.
-              </p>
-              <p id="certPreviewIdentity" class="text-xs text-slate-600">
-                NIP: — • Asal Sekolah: SDN Bumiayu 05
-              </p>
-              <p class="text-xs text-slate-600 pt-1">
-                Sebagai <span id="certPreviewRole" class="font-bold text-indigo-800">Peserta</span> pada kegiatan:
-              </p>
-              <p id="certPreviewActivity" class="text-sm font-bold text-blue-900">
-                Pertemuan Rutin KKG R.A. Kartini Sekbin 1
-              </p>
-              <p id="certPreviewDate" class="text-xs text-slate-500">Tanggal: 14 Desember 2026</p>
+              class="relative overflow-hidden bg-white border-4 border-double border-amber-500 rounded-2xl p-6 text-center space-y-2 shadow-inner">
+              <img id="certTemplateBgImg" src="" alt="Template Sertifikat"
+                class="hidden pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20" />
+              <div class="relative z-10 space-y-1.5">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-amber-700">Sertifikat Kegiatan Resmi</p>
+                <h5 class="text-base sm:text-lg font-extrabold text-blue-950">KKG R.A. KARTINI SEKBIN 1 — KECAMATAN BUMIAYU</h5>
+                <p class="text-[11px] text-slate-500">Diberikan kepada:</p>
+                <p id="certPreviewName" class="text-lg font-extrabold text-slate-900 underline decoration-amber-400">
+                  M. Didi Amrulloh, S.Pd.
+                </p>
+                <p id="certPreviewIdentity" class="text-[11px] text-slate-600">
+                  NIP: — • Asal Sekolah: SDN Bumiayu 05
+                </p>
+                <p class="text-[11px] text-slate-600 pt-1">
+                  Sebagai <span id="certPreviewRole" class="font-bold text-indigo-800">Peserta</span> pada kegiatan:
+                </p>
+                <p id="certPreviewActivity" class="text-xs font-bold text-blue-900">
+                  Pertemuan Rutin KKG R.A. Kartini Sekbin 1
+                </p>
+                <p id="certPreviewDate" class="text-[11px] text-slate-500">Tanggal: 14 Desember 2026</p>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 2. LAPORAN KEGIATAN KKG -->
+        <!-- 2. LENTERA KARTINI -->
+        <div id="view_lentera_kartini" class="hidden space-y-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">💡 Lentera Kartini</h3>
+            <p class="text-xs text-slate-500">Aplikasi utama Lentera Kartini — KKG R.A. Kartini Sekbin 1, Kecamatan Bumiayu.</p>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-3 text-xs">
+            <p class="font-bold text-sky-950">Akses Cepat Lentera Kartini</p>
+            <p class="text-slate-600">
+              Pusat pembelajaran, berbagi inovasi, dan rujukan materi guru KKG R.A. Kartini Sekbin 1.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openMenuView('karya')"
+                class="px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold">
+                📚 Jelajahi Karya & Modul Ajar
+              </button>
+              <button type="button" onclick="openMenuView('laporan_kegiatan')"
+                class="px-3.5 py-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-300 text-sky-900 font-bold">
+                📂 Arsip Kegiatan 2026
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. KUMPULAN KARYA KKG -->
+        <div id="view_karya" class="hidden space-y-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">📚 Kumpulan Karya KKG R.A. Kartini</h3>
+            <p class="text-xs text-slate-500">
+              Unggah, lihat, dan unduh RPP / Modul Ajar, Media Pembelajaran, PTK, Praktik Baik, dan karya lainnya.
+            </p>
+          </div>
+
+          <form onsubmit="handleUploadWorkSubmit(event)"
+            class="bg-purple-50/80 border border-purple-200 rounded-2xl p-4 space-y-3 text-xs">
+            <h4 class="font-bold text-purple-950">Unggah Karya Baru (Anggota, Admin & Super Admin)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Jenis / Kategori Karya</label>
+                <select id="workCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                  <option value="RPP / Modul Ajar">RPP / Modul Ajar</option>
+                  <option value="Media Pembelajaran">Media Pembelajaran</option>
+                  <option value="PTK">PTK</option>
+                  <option value="Praktik Baik">Praktik Baik</option>
+                  <option value="Karya Lainnya">Karya Lainnya</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Judul Karya</label>
+                <input id="workTitle" type="text" required placeholder="Contoh: Modul Ajar IPAS Kelas IV Kurikulum Merdeka"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Tautan File Karya (Google Drive / Link)</label>
+                <input id="workFileUrl" type="url" placeholder="https://drive.google.com/..."
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Atau Unggah File Dokumen / PDF</label>
+                <input id="workFileInput" type="file"
+                  class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-[11px]" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Deskripsi Singkat</label>
+              <input id="workDesc" type="text" placeholder="Ringkasan kelas, mata pelajaran, atau manfaat karya"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+            </div>
+            <button type="submit"
+              class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold">
+              Unggah Karya ke KKG
+            </button>
+          </form>
+
+          <div id="worksListContainer" class="space-y-2.5 text-xs"></div>
+        </div>
+
+        <!-- 4. LAPORAN KEGIATAN KKG -->
         <div id="view_laporan_kegiatan" class="hidden space-y-5">
           <div>
-            <h3 class="text-xl font-bold text-slate-900">📂 Laporan Kegiatan KKG</h3>
+            <h3 class="text-lg font-bold text-slate-900">🗓️ Laporan Kegiatan Folder Tahun 2026</h3>
             <p class="text-xs text-slate-500">
-              Arsip laporan kegiatan dalam folder setiap tahun berupa file PDF per bulan untuk diunduh anggota.
+              Arsip laporan kegiatan per tahun dan bulan untuk dilihat serta diunduh seluruh anggota.
             </p>
           </div>
 
           <form id="reportAdminForm" onsubmit="handleUpsertReportSubmit(event)"
             class="hidden bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 space-y-3 text-xs">
-            <h4 class="font-bold text-indigo-950">Pengaturan Folder Tahun & File PDF Bulanan (Admin / Super Admin)</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <h4 class="font-bold text-indigo-950">Upload Laporan Kegiatan Bulanan</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">Folder Tahun</label>
                 <input id="rptYear" type="text" required value="2026"
@@ -568,22 +724,22 @@
                   <option>September</option><option>Oktober</option><option>November</option><option selected>Desember</option>
                 </select>
               </div>
-              <div class="sm:col-span-2">
+              <div>
                 <label class="block font-semibold text-slate-700 mb-1">Judul Laporan PDF</label>
-                <input id="rptTitle" type="text" required placeholder="Contoh: Laporan Kegiatan Rutin KKG Desember 2026"
+                <input id="rptTitle" type="text" required placeholder="Laporan Kegiatan Desember 2026"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Tautan File PDF (Google Drive / URL)</label>
+                <label class="block font-semibold text-slate-700 mb-1">Tautan File PDF (URL)</label>
                 <input id="rptPdfUrl" type="url" placeholder="https://drive.google.com/..."
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Atau Unggah File PDF</label>
+                <label class="block font-semibold text-slate-700 mb-1">Atau Pilih File PDF</label>
                 <input id="rptPdfFile" type="file" accept="application/pdf"
-                  class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white" />
+                  class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-[11px]" />
               </div>
             </div>
             <button type="submit"
@@ -592,37 +748,37 @@
             </button>
           </form>
 
-          <div id="activityReportsFolders" class="space-y-4"></div>
+          <div id="activityReportsFolders" class="space-y-3"></div>
         </div>
 
-        <!-- 3. LAPORAN KEUANGAN KKG -->
+        <!-- 5. LAPORAN KEUANGAN KKG -->
         <div id="view_laporan_keuangan" class="hidden space-y-5">
           <div>
-            <h3 class="text-xl font-bold text-slate-900">💰 Laporan Keuangan KKG</h3>
+            <h3 class="text-lg font-bold text-slate-900">💰 Laporan Keuangan KKG</h3>
             <p class="text-xs text-slate-500">
-              Informasi transparansi jumlah total uang kas KKG dan sisa kas KKG untuk dilihat anggota.
+              Informasi transparansi total uang kas KKG, pengeluaran, dan sisa kas KKG.
             </p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
-              <p class="text-xs font-semibold text-blue-800">Jumlah Total Uang Kas KKG</p>
-              <p id="finTotalKas" class="text-xl sm:text-2xl font-extrabold text-blue-950 mt-1">Rp 0</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5">
+              <p class="text-[11px] font-semibold text-blue-800">Total Uang Kas</p>
+              <p id="finTotalKas" class="text-lg font-extrabold text-blue-950 mt-0.5">Rp 0</p>
             </div>
-            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
-              <p class="text-xs font-semibold text-rose-800">Total Pengeluaran Kas</p>
-              <p id="finTotalKeluar" class="text-xl sm:text-2xl font-extrabold text-rose-950 mt-1">Rp 0</p>
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5">
+              <p class="text-[11px] font-semibold text-rose-800">Total Pengeluaran</p>
+              <p id="finTotalKeluar" class="text-lg font-extrabold text-rose-950 mt-0.5">Rp 0</p>
             </div>
-            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
-              <p class="text-xs font-semibold text-emerald-800">Sisa Kas KKG</p>
-              <p id="finSisaKas" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">Rp 0</p>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+              <p class="text-[11px] font-semibold text-emerald-800">Sisa Kas KKG</p>
+              <p id="finSisaKas" class="text-lg font-extrabold text-emerald-950 mt-0.5">Rp 0</p>
             </div>
           </div>
 
           <form id="financeAdminForm" onsubmit="handleAddFinanceSubmit(event)"
             class="hidden bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 space-y-3 text-xs">
-            <h4 class="font-bold text-indigo-950">Input & Pengaturan Kas KKG (Admin / Super Admin)</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <h4 class="font-bold text-indigo-950">Input & Pengaturan Kas KKG</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">Tanggal</label>
                 <input id="finDate" type="date" required
@@ -637,12 +793,12 @@
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">Nominal (Rp)</label>
-                <input id="finAmount" type="number" min="1" required placeholder="Contoh: 500000"
+                <input id="finAmount" type="number" min="1" required placeholder="500000"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">Uraian</label>
-                <input id="finDesc" type="text" required placeholder="Contoh: Iuran kas / Konsumsi rapat"
+                <input id="finDesc" type="text" required placeholder="Iuran kas / Konsumsi rapat"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
               </div>
             </div>
@@ -667,18 +823,16 @@
           </div>
         </div>
 
-        <!-- 4. SOCIAL MEDIA KKG -->
+        <!-- 6. SOCIAL MEDIA KKG -->
         <div id="view_social_media" class="hidden space-y-5">
           <div>
-            <h3 class="text-xl font-bold text-slate-900">🌐 Social Media KKG</h3>
-            <p class="text-xs text-slate-500">
-              Kanal resmi YouTube, TikTok, Instagram, dan FB — anggota melihat, Admin & Super Admin mengelola.
-            </p>
+            <h3 class="text-lg font-bold text-slate-900">📱 Social Media KKG R.A. Kartini</h3>
+            <p class="text-xs text-slate-500">Kanal resmi YouTube, TikTok, Instagram, dan FB.</p>
           </div>
 
           <form id="socialAdminForm" onsubmit="handleSaveSocialSubmit(event)"
             class="hidden bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 space-y-3 text-xs">
-            <h4 class="font-bold text-indigo-950">Pengaturan Kanal Social Media (Admin / Super Admin)</h4>
+            <h4 class="font-bold text-indigo-950">Pengaturan Kanal Social Media</h4>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">Platform</label>
@@ -711,17 +865,17 @@
             </button>
           </form>
 
-          <div id="socialMediaCards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          <div id="socialMediaCards" class="grid grid-cols-1 gap-3"></div>
         </div>
 
-        <!-- 5. PRESENSI KEHADIRAN KKG -->
+        <!-- 7. PRESENSI KEHADIRAN KKG -->
         <div id="view_presensi" class="hidden space-y-5">
           <div>
-            <h3 class="text-xl font-bold text-slate-900">📍 Presensi Kehadiran KKG</h3>
-            <p class="text-xs text-slate-500">Catat kehadiran kegiatan KKG R.A. Kartini Sekbin 1.</p>
+            <h3 class="text-lg font-bold text-slate-900">👆 Presensi Kehadiran KKG</h3>
+            <p class="text-xs text-slate-500">Klik Kirim Presensi untuk memunculkan verifikasi sidik jari HP di layar.</p>
           </div>
-          <form onsubmit="handleSubmitAttendance(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-200">
-            <div>
+          <form onsubmit="handleSubmitAttendance(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-emerald-50/50 p-4 rounded-2xl border border-emerald-200">
+            <div class="sm:col-span-2">
               <label class="block font-semibold text-slate-700 mb-1">Nama Kegiatan</label>
               <input id="attActivity" type="text" required value="Pertemuan Rutin KKG R.A. Kartini Sekbin 1"
                 class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
@@ -736,24 +890,98 @@
               <input id="attNip" type="text"
                 class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
             </div>
-            <div>
+            <div class="sm:col-span-2">
               <label class="block font-semibold text-slate-700 mb-1">Asal Sekolah</label>
               <input id="attSekolah" type="text"
                 class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
             </div>
             <div class="sm:col-span-2">
-              <button type="submit"
-                class="px-5 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-bold">
-                Kirim Presensi Kehadiran
+              <button type="submit" id="submitAttendanceBtn"
+                class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center gap-2">
+                <span>🫆</span>
+                <span>Kirim Presensi Kehadiran (Verifikasi Sidik Jari HP)</span>
               </button>
             </div>
           </form>
           <div id="attendanceListSummary" class="space-y-2 text-xs"></div>
         </div>
+
+        <!-- 8. LAPORAN TABUNGAN KKG -->
+        <div id="view_laporan_tabungan" class="hidden space-y-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">🏦 Laporan Tabungan KKG</h3>
+            <p class="text-xs text-slate-500">Tabungan bulanan per nama guru.</p>
+          </div>
+
+          <form id="savingsAdminForm" onsubmit="handleAddSavingsSubmit(event)"
+            class="hidden bg-orange-50/70 border border-orange-200 rounded-2xl p-4 space-y-3 text-xs">
+            <h4 class="font-bold text-orange-950">Input Tabungan Bulanan Guru</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Nama Guru</label>
+                <input id="savTeacherName" type="text" required placeholder="Nama lengkap guru"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Asal Sekolah</label>
+                <input id="savSchoolName" type="text" placeholder="Asal sekolah"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Nominal (Rp)</label>
+                <input id="savAmount" type="number" min="1" required placeholder="100000"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Keterangan Bulan</label>
+                <input id="savNotes" type="text" placeholder="Tabungan Desember 2026"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+            <button type="submit"
+              class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold">
+              Simpan Tabungan Guru
+            </button>
+          </form>
+
+          <div id="savingsListContainer" class="space-y-2 text-xs"></div>
+        </div>
       </div>
 
     </section>
   </main>
+
+  <!-- MODAL UBAH NAMA & PASSWORD -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900">✏️ Ubah Nama & Password</h3>
+        <button type="button" onclick="closeProfileModal()"
+          class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
+      </div>
+      <form onsubmit="handleUpdateProfileSubmit(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Nama Asli</label>
+          <input id="profNamaAsli" type="text" required
+            class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Asal Sekolah</label>
+          <input id="profSekolah" type="text"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Password Baru (Kosongkan jika tidak diubah)</label>
+          <input id="profPassword" type="password" placeholder="Masukkan password baru"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold">
+          Simpan Perubahan Profil
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- MODAL NOTIFIKASI & UNDANGAN KKG -->
   <div id="notifModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 no-print">
@@ -770,7 +998,7 @@
       <form id="notifAdminBroadcastForm" onsubmit="handlePublishInvitationSubmit(event)"
         class="hidden bg-amber-50/80 border border-amber-200 rounded-2xl p-4 space-y-3 text-xs">
         <div class="flex items-center justify-between">
-          <span class="font-extrabold text-amber-950">Siaran Undangan & Notifikasi (Admin / Super Admin)</span>
+          <span class="font-extrabold text-amber-950">Siaran Undangan & Notifikasi</span>
           <button type="button" onclick="triggerWaAndSoundBroadcast()"
             class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
             📢 Kirim Notif WA & Bunyi
@@ -778,7 +1006,7 @@
         </div>
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Judul Undangan / Notifikasi</label>
-          <input id="invTitle" type="text" required placeholder="Contoh: Undangan Rapat Koordinasi & Workshop KKG Sekbin 1"
+          <input id="invTitle" type="text" required placeholder="Contoh: Undangan Rapat Koordinasi KKG Sekbin 1"
             class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -821,9 +1049,23 @@
     const KARTINI_LOGO_URL = '';
     const PASSKEY_STORAGE_KEY = 'rumah_kartini_passkey_v1';
 
+    const MENU_VIEW_TO_KEY = {
+      presensi: 'Presensi Kehadiran KKG',
+      lentera_kartini: 'Lentera Kartini',
+      sertifikat: 'Sertifikat Kegiatan KKG',
+      karya: 'Kumpulan Karya KKG',
+      social_media: 'Social Media KKG',
+      laporan_keuangan: 'Laporan Keuangan KKG',
+      laporan_kegiatan: 'Laporan Kegiatan KKG',
+      laporan_tabungan: 'Laporan Tabungan KKG',
+      notifikasi: 'Informasi & Undangan KKG'
+    };
+
     let state = {
       soundEnabled: true,
       user: null,
+      users: [],
+      menuAdmins: [],
       settings: {
         marquee_text: 'Selamat datang di Rumah Kartini — Mewujudkan pembelajaran kreatif, kolaboratif, dan inovatif bersama KKG R.A. Kartini Sekbin 1, Kecamatan Bumiayu.',
         presensi_open: 'true',
@@ -847,7 +1089,10 @@
         { id: 'SOC-3', platform: 'Instagram', channel_name: 'KKG R.A. Kartini Sekbin 1', handle: '@kkgkartinisekbin1', url: '', description: 'Kanal resmi Instagram KKG R.A. Kartini Sekbin 1, Kecamatan Bumiayu' },
         { id: 'SOC-4', platform: 'FB', channel_name: 'KKG R.A. Kartini Sekbin 1', handle: '@kkgkartinisekbin1', url: '', description: 'Kanal resmi FB KKG R.A. Kartini Sekbin 1, Kecamatan Bumiayu' }
       ],
-      roleAssignments: []
+      works: [],
+      savings: [],
+      roleAssignments: [],
+      uploadedTemplateDataUrl: ''
     };
 
     function applyKartiniLogo() {
@@ -880,10 +1125,40 @@
       }
     }
 
-    function isAdminOrSuperAdmin() {
+    function isSuperAdmin() {
       if (!state.user) return false;
-      const r = String(state.user.role || '').toUpperCase();
-      return r === 'SUPER ADMIN' || r === 'ADMIN';
+      return String(state.user.role || '').toUpperCase() === 'SUPER ADMIN';
+    }
+
+    function getAssignedMenusForCurrentUser() {
+      if (!state.user) return [];
+      const uName = String(state.user.nama_asli || '').trim().toLowerCase();
+      const uAcc = String(state.user.nama_akun || '').trim().toLowerCase();
+      return (state.menuAdmins || [])
+        .filter((m) => {
+          const aName = String(m.admin_name || '').trim().toLowerCase();
+          const aAcc = String(m.admin_account || '').trim().toLowerCase();
+          return (uName && aName === uName) || (uAcc && (aAcc === uAcc || aName === uAcc));
+        })
+        .map((m) => String(m.menu_name || '').trim());
+    }
+
+    function canManageMenu(viewKey) {
+      if (!state.user) return false;
+      if (isSuperAdmin()) return true;
+      const roleUpper = String(state.user.role || '').toUpperCase();
+      if (roleUpper !== 'ADMIN') return false;
+      const menuKey = MENU_VIEW_TO_KEY[viewKey];
+      if (!menuKey) return false;
+      return getAssignedMenusForCurrentUser().includes(menuKey);
+    }
+
+    function toggleSuperAdminPanel() {
+      if (!isSuperAdmin()) return;
+      const body = document.getElementById('superAdminPanelBody');
+      const chev = document.getElementById('superAdminPanelChevron');
+      body.classList.toggle('hidden');
+      chev.textContent = body.classList.contains('hidden') ? '▼' : '▲';
     }
 
     function playAlertChime() {
@@ -1048,42 +1323,65 @@
       localStorage.setItem(PASSKEY_STORAGE_KEY, JSON.stringify(list));
     }
 
-    async function enrollFingerprintForCurrentUser() {
-      if (!state.user) return;
+    async function promptBiometricVerificationOnDevice(labelText) {
       if (!window.PublicKeyCredential || !navigator.credentials) {
-        alert('Perangkat atau browser ini belum mendukung autentikasi sidik jari WebAuthn.');
-        return;
+        return confirm(`${labelText}\n\nKonfirmasi verifikasi sidik jari / biometrik HP untuk melanjutkan?`);
       }
+      const saved = getSavedPasskeys();
+      const challenge = crypto.getRandomValues(new Uint8Array(32));
 
-      try {
-        const challenge = crypto.getRandomValues(new Uint8Array(32));
-        const userHandle = new TextEncoder().encode(String(state.user.nama_akun || state.user.id || 'user'));
-
-        const credential = await navigator.credentials.create({
+      if (saved.length > 0) {
+        const allowCredentials = saved.map((item) => ({
+          type: 'public-key',
+          id: fromBase64Url(item.credentialId)
+        }));
+        const assertion = await navigator.credentials.get({
           publicKey: {
             challenge,
-            rp: { name: 'Rumah Kartini KKG Sekbin 1' },
-            user: {
-              id: userHandle,
-              name: String(state.user.nama_akun || state.user.nama_asli || 'anggota'),
-              displayName: String(state.user.nama_asli || state.user.nama_akun || 'Anggota KKG')
-            },
-            pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-            authenticatorSelection: {
-              authenticatorAttachment: 'platform',
-              userVerification: 'required'
-            },
+            allowCredentials,
+            userVerification: 'required',
             timeout: 60000
           }
         });
+        return Boolean(assertion);
+      }
 
-        if (credential) {
-          savePasskeyRecord({
-            credentialId: toBase64Url(credential.rawId),
-            nama_akun: state.user.nama_akun || '',
-            nama_asli: state.user.nama_asli || ''
-          });
-          updateFingerprintBadge();
+      const userHandle = new TextEncoder().encode(String(state.user?.nama_akun || state.user?.id || 'presensi_kkg'));
+      const credential = await navigator.credentials.create({
+        publicKey: {
+          challenge,
+          rp: { name: 'Rumah Kartini KKG Sekbin 1' },
+          user: {
+            id: userHandle,
+            name: String(state.user?.nama_akun || state.user?.nama_asli || 'anggota'),
+            displayName: String(state.user?.nama_asli || labelText || 'Presensi KKG')
+          },
+          pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+          authenticatorSelection: {
+            authenticatorAttachment: 'platform',
+            userVerification: 'required'
+          },
+          timeout: 60000
+        }
+      });
+
+      if (credential) {
+        savePasskeyRecord({
+          credentialId: toBase64Url(credential.rawId),
+          nama_akun: state.user?.nama_akun || '',
+          nama_asli: state.user?.nama_asli || ''
+        });
+        updateFingerprintBadge();
+        return true;
+      }
+      return false;
+    }
+
+    async function enrollFingerprintForCurrentUser() {
+      if (!state.user) return;
+      try {
+        const ok = await promptBiometricVerificationOnDevice('Aktivasi Sidik Jari HP');
+        if (ok) {
           alert('Sidik jari HP berhasil diaktifkan untuk akun ini.');
         }
       } catch (err) {
@@ -1156,10 +1454,10 @@
       );
       if (active) {
         badge.textContent = '🫆 Sidik Jari HP Aktif';
-        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
       } else {
         badge.textContent = 'Sidik Jari HP Belum Diaktifkan';
-        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
       }
     }
 
@@ -1169,15 +1467,59 @@
       document.getElementById('authSection').classList.remove('hidden');
     }
 
+    function openProfileModal() {
+      if (!state.user) return;
+      document.getElementById('profNamaAsli').value = state.user.nama_asli || '';
+      document.getElementById('profSekolah').value = state.user.asal_sekolah || '';
+      document.getElementById('profPassword').value = '';
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    async function handleUpdateProfileSubmit(e) {
+      e.preventDefault();
+      if (!state.user) return;
+      const namaBaru = document.getElementById('profNamaAsli').value.trim();
+      const sekolahBaru = document.getElementById('profSekolah').value.trim();
+      const passBaru = document.getElementById('profPassword').value.trim();
+
+      const payload = {
+        action: 'updateProfile',
+        id: state.user.id || '',
+        nama_akun_lama: state.user.nama_akun || '',
+        nama_asli: namaBaru,
+        asal_sekolah: sekolahBaru
+      };
+      if (passBaru) payload.password = passBaru;
+
+      const res = await apiPost(payload);
+      if (res.status === 'ok') {
+        state.user.nama_asli = namaBaru;
+        state.user.asal_sekolah = sekolahBaru;
+        closeProfileModal();
+        renderAllViews();
+        alert('Nama & profil berhasil diperbarui.');
+      } else {
+        alert(res.message || 'Gagal memperbarui profil.');
+      }
+    }
+
     function applyBootstrap(data) {
       if (!data) return;
       if (data.settings) state.settings = Object.assign({}, state.settings, data.settings);
+      if (Array.isArray(data.users)) state.users = data.users;
+      if (Array.isArray(data.menuAdmins)) state.menuAdmins = data.menuAdmins;
       if (Array.isArray(data.notifications)) state.notifications = data.notifications;
       if (Array.isArray(data.attendance)) state.attendance = data.attendance;
       if (Array.isArray(data.certificates)) state.certificates = data.certificates;
       if (Array.isArray(data.activityReports)) state.activityReports = data.activityReports;
       if (data.finance) state.finance = data.finance;
       if (Array.isArray(data.socialMedia) && data.socialMedia.length > 0) state.socialMedia = data.socialMedia;
+      if (Array.isArray(data.works)) state.works = data.works;
+      if (Array.isArray(data.savings)) state.savings = data.savings;
 
       syncRoleAssignmentsFromAttendance();
       renderAllViews();
@@ -1200,15 +1542,8 @@
       } catch (_) {}
     }
 
-    function toggleDemoSuperAdmin() {
-      if (!state.user) return;
-      const current = String(state.user.role || 'MEMBER').toUpperCase();
-      state.user.role = current === 'SUPER ADMIN' ? 'MEMBER' : 'SUPER ADMIN';
-      renderAllViews();
-    }
-
     function fillDemoData() {
-      if (!isAdminOrSuperAdmin()) return;
+      if (!isSuperAdmin()) return;
       if (state.attendance.length === 0) {
         state.attendance.push(
           { id: 'ATT-DEMO-1', activity_name: 'Pertemuan Rutin KKG R.A. Kartini Sekbin 1', nama_lengkap: 'M. Didi Amrulloh, S.Pd.', nip: '198501012010011001', asal_sekolah: 'SDN Bumiayu 05', peran_kegiatan: 'Peserta' },
@@ -1220,6 +1555,97 @@
       alert('Data contoh presensi & peran kegiatan sudah dimuat.');
     }
 
+    function renderSuperAdminControls() {
+      const superMode = isSuperAdmin();
+      document.getElementById('superAdminBanner').classList.toggle('hidden', !superMode);
+      if (!superMode) {
+        document.getElementById('superAdminPanelBody').classList.add('hidden');
+        return;
+      }
+
+      document.getElementById('cfgMarquee').value = state.settings.marquee_text || '';
+      document.getElementById('cfgPresensiOpen').value = String(String(state.settings.presensi_open || 'true').toLowerCase() === 'true');
+      document.getElementById('cfgGpsLat').value = state.settings.gps_lat || '';
+      document.getElementById('cfgGpsLng').value = state.settings.gps_lng || '';
+      document.getElementById('cfgGpsRadius').value = state.settings.gps_radius_meters || '250';
+
+      const menuSelect = document.getElementById('assignMenuSelect');
+      const allMenus = Object.values(MENU_VIEW_TO_KEY);
+      menuSelect.innerHTML = allMenus.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+
+      const userSelect = document.getElementById('assignAdminUserSelect');
+      const roleListWrap = document.getElementById('memberRoleList');
+      const users = state.users || [];
+
+      userSelect.innerHTML = users.length
+        ? users.map((u) => `<option value="${escapeHtml(u.nama_asli)}">${escapeHtml(u.nama_asli)} (${escapeHtml(u.role || 'MEMBER')})</option>`).join('')
+        : `<option value="${escapeHtml(state.user.nama_asli)}">${escapeHtml(state.user.nama_asli)}</option>`;
+
+      roleListWrap.innerHTML = users.length
+        ? users.map((u) => {
+            const currentRole = String(u.role || 'MEMBER').toUpperCase();
+            return `
+              <div class="flex items-center justify-between gap-2 bg-indigo-950/80 border border-indigo-800 rounded-lg px-2.5 py-1.5">
+                <div class="min-w-0">
+                  <p class="font-bold text-white truncate">${escapeHtml(u.nama_asli)}</p>
+                  <p class="text-[10px] text-indigo-300 truncate">${escapeHtml(u.asal_sekolah || '')} • ${escapeHtml(currentRole)}</p>
+                </div>
+                <select onchange="handleSetUserRoleChange('${escapeHtml(u.id)}', '${escapeHtml(u.nama_asli)}', this.value)"
+                  class="px-2 py-1 rounded bg-indigo-900 border border-indigo-700 text-white text-[11px] font-semibold">
+                  <option value="MEMBER" ${currentRole === 'MEMBER' ? 'selected' : ''}>Anggota</option>
+                  <option value="ADMIN" ${currentRole === 'ADMIN' ? 'selected' : ''}>Admin</option>
+                  <option value="SUPER ADMIN" ${currentRole === 'SUPER ADMIN' ? 'selected' : ''}>Super Admin</option>
+                </select>
+              </div>
+            `;
+          }).join('')
+        : '<p class="text-indigo-300">Belum ada daftar anggota lain di sheet Users.</p>';
+    }
+
+    async function handleSetUserRoleChange(userId, namaAsli, nextRole) {
+      if (!isSuperAdmin()) return;
+      const res = await apiPost({
+        action: 'setUserRole',
+        user_id: userId,
+        nama_asli: namaAsli,
+        role: nextRole
+      });
+      if (res.status === 'ok' && Array.isArray(res.users)) {
+        state.users = res.users;
+      } else {
+        const idx = state.users.findIndex((u) => u.id === userId || u.nama_asli === namaAsli);
+        if (idx > -1) state.users[idx].role = nextRole;
+      }
+      renderSuperAdminControls();
+      alert(`Status ${namaAsli} diubah menjadi ${nextRole}.`);
+    }
+
+    async function handleAssignMenuAdminSubmit(e) {
+      e.preventDefault();
+      if (!isSuperAdmin()) return;
+      const menuName = document.getElementById('assignMenuSelect').value;
+      const adminName = document.getElementById('assignAdminUserSelect').value;
+
+      const res = await apiPost({
+        action: 'assignMenuAdmin',
+        menu_name: menuName,
+        admin_name: adminName,
+        admin_account: adminName,
+        updated_by: state.user.nama_asli || 'Super Admin'
+      });
+
+      if (res.status === 'ok' && Array.isArray(res.menuAdmins)) {
+        state.menuAdmins = res.menuAdmins;
+      } else {
+        const idx = state.menuAdmins.findIndex((m) => m.menu_name === menuName);
+        const item = { menu_name: menuName, admin_name: adminName, admin_account: adminName };
+        if (idx > -1) state.menuAdmins[idx] = item;
+        else state.menuAdmins.push(item);
+      }
+      renderAllViews();
+      alert(`Admin menu "${menuName}" ditetapkan kepada ${adminName}.`);
+    }
+
     function renderAllViews() {
       document.getElementById('marqueeText').textContent = state.settings.marquee_text || '';
 
@@ -1227,35 +1653,48 @@
       const pBadge = document.getElementById('presensiStatusBadge');
       pBadge.textContent = isOpen ? 'DIBUKA' : 'DITUTUP';
       pBadge.className = isOpen
-        ? 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800'
-        : 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800';
+        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800'
+        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800';
 
       if (!state.user) return;
 
-      const adminMode = isAdminOrSuperAdmin();
+      const superMode = isSuperAdmin();
       const roleUpper = String(state.user.role || 'MEMBER').toUpperCase();
+      const assignedMenus = getAssignedMenusForCurrentUser();
 
       document.getElementById('userDisplayName').textContent = state.user.nama_asli || state.user.nama_akun || 'Pengguna';
       document.getElementById('userMetaInfo').textContent =
-        `${state.user.nama_akun || ''} • ${state.user.jabatan || 'Anggota'} • ${state.user.asal_sekolah || 'Sekbin 1'}`;
-      document.getElementById('userRoleBadge').textContent = roleUpper;
-      document.getElementById('userAdminScope').textContent = adminMode ? 'Admin / Super Admin' : 'Akses Anggota';
-      updateFingerprintBadge();
+        `${state.user.asal_sekolah || 'KKG R.A. Kartini'} • ${state.user.jabatan || 'Anggota'}`;
 
-      document.getElementById('adminControlPanel').classList.toggle('hidden', !adminMode);
-      if (adminMode) {
-        document.getElementById('cfgMarquee').value = state.settings.marquee_text || '';
-        document.getElementById('cfgPresensiOpen').value = String(isOpen);
-        document.getElementById('cfgGpsLat').value = state.settings.gps_lat || '';
-        document.getElementById('cfgGpsLng').value = state.settings.gps_lng || '';
-        document.getElementById('cfgGpsRadius').value = state.settings.gps_radius_meters || '250';
+      const roleBadge = document.getElementById('userRoleBadge');
+      const scopeBadge = document.getElementById('userAdminScope');
+
+      if (superMode) {
+        roleBadge.textContent = '🛡️ SUPER ADMIN';
+        roleBadge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-amber-500 text-white';
+        scopeBadge.textContent = '⚡ Admin Semua Menu';
+        scopeBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900';
+      } else if (roleUpper === 'ADMIN') {
+        roleBadge.textContent = '⭐ ADMIN';
+        roleBadge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-blue-600 text-white';
+        scopeBadge.textContent = assignedMenus.length > 0 ? `Kelola: ${assignedMenus.join(', ')}` : 'Admin (Belum Ditunjuk Menu)';
+        scopeBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-blue-100 text-blue-900';
+      } else {
+        roleBadge.textContent = '👤 ANGGOTA';
+        roleBadge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-slate-200 text-slate-800';
+        scopeBadge.textContent = 'Akses Anggota KKG';
+        scopeBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-600';
       }
 
-      document.getElementById('certAdminStudio').classList.toggle('hidden', !adminMode);
-      document.getElementById('reportAdminForm').classList.toggle('hidden', !adminMode);
-      document.getElementById('financeAdminForm').classList.toggle('hidden', !adminMode);
-      document.getElementById('socialAdminForm').classList.toggle('hidden', !adminMode);
-      document.getElementById('notifAdminBroadcastForm').classList.toggle('hidden', !adminMode);
+      updateFingerprintBadge();
+      renderSuperAdminControls();
+
+      document.getElementById('certAdminStudio').classList.toggle('hidden', !canManageMenu('sertifikat'));
+      document.getElementById('reportAdminForm').classList.toggle('hidden', !canManageMenu('laporan_kegiatan'));
+      document.getElementById('financeAdminForm').classList.toggle('hidden', !canManageMenu('laporan_keuangan'));
+      document.getElementById('socialAdminForm').classList.toggle('hidden', !canManageMenu('social_media'));
+      document.getElementById('savingsAdminForm').classList.toggle('hidden', !canManageMenu('laporan_tabungan'));
+      document.getElementById('notifAdminBroadcastForm').classList.toggle('hidden', !canManageMenu('notifikasi'));
 
       const certCount = state.certificates.length;
       const notifCount = state.notifications.length;
@@ -1267,26 +1706,17 @@
         badgeEl.classList.add('hidden');
       }
 
-      const certQuickDot = document.getElementById('certQuickDot');
       const certQuickText = document.getElementById('certQuickStatusText');
-      const certQuickBtn = document.getElementById('certQuickActionBtn');
       const cardCertTag = document.getElementById('cardCertStatusTag');
-
       if (certCount > 0) {
         const latestCert = state.certificates[state.certificates.length - 1];
-        certQuickDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
-        certQuickText.textContent = `Sertifikat tersedia: ${latestCert.activity_name} (${certCount} data terbit)`;
-        certQuickBtn.className = 'px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition self-start sm:self-auto';
-        certQuickBtn.textContent = 'Unduh E-Sertifikat (Tersedia)';
+        certQuickText.textContent = `E-Sertifikat Tersedia: ${latestCert.activity_name}`;
         cardCertTag.textContent = 'Tersedia';
-        cardCertTag.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        cardCertTag.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
       } else {
-        certQuickDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-300';
-        certQuickText.textContent = 'Unduh E-Sertifikat: Belum ada sertifikat kegiatan terbaru.';
-        certQuickBtn.className = 'px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition self-start sm:self-auto';
-        certQuickBtn.textContent = 'Unduh E-Sertifikat';
+        certQuickText.textContent = 'Unduh E-Sertifikat';
         cardCertTag.textContent = 'Sertifikat';
-        cardCertTag.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+        cardCertTag.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-600 border border-amber-200';
       }
 
       if (!document.getElementById('memberCertNama').value) {
@@ -1305,6 +1735,8 @@
       renderActivityReports();
       renderFinance();
       renderSocialMedia();
+      renderWorks();
+      renderSavings();
       renderNotificationsList();
       renderAttendanceSummary();
     }
@@ -1313,7 +1745,16 @@
       document.getElementById('menuGridSection').classList.add('hidden');
       document.getElementById('activeMenuContainer').classList.remove('hidden');
 
-      ['view_sertifikat', 'view_laporan_kegiatan', 'view_laporan_keuangan', 'view_social_media', 'view_presensi'].forEach((id) => {
+      [
+        'view_sertifikat',
+        'view_lentera_kartini',
+        'view_karya',
+        'view_laporan_kegiatan',
+        'view_laporan_keuangan',
+        'view_social_media',
+        'view_presensi',
+        'view_laporan_tabungan'
+      ].forEach((id) => {
         document.getElementById(id).classList.add('hidden');
       });
 
@@ -1337,7 +1778,7 @@
     }
 
     function triggerWaAndSoundBroadcast() {
-      if (!isAdminOrSuperAdmin()) return;
+      if (!canManageMenu('notifikasi')) return;
       playAlertChime();
       const title = document.getElementById('invTitle').value.trim() || 'Undangan & Notifikasi KKG R.A. Kartini Sekbin 1';
       const dateStr = document.getElementById('invDate').value.trim();
@@ -1347,7 +1788,7 @@
 
     async function handlePublishInvitationSubmit(e) {
       e.preventDefault();
-      if (!isAdminOrSuperAdmin()) return;
+      if (!canManageMenu('notifikasi')) return;
       const payload = {
         action: 'createNotification',
         type: 'invitation',
@@ -1428,7 +1869,7 @@
       if (!wrap) return;
 
       if (state.roleAssignments.length === 0) {
-        wrap.innerHTML = '<p class="text-slate-500 italic">Belum ada data presensi. Klik "+ Tambah Baris Peran" atau isi presensi kegiatan.</p>';
+        wrap.innerHTML = '<p class="text-slate-500 italic">Belum ada data presensi. Klik "+ Tambah Baris" atau isi presensi kegiatan.</p>';
         return;
       }
 
@@ -1456,6 +1897,17 @@
       if (!state.roleAssignments[idx]) return;
       state.roleAssignments[idx][field] = val;
       updateCertificatePreview();
+    }
+
+    function handleCertTemplateUpload(input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.uploadedTemplateDataUrl = String(reader.result || '');
+        updateCertificatePreview();
+      };
+      reader.readAsDataURL(file);
     }
 
     function syncIdentityFromAttendance() {
@@ -1492,13 +1944,23 @@
       document.getElementById('certPreviewRole').textContent = roleLabel;
       document.getElementById('certPreviewActivity').textContent = activity;
       document.getElementById('certPreviewDate').textContent = `Tanggal: ${eventDate}`;
+
+      const bgImg = document.getElementById('certTemplateBgImg');
+      const tplUrl = (document.getElementById('certTemplateUrl')?.value || '').trim() || state.uploadedTemplateDataUrl;
+      if (tplUrl && (tplUrl.startsWith('data:image/') || /\.(png|jpe?g|webp)$/i.test(tplUrl))) {
+        bgImg.src = tplUrl;
+        bgImg.classList.remove('hidden');
+      } else {
+        bgImg.classList.add('hidden');
+      }
     }
 
     async function handleIssueCertificateSubmit() {
-      if (!isAdminOrSuperAdmin()) return;
+      if (!canManageMenu('sertifikat')) return;
       const activityName = document.getElementById('certActivityName').value.trim();
       const eventDate = document.getElementById('certEventDate').value.trim();
       const templateMode = document.getElementById('certDesignMode').value;
+      const templateUrl = (document.getElementById('certTemplateUrl')?.value || '').trim();
 
       const recipients = state.roleAssignments
         .filter((r) => String(r.nama_lengkap || '').trim() !== '')
@@ -1518,21 +1980,27 @@
         });
       }
 
-      const res = await apiPost({
+      const payload = {
         action: 'issueCertificate',
         activity_name: activityName,
         event_date: eventDate,
         template_mode: templateMode,
+        template_url: templateUrl,
         recipients,
         issued_by: state.user.nama_asli || 'Super Admin'
-      });
+      };
 
+      if (state.uploadedTemplateDataUrl && !templateUrl) {
+        payload.template_base64 = state.uploadedTemplateDataUrl;
+      }
+
+      const res = await apiPost(payload);
       if (res.status === 'ok') {
         playAlertChime();
         if (res.certificates) state.certificates = res.certificates;
         if (res.notifications) state.notifications = res.notifications;
         renderAllViews();
-        alert('Sertifikat berhasil diterbitkan & pemberitahuan lonceng sudah aktif.');
+        alert('Sertifikat & template berhasil diterbitkan.');
       } else {
         alert(res.message || 'Gagal menerbitkan sertifikat.');
       }
@@ -1540,316 +2008,3 @@
 
     async function handleUpsertReportSubmit(e) {
       e.preventDefault();
-      if (!isAdminOrSuperAdmin()) return;
-
-      const yearFolder = document.getElementById('rptYear').value.trim();
-      const monthName = document.getElementById('rptMonth').value;
-      const title = document.getElementById('rptTitle').value.trim();
-      let pdfUrl = document.getElementById('rptPdfUrl').value.trim();
-      const fileInput = document.getElementById('rptPdfFile');
-
-      if (!pdfUrl && fileInput.files && fileInput.files[0]) {
-        pdfUrl = URL.createObjectURL(fileInput.files[0]);
-      }
-
-      const payload = {
-        action: 'upsertActivityReport',
-        year_folder: yearFolder,
-        month_name: monthName,
-        title,
-        pdf_url: pdfUrl,
-        updated_by: state.user.nama_asli || 'Super Admin'
-      };
-
-      const res = await apiPost(payload);
-      if (res.status === 'ok' && res.activityReports) {
-        state.activityReports = res.activityReports;
-      } else {
-        state.activityReports.push({
-          id: 'RPT-' + Date.now(),
-          year_folder: yearFolder,
-          month_name: monthName,
-          title,
-          pdf_url: pdfUrl
-        });
-      }
-
-      document.getElementById('reportAdminForm').reset();
-      document.getElementById('rptYear').value = yearFolder;
-      renderActivityReports();
-    }
-
-    function renderActivityReports() {
-      const container = document.getElementById('activityReportsFolders');
-      if (!state.activityReports || state.activityReports.length === 0) {
-        container.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center">Belum ada folder tahun atau file PDF laporan kegiatan.</p>';
-        return;
-      }
-
-      const groupedByYear = {};
-      state.activityReports.forEach((r) => {
-        const yr = String(r.year_folder || 'Tanpa Tahun').trim();
-        if (!groupedByYear[yr]) groupedByYear[yr] = [];
-        groupedByYear[yr].push(r);
-      });
-
-      container.innerHTML = Object.keys(groupedByYear).sort().reverse().map((yr) => {
-        const items = groupedByYear[yr];
-        return `
-          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="font-extrabold text-sm text-blue-950">📁 Folder Tahun ${escapeHtml(yr)}</h4>
-              <span class="text-[11px] text-slate-500">${items.length} file PDF bulanan</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
-              ${items.map((item) => `
-                <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <p class="font-bold text-slate-800 truncate">${escapeHtml(item.month_name || 'Bulan')}</p>
-                    <p class="text-[11px] text-slate-500 truncate">${escapeHtml(item.title || 'Laporan PDF')}</p>
-                  </div>
-                  ${item.pdf_url
-                    ? `<a href="${escapeHtml(item.pdf_url)}" target="_blank" rel="noopener"
-                        class="shrink-0 px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white font-semibold">
-                        Unduh PDF
-                      </a>`
-                    : `<span class="shrink-0 text-[11px] text-slate-400">Belum ada file</span>`
-                  }
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function formatRupiah(num) {
-      const n = Number(num || 0);
-      return 'Rp ' + n.toLocaleString('id-ID');
-    }
-
-    async function handleAddFinanceSubmit(e) {
-      e.preventDefault();
-      if (!isAdminOrSuperAdmin()) return;
-
-      const txDate = document.getElementById('finDate').value;
-      const txType = document.getElementById('finType').value;
-      const amount = Number(document.getElementById('finAmount').value || 0);
-      const description = document.getElementById('finDesc').value.trim();
-
-      const res = await apiPost({
-        action: 'addFinanceTransaction',
-        tx_date: txDate,
-        tx_type: txType,
-        amount,
-        description,
-        created_by: state.user.nama_asli || 'Super Admin'
-      });
-
-      if (res.status === 'ok' && res.finance) {
-        state.finance = res.finance;
-      } else {
-        const txs = Array.isArray(state.finance.transactions) ? state.finance.transactions : [];
-        txs.push({ tx_date: txDate, tx_type: txType, amount, description });
-        let masuk = 0, keluar = 0;
-        txs.forEach((t) => {
-          if (t.tx_type === 'keluar') keluar += Number(t.amount || 0);
-          else masuk += Number(t.amount || 0);
-        });
-        state.finance = {
-          total_uang_kas: masuk,
-          total_pengeluaran: keluar,
-          sisa_kas: masuk - keluar,
-          transactions: txs
-        };
-      }
-
-      document.getElementById('financeAdminForm').reset();
-      renderFinance();
-    }
-
-    function renderFinance() {
-      const fin = state.finance || { total_uang_kas: 0, total_pengeluaran: 0, sisa_kas: 0, transactions: [] };
-      document.getElementById('finTotalKas').textContent = formatRupiah(fin.total_uang_kas);
-      document.getElementById('finTotalKeluar').textContent = formatRupiah(fin.total_pengeluaran);
-      document.getElementById('finSisaKas').textContent = formatRupiah(fin.sisa_kas);
-
-      const tbody = document.getElementById('financeTableBody');
-      const list = Array.isArray(fin.transactions) ? fin.transactions : [];
-      if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" class="py-4 px-3 text-center text-slate-400">Belum ada catatan transaksi kas KKG.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = [...list].reverse().map((t) => {
-        const isOut = String(t.tx_type || '').toLowerCase() === 'keluar';
-        return `
-          <tr>
-            <td class="py-2.5 px-3 whitespace-nowrap">${escapeHtml(t.tx_date || '')}</td>
-            <td class="py-2.5 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isOut ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">
-                ${isOut ? 'Keluar' : 'Masuk'}
-              </span>
-            </td>
-            <td class="py-2.5 px-3">${escapeHtml(t.description || '')}</td>
-            <td class="py-2.5 px-3 text-right font-semibold ${isOut ? 'text-rose-700' : 'text-emerald-700'}">
-              ${isOut ? '-' : '+'} ${formatRupiah(t.amount)}
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function handleSaveSocialSubmit(e) {
-      e.preventDefault();
-      if (!isAdminOrSuperAdmin()) return;
-
-      const platform = document.getElementById('socPlatform').value;
-      const handle = document.getElementById('socHandle').value.trim();
-      const url = document.getElementById('socUrl').value.trim();
-      const description = document.getElementById('socDesc').value.trim();
-
-      const res = await apiPost({
-        action: 'upsertSocialMedia',
-        platform,
-        handle,
-        url,
-        description,
-        updated_by: state.user.nama_asli || 'Super Admin'
-      });
-
-      if (res.status === 'ok' && res.socialMedia) {
-        state.socialMedia = res.socialMedia;
-      } else {
-        const idx = state.socialMedia.findIndex((s) => String(s.platform).toLowerCase() === platform.toLowerCase());
-        const updated = { platform, channel_name: 'KKG R.A. Kartini Sekbin 1', handle, url, description };
-        if (idx > -1) state.socialMedia[idx] = Object.assign({}, state.socialMedia[idx], updated);
-        else state.socialMedia.push(updated);
-      }
-
-      document.getElementById('socialAdminForm').reset();
-      renderSocialMedia();
-    }
-
-    function renderSocialMedia() {
-      const container = document.getElementById('socialMediaCards');
-      const icons = { YouTube: '▶️', TikTok: '🎵', Instagram: '📸', FB: '📘' };
-      const order = ['YouTube', 'TikTok', 'Instagram', 'FB'];
-
-      const sorted = [...state.socialMedia].sort((a, b) => {
-        const ia = order.indexOf(a.platform);
-        const ib = order.indexOf(b.platform);
-        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-      });
-
-      container.innerHTML = sorted.map((item) => {
-        const p = item.platform || 'Kanal';
-        return `
-          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/60 flex items-start justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="text-lg">${icons[p] || '🌐'}</span>
-                <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(p)}</h4>
-              </div>
-              <p class="text-xs font-semibold text-blue-800">${escapeHtml(item.handle || '@kkgkartinisekbin1')}</p>
-              <p class="text-xs text-slate-500">${escapeHtml(item.description || '')}</p>
-            </div>
-            ${item.url
-              ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener"
-                  class="shrink-0 px-3 py-1.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold">
-                  Lihat Kanal
-                </a>`
-              : `<span class="shrink-0 text-[11px] text-slate-400">Tautan belum diatur</span>`
-            }
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function handleSubmitAttendance(e) {
-      e.preventDefault();
-      const record = {
-        action: 'submitAttendance',
-        activity_name: document.getElementById('attActivity').value.trim(),
-        nama_lengkap: document.getElementById('attNama').value.trim(),
-        nip: document.getElementById('attNip').value.trim(),
-        asal_sekolah: document.getElementById('attSekolah').value.trim(),
-        peran_kegiatan: 'Peserta'
-      };
-
-      const res = await apiPost(record);
-      if (res.status === 'ok' && res.attendance) {
-        state.attendance = res.attendance;
-      } else {
-        state.attendance.push(Object.assign({ id: 'ATT-' + Date.now() }, record));
-      }
-
-      syncRoleAssignmentsFromAttendance();
-      renderAllViews();
-      alert('Presensi kehadiran berhasil dicatat.');
-    }
-
-    function renderAttendanceSummary() {
-      const box = document.getElementById('attendanceListSummary');
-      if (!state.attendance || state.attendance.length === 0) {
-        box.innerHTML = '<p class="text-slate-400">Belum ada data presensi tercatat.</p>';
-        return;
-      }
-      box.innerHTML = [...state.attendance].reverse().slice(0, 10).map((a) => `
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-          <div>
-            <span class="font-bold text-slate-900">${escapeHtml(a.nama_lengkap || '')}</span>
-            <span class="text-slate-500">• ${escapeHtml(a.asal_sekolah || '')}</span>
-          </div>
-          <span class="font-semibold text-indigo-800">${escapeHtml(a.peran_kegiatan || 'Peserta')}</span>
-        </div>
-      `).join('');
-    }
-
-    async function handleSaveSettings(e) {
-      e.preventDefault();
-      if (!isAdminOrSuperAdmin()) return;
-
-      const payload = {
-        action: 'saveSettings',
-        marquee_text: document.getElementById('cfgMarquee').value.trim(),
-        presensi_open: document.getElementById('cfgPresensiOpen').value,
-        gps_lat: document.getElementById('cfgGpsLat').value.trim(),
-        gps_lng: document.getElementById('cfgGpsLng').value.trim(),
-        gps_radius_meters: document.getElementById('cfgGpsRadius').value.trim(),
-        updated_by: state.user.nama_asli || 'Super Admin'
-      };
-
-      const res = await apiPost(payload);
-      state.settings = Object.assign({}, state.settings, payload);
-      if (res.status === 'ok' && res.settings) {
-        state.settings = Object.assign({}, state.settings, res.settings);
-      }
-      renderAllViews();
-      alert('Pengaturan sistem berhasil disimpan.');
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    (async function initApp() {
-      applyKartiniLogo();
-      renderAllViews();
-      if (GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('GANTI_DENGAN_URL_WEB_APP_ANDA')) {
-        try {
-          const res = await apiGet('getBootstrap');
-          if (res.status === 'ok' && res.data) {
-            applyBootstrap(res.data);
-          }
-        } catch (_) {}
-      }
-    })();
-  </script>
-</body>
-</html>
