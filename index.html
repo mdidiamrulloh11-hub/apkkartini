@@ -3,484 +3,605 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rumah Kartini — KKG R.A. Kartini Kecamatan Bumiayu</title>
+  <title>RUMAH KARTINI — KKG R.A. KARTINI SEKBIB 1</title>
   <style>
     :root {
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --accent: #d97706;
-      --bg: #f1f5f9;
+      --blue-dark: #133878;
+      --blue-mid: #1c55b8;
+      --blue-light: #2b7de9;
+      --bg-page: #edf2f8;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --success: #15803d;
-      --danger: #b91c1c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background: var(--bg-page);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 48px;
+      padding: 16px 12px 42px;
+      display: flex;
+      justify-content: center;
     }
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+      border: 1px solid #dbe4f0;
+    }
+    .dash-bg {
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 8px;
+      margin-top: 8px;
+    }
+    .hero-header {
+      background: linear-gradient(160deg, var(--blue-dark) 0%, var(--blue-mid) 58%, var(--blue-light) 100%);
       color: #fff;
-      padding: 18px 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+      border-radius: 18px;
+      padding: 22px 16px 20px;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(19, 56, 120, 0.24);
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-    .header-flex {
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: center; gap: 12px;
+    .logo-box {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      background: #ffffff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     }
-    .badge {
-      display: inline-block; background: rgba(255,255,255,.16);
-      padding: 3px 10px; border-radius: 999px; font-size: 12px; margin-bottom: 4px;
+    .hero-header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
     }
+    .hero-sub {
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-top: 4px;
+    }
+    .hero-pill {
+      display: inline-block;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .hero-loc {
+      font-size: 11.5px;
+      color: #dbeafe;
+      margin-top: 8px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      margin-top: 18px;
+    }
+    .auth-tab {
+      background: transparent;
+      border: none;
+      padding: 12px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+    }
+    .auth-tab.active {
+      color: var(--blue-mid);
+      border-bottom-color: var(--blue-mid);
+    }
+    .auth-form {
+      padding: 14px 4px 6px;
+    }
+    .field-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-top: 10px;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--blue-mid);
+    }
+    select.field-input, textarea.field-input {
+      font-size: 13px;
+    }
+    textarea.field-input {
+      min-height: 76px;
+      resize: vertical;
+    }
+    .btn-primary-full {
+      width: 100%;
+      margin-top: 14px;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.25);
+    }
+    .btn-primary-full:hover {
+      background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
+    }
+    .divider-dot {
+      border: none;
+      border-top: 1px dashed #cbd5e1;
+      margin: 22px 0 14px;
+    }
+    .footer-dev {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      padding-bottom: 4px;
+    }
+    .footer-dev strong {
+      color: #1e293b;
+      font-weight: 800;
+    }
+
+    /* Dashboard Styles */
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px; margin-top: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    h2 { font-size: 18px; margin-bottom: 10px; color: var(--primary-dark); }
-    h3 { font-size: 15px; margin-bottom: 8px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin: 8px 0 4px; }
-    input, select, textarea {
-      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1;
-      border-radius: 8px; font-size: 14px; background: #fff;
+    .welcome-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .welcome-label { font-size: 12px; color: var(--muted); }
+    .welcome-name { font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.25; margin-top: 2px; }
+    .welcome-org { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .action-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .top-btn-row { display: flex; align-items: center; gap: 6px; }
+    .bell-btn {
+      position: relative; background: #fef9c3; border: 1px solid #fde047;
+      border-radius: 10px; padding: 6px 9px; font-size: 14px; cursor: pointer;
     }
-    textarea { min-height: 80px; resize: vertical; }
-    button {
-      background: var(--primary); color: #fff; border: none;
-      padding: 9px 14px; border-radius: 8px; font-size: 14px;
-      font-weight: 600; cursor: pointer;
+    .badge-count {
+      position: absolute; top: -5px; right: -5px; background: #dc2626; color: #fff;
+      font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center; padding: 0 4px;
     }
-    button:hover { background: var(--primary-dark); }
-    button.secondary { background: #e2e8f0; color: var(--text); }
-    button.secondary:hover { background: #cbd5e1; }
-    button.danger { background: var(--danger); }
-    button.sm { padding: 6px 10px; font-size: 12px; }
-    .row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .tab-btn { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .alert {
-      padding: 10px 14px; border-radius: 8px; margin-top: 12px;
-      font-size: 14px; display: none;
+    .btn-keluar {
+      background: #dc2626; color: #fff; border: none; border-radius: 10px;
+      padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
+    .btn-edit-akun {
+      background: #1d70e8; color: #fff; border: none; border-radius: 10px;
+      padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .role-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .badge-super {
+      background: #ffedd5; color: #c2410c; border: 1px solid #fdba74;
+      font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    }
+    .badge-menu-all {
+      background: #fef9c3; color: #854d0e; border: 1px solid #fde047;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 10px;
+    }
+    .panel-super {
+      background: #fffbeb; border: 1px solid #fcd34d; border-radius: 16px;
+      padding: 13px 14px; margin-top: 10px; display: flex; align-items: center;
+      gap: 12px; cursor: pointer;
+    }
+    .panel-super-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: #fef3c7;
+      border: 1px solid #fde68a; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .panel-super-title { font-size: 15px; font-weight: 800; color: #1e293b; }
+    .panel-super-desc { font-size: 12px; color: #475569; margin-top: 2px; }
+    .section-heading { font-size: 13px; font-weight: 700; color: #475569; margin: 14px 2px 8px; }
+    .menu-card {
+      display: flex; align-items: center; gap: 12px; padding: 13px 14px;
+      border-radius: 16px; margin-bottom: 10px; cursor: pointer;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+    }
+    .menu-icon-box {
+      width: 44px; height: 44px; border-radius: 12px; background: #ffffff;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      flex-shrink: 0; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .menu-title { font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.25; }
+    .menu-sub { font-size: 12px; color: #475569; margin-top: 2px; line-height: 1.35; }
+    .c-green { background: #ecfdf5; border-color: #a7f3d0; }
+    .c-blue { background: #eff6ff; border-color: #bfdbfe; }
+    .c-amber { background: #fffbeb; border-color: #fde68a; }
+    .c-purple { background: #f5f3ff; border-color: #ddd6fe; }
+    .c-pink { background: #fdf2f8; border-color: #fbcfe8; }
+    .c-mint { background: #f0fdf4; border-color: #bbf7d0; }
+    .c-sky { background: #f0f9ff; border-color: #bae6fd; }
+    .c-peach { background: #fff7ed; border-color: #fed7aa; }
+
+    .btn { background: var(--blue-mid); color: #fff; border: none; border-radius: 10px; padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn.sec { background: #e2e8f0; color: #0f172a; }
+    .btn.sm { padding: 6px 10px; font-size: 11.5px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin: 8px 0 3px; }
+    .alert { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; display: none; }
     .alert.show { display: block; }
-    .alert.ok { background: #dcfce7; color: var(--success); border: 1px solid #86efac; }
-    .alert.err { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
-    th { background: #f8fafc; }
-    .table-wrap { overflow-x: auto; }
+    .alert.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .alert.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .list-box { border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-top: 8px; background: #f8fafc; font-size: 12px; }
+    a.ext-link { color: var(--blue-mid); font-weight: 700; text-decoration: none; display: inline-block; margin-top: 4px; }
     .hidden { display: none !important; }
-    .small { font-size: 12px; color: var(--muted); }
-    .menu-item {
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px; background: #f8fafc;
-    }
-    a.link-btn {
-      display: inline-block; margin-top: 6px; color: var(--primary);
-      font-weight: 600; text-decoration: none; font-size: 13px;
-    }
-    .kta-box {
-      background: linear-gradient(135deg, #eff6ff, #fef3c7);
-      border: 1px solid #bfdbfe; border-radius: 12px; padding: 14px;
-    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap header-flex">
-      <div>
-        <span class="badge">Portal Terintegrasi</span>
-        <h1 id="portalTitle">Rumah Kartini</h1>
-        <div class="small" style="color:#e2e8f0" id="portalSub">KKG R.A. Kartini Kecamatan Bumiayu</div>
-      </div>
-      <div id="userBar" class="hidden" style="text-align:right">
-        <div id="userInfo" style="font-weight:700"></div>
-        <div class="small" style="color:#e2e8f0" id="userRoleInfo"></div>
-        <button class="secondary sm" style="margin-top:6px" onclick="logoutUser()">Keluar</button>
-      </div>
+  <div class="phone-frame">
+    <!-- Header Utama -->
+    <div class="hero-header">
+      <div class="logo-box">🏠</div>
+      <h1>RUMAH KARTINI</h1>
+      <div class="hero-sub">Pusat Informasi, Edukasi, Inovasi, dan Transparansi</div>
+      <div class="hero-pill">KKG R.A. KARTINI SEKBIB 1</div>
+      <div class="hero-loc">Kecamatan Bumiayu • Kabupaten Brebes</div>
     </div>
-  </header>
 
-  <main class="wrap">
     <div id="alertBox" class="alert"></div>
 
-    <!-- Pengaturan URL Backend -->
-    <div class="card">
-      <h3>Koneksi Backend Apps Script</h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/XXXX/exec" style="flex:1;min-width:240px" />
-        <button onclick="saveApiUrl()">Simpan URL</button>
-        <button class="secondary" onclick="testConnection()">Tes Koneksi</button>
+    <!-- Halaman Awal: Masuk / Buat Akun -->
+    <div id="authSection">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" onclick="switchAuth('login')">Masuk</button>
+        <button id="tabReg" class="auth-tab" onclick="switchAuth('reg')">Buat Akun</button>
       </div>
-      <div class="small" style="margin-top:6px">
-        Pastikan deploy Apps Script menggunakan <b>Execute as: Me</b> dan <b>Who has access: Anyone</b>.
+
+      <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+        <input type="text" id="loginNama" class="field-input" required placeholder="Nama Lengkap (Sesuai Pendaftaran)" />
+        <input type="password" id="loginPass" class="field-input" required placeholder="Password Pribadi Anda" />
+        <button type="submit" class="btn-primary-full">Masuk Aplikasi</button>
+      </form>
+
+      <form id="regForm" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <input type="text" id="regNama" class="field-input" required placeholder="Nama Lengkap" />
+        <select id="regJabatan" class="field-input">
+          <option value="Guru">Jabatan: Guru</option>
+          <option value="Kepala Sekolah">Jabatan: Kepala Sekolah</option>
+          <option value="Pengawas">Jabatan: Pengawas</option>
+          <option value="Super Admin">Jabatan: Super Admin</option>
+        </select>
+        <input type="text" id="regInstansi" class="field-input" required placeholder="Asal Sekolah / Instansi" />
+        <input type="text" id="regKode" class="field-input" required placeholder="Kode Akses" />
+        <input type="text" id="regNip" class="field-input" placeholder="NIP (Opsional)" />
+        <input type="text" id="regWa" class="field-input" placeholder="No. WA (Opsional)" />
+        <input type="password" id="regPass" class="field-input" required placeholder="Password Pribadi Anda" />
+        <button type="submit" class="btn-primary-full">Daftar & Masuk Aplikasi</button>
+      </form>
+
+      <hr class="divider-dot" />
+      <div class="footer-dev">
+        Pengembang:<br />
+        <strong>M. Didi Amrulloh, S.Pd.</strong><br />
+        NIP. 199201212022211001
       </div>
     </div>
 
-    <!-- Bagian Auth (Login / Daftar) -->
-    <div id="authSection" class="card">
-      <div class="row-btns" style="margin-top:0;margin-bottom:12px">
-        <button id="btnShowLogin" onclick="switchAuth('login')">Masuk</button>
-        <button id="btnShowRegister" class="secondary" onclick="switchAuth('register')">Daftar Akun Baru</button>
+    <!-- Dashboard Setelah Masuk -->
+    <div id="dashSection" class="dash-bg hidden">
+      <div class="card">
+        <div class="welcome-top">
+          <div>
+            <div class="welcome-label">Selamat Datang,</div>
+            <div id="uNama" class="welcome-name">M. Didi Amrulloh, S.Pd.</div>
+            <div id="uOrg" class="welcome-org">KKG R.A. Kartini</div>
+          </div>
+          <div class="action-stack">
+            <div class="top-btn-row">
+              <button class="bell-btn" onclick="openSub('sub-info')" title="Informasi & Undangan">
+                🔔<span id="notifBadge" class="badge-count hidden">0</span>
+              </button>
+              <button class="btn-keluar" onclick="logout()">Keluar</button>
+            </div>
+            <button class="btn-edit-akun" onclick="openSub('sub-akun')">✏️ Ubah Nama & Pass</button>
+          </div>
+        </div>
+        <div class="role-badges">
+          <span id="uRoleBadge" class="badge-super">🛡️ SUPER ADMIN</span>
+          <span id="uMenuBadge" class="badge-menu-all">✨ Admin Semua Menu (9/9)</span>
+        </div>
       </div>
 
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <h2>Masuk ke Rumah Kartini</h2>
-        <label>Nama Lengkap</label>
-        <input type="text" id="loginNama" required placeholder="Contoh: M. Didi Amrulloh, S.Pd." />
-        <label>Password Pribadi</label>
-        <input type="password" id="loginPass" required placeholder="Masukkan password" />
-        <div class="row-btns">
-          <button type="submit">Masuk</button>
-          <button type="button" class="secondary" onclick="openWaReset()">Lupa Password (WA)</button>
+      <div id="panelSuperAdmin" class="panel-super hidden" onclick="openSub('sub-superadmin')">
+        <div class="panel-super-icon">🛡️</div>
+        <div>
+          <div class="panel-super-title">Panel Kontrol Super Admin</div>
+          <div class="panel-super-desc">Atur admin tiap menu, masuk semua menu, kirim undangan & PDF</div>
         </div>
-      </form>
+      </div>
 
-      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
-        <h2>Daftar Akun Anggota / Pengurus</h2>
-        <div class="grid-2">
-          <div>
-            <label>Nama Lengkap</label>
-            <input type="text" id="regNama" required />
-            <label>Jabatan / Role</label>
-            <select id="regJabatan">
-              <option value="Guru">Guru</option>
-              <option value="Kepala Sekolah">Kepala Sekolah</option>
-              <option value="Pengawas">Pengawas</option>
-              <option value="Super Admin">Super Admin</option>
-            </select>
-            <label>Asal Sekolah / Instansi</label>
-            <input type="text" id="regInstansi" required />
-            <label>Kode Akses</label>
-            <input type="text" id="regKode" required placeholder="Masukkan kode akses sesuai role" />
-          </div>
-          <div>
-            <label>NIP (Opsional)</label>
-            <input type="text" id="regNip" />
-            <label>No. WhatsApp (Opsional)</label>
-            <input type="text" id="regWa" />
-            <label>Password Pribadi</label>
-            <input type="password" id="regPass" required />
-          </div>
+      <div class="section-heading">Pilih Layanan Aplikasi:</div>
+
+      <div class="menu-card c-green" onclick="openSub('sub-presensi')">
+        <div class="menu-icon-box">👆</div>
+        <div>
+          <div class="menu-title">Presensi Kehadiran KKG</div>
+          <div class="menu-sub">Verifikasi Sidik Jari HP & Lokasi GPS</div>
         </div>
-        <div class="row-btns">
-          <button type="submit">Daftar Sekarang</button>
+      </div>
+
+      <div class="menu-card c-blue" onclick="openLentera()">
+        <div class="menu-icon-box">💡</div>
+        <div>
+          <div class="menu-title">Lentera Kartini</div>
+          <div class="menu-sub">Aplikasi utama Lentera Kartini</div>
         </div>
-      </form>
+      </div>
+
+      <div class="menu-card c-amber" onclick="openSub('sub-sertifikat')">
+        <div class="menu-icon-box">🏅</div>
+        <div>
+          <div class="menu-title">Sertifikat Kegiatan KKG</div>
+          <div class="menu-sub">Unduh & verifikasi e-Sertifikat kegiatan KKG</div>
+        </div>
+      </div>
+
+      <div class="menu-card c-purple" onclick="openSub('sub-karya')">
+        <div class="menu-icon-box">📚</div>
+        <div>
+          <div class="menu-title">Kumpulan Karya KKG R.A. Kartini</div>
+          <div class="menu-sub">Unggah & jelajahi Modul Ajar, Media, PTK & Praktik Baik</div>
+        </div>
+      </div>
+
+      <div class="menu-card c-pink" onclick="openSub('sub-sosmed')">
+        <div class="menu-icon-box">📱</div>
+        <div>
+          <div class="menu-title">Social Media KKG R.A. Kartini</div>
+          <div class="menu-sub">YouTube, Instagram, Facebook & TikTok resmi KKG</div>
+        </div>
+      </div>
+
+      <div class="menu-card c-mint" onclick="openSub('sub-keuangan')">
+        <div class="menu-icon-box">💰</div>
+        <div>
+          <div class="menu-title">Laporan Keuangan KKG</div>
+          <div class="menu-sub">Debet, kredit bulanan & sisa kas (edit Admin/Super Admin)</div>
+        </div>
+      </div>
+
+      <div class="menu-card c-sky" onclick="openSub('sub-laporan')">
+        <div class="menu-icon-box">📅</div>
+        <div>
+          <div class="menu-title">Laporan Kegiatan Folder Tahun 2026</div>
+          <div class="menu-sub">Upload Admin/Super Admin • Download semua anggota</div>
+        </div>
+      </div>
+
+      <div class="menu-card c-peach" onclick="openSub('sub-tabungan')">
+        <div class="menu-icon-box">🏦</div>
+        <div>
+          <div class="menu-title">Laporan Tabungan KKG</div>
+          <div class="menu-sub">Tabungan bulanan per nama guru (input Admin/Super Admin)</div>
+        </div>
+      </div>
+
+      <div class="footer-dev" style="margin-top:14px">
+        Pengembang: <strong>M. Didi Amrulloh, S.Pd.</strong><br />
+        NIP. 199201212022211001
+      </div>
     </div>
 
-    <!-- Bagian Aplikasi Setelah Login -->
-    <div id="appSection" class="hidden">
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="beranda" onclick="showTab('beranda')">Beranda & Lentera Kartini</button>
-        <button class="tab-btn" data-tab="kegiatan" onclick="showTab('kegiatan')">Kegiatan & Presensi</button>
-        <button class="tab-btn" data-tab="karya" onclick="showTab('karya')">Kumpulan Karya</button>
-        <button class="tab-btn" data-tab="info" onclick="showTab('info')">Informasi & Undangan</button>
-        <button class="tab-btn" data-tab="keuangan" onclick="showTab('keuangan')">Keuangan & Tabungan</button>
-        <button class="tab-btn" data-tab="direktori" onclick="showTab('direktori')">Direktori Sekolah</button>
-        <button class="tab-btn" data-tab="profil" onclick="showTab('profil')">Profil & KTA</button>
-        <button id="tabBtnSuperAdmin" class="tab-btn hidden" data-tab="superadmin" onclick="showTab('superadmin')">Manajemen Super Admin</button>
+    <!-- Sub-halaman Layanan -->
+    <div id="subWrap" class="hidden">
+      <div class="btn-row">
+        <button class="btn sec sm" onclick="closeSub()">← Kembali</button>
       </div>
 
-      <!-- Tab Beranda -->
-      <div id="tab-beranda" class="card tab-panel">
-        <h2>Selamat Datang di Rumah Kartini</h2>
-        <p id="lenteraDesc" class="small" style="margin-bottom:12px"></p>
-        <a id="lenteraLink" class="link-btn" href="#" target="_blank" rel="noopener">Buka Lentera Kartini →</a>
-        <h3 style="margin-top:16px">Menu Aplikasi Eksternal</h3>
-        <div id="extMenuList" class="grid-3" style="margin-top:8px"></div>
+      <div id="sub-akun" class="card sub-item hidden">
+        <h3>✏️ Ubah Nama, Profil & Password</h3>
+        <div id="ktaInfo" class="list-box"></div>
+        <form onsubmit="handleUpdateAccount(event)">
+          <label>Nama Lengkap</label>
+          <input type="text" id="accNama" class="field-input" style="margin-top:0" required />
+          <label>Asal Sekolah / Instansi</label>
+          <input type="text" id="accInstansi" class="field-input" style="margin-top:0" required />
+          <label>NIP</label>
+          <input type="text" id="accNip" class="field-input" style="margin-top:0" />
+          <label>No. WA</label>
+          <input type="text" id="accWa" class="field-input" style="margin-top:0" />
+          <label>Password Saat Ini</label>
+          <input type="password" id="accPassLama" class="field-input" style="margin-top:0" required />
+          <label>Password Baru (Opsional)</label>
+          <input type="password" id="accPassBaru" class="field-input" style="margin-top:0" />
+          <div class="btn-row"><button type="submit" class="btn">Simpan</button></div>
+        </form>
       </div>
 
-      <!-- Tab Kegiatan & Presensi -->
-      <div id="tab-kegiatan" class="card tab-panel hidden">
-        <h2>Jadwal Kegiatan & Presensi KKG</h2>
-        <div class="row-btns">
-          <button onclick="loadKegiatan()">Muat Ulang Kegiatan</button>
+      <div id="sub-info" class="card sub-item hidden">
+        <h3>🔔 Informasi & Undangan KKG</h3>
+        <div class="btn-row">
+          <button class="btn sm" onclick="loadInfo()">Muat Ulang</button>
+          <button class="btn sec sm" onclick="markRead()">Tandai Dibaca</button>
         </div>
-        <div id="kegiatanList" class="table-wrap" style="margin-top:12px"></div>
+        <div id="infoList"></div>
+      </div>
 
-        <hr style="margin:18px 0;border:none;border-top:1px solid var(--border)" />
-        <h3>Kirim Presensi Kehadiran / Izin</h3>
+      <div id="sub-presensi" class="card sub-item hidden">
+        <h3>👆 Presensi Kehadiran KKG</h3>
         <form onsubmit="handlePresensi(event)">
           <label>Pilih Kegiatan</label>
-          <select id="presensiKegSelect" required></select>
+          <select id="pKegSelect" class="field-input" style="margin-top:0" required></select>
           <label>Jenis Presensi</label>
-          <select id="presensiJenis" onchange="toggleIzinFields()">
-            <option value="HADIR">Hadir (GPS)</option>
+          <select id="pJenis" class="field-input" style="margin-top:0" onchange="toggleIzin()">
+            <option value="HADIR">Hadir (Lokasi GPS)</option>
             <option value="IZIN">Izin / Tugas Dinas</option>
           </select>
-          <div id="izinFields" class="hidden">
+          <div id="pIzinBox" class="hidden">
             <label>Keterangan Izin</label>
-            <input type="text" id="presensiKetIzin" placeholder="Contoh: Tugas dinas kedinasan" />
-            <label>Tautan Surat / Bukti (Opsional)</label>
-            <input type="url" id="presensiBukti" placeholder="https://..." />
+            <input type="text" id="pKetIzin" class="field-input" style="margin-top:0" />
+            <label>Tautan Bukti (Opsional)</label>
+            <input type="url" id="pBukti" class="field-input" style="margin-top:0" />
           </div>
-          <div class="row-btns">
-            <button type="submit">Kirim Presensi</button>
-          </div>
+          <div class="btn-row"><button type="submit" class="btn">Kirim Presensi</button></div>
         </form>
+        <div id="kegJadwalList" class="list-box"></div>
       </div>
 
-      <!-- Tab Karya -->
-      <div id="tab-karya" class="card tab-panel hidden">
-        <h2>Kumpulan Karya KKG</h2>
-        <form onsubmit="handleSimpanKarya(event)">
-          <div class="grid-2">
-            <div>
-              <label>Judul Karya</label>
-              <input type="text" id="karyaJudul" required />
-              <label>Kategori</label>
-              <select id="karyaKategori" onchange="toggleCustomKategori()">
-                <option value="Modul Ajar">Modul Ajar</option>
-                <option value="Media Pembelajaran">Media Pembelajaran</option>
-                <option value="Artikel / Best Practice">Artikel / Best Practice</option>
-                <option value="Lainnya">Lainnya</option>
-              </select>
-              <div id="karyaKategoriCustomWrap" class="hidden">
-                <label>Kategori Kustom</label>
-                <input type="text" id="karyaKategoriCustom" placeholder="Tulis kategori..." />
-              </div>
-              <label>Jenis Galeri</label>
-              <select id="karyaTipeGaleri">
-                <option value="UMUM">Kumpulan Karya Anggota</option>
-                <option value="KARYA_BERSAMA">Karya Bersama KKG</option>
-              </select>
-            </div>
-            <div>
-              <label>Tautan Karya (Google Drive / Link)</label>
-              <input type="url" id="karyaLink" required placeholder="https://..." />
-              <label>Deskripsi</label>
-              <textarea id="karyaDeskripsi"></textarea>
-            </div>
+      <div id="sub-sertifikat" class="card sub-item hidden">
+        <h3>🏅 Sertifikat Kegiatan KKG</h3>
+        <label>Pilih Kegiatan</label>
+        <select id="sKegSelect" class="field-input" style="margin-top:0"></select>
+        <div class="btn-row"><button class="btn" onclick="cekSertifikat()">Cek E-Sertifikat</button></div>
+        <div id="sertifikatResult" class="list-box"></div>
+      </div>
+
+      <div id="sub-karya" class="card sub-item hidden">
+        <h3>📚 Kumpulan Karya KKG R.A. Kartini</h3>
+        <form onsubmit="handleKarya(event)">
+          <label>Judul Karya</label>
+          <input type="text" id="kJudul" class="field-input" style="margin-top:0" required />
+          <label>Kategori</label>
+          <select id="kKategori" class="field-input" style="margin-top:0" onchange="toggleKatLain()">
+            <option value="Modul Ajar">Modul Ajar</option>
+            <option value="Media">Media Pembelajaran</option>
+            <option value="PTK">PTK</option>
+            <option value="Praktik Baik">Praktik Baik</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+          <div id="kKatLainBox" class="hidden">
+            <label>Kategori Kustom</label>
+            <input type="text" id="kKatLain" class="field-input" style="margin-top:0" />
           </div>
-          <div class="row-btns">
-            <button type="submit">Publikasikan Karya</button>
-            <button type="button" class="secondary" onclick="loadKarya()">Muat Ulang Karya</button>
-          </div>
+          <label>Tautan File / Karya</label>
+          <input type="url" id="kLink" class="field-input" style="margin-top:0" required placeholder="https://..." />
+          <label>Deskripsi</label>
+          <textarea id="kDesk" class="field-input" style="margin-top:0"></textarea>
+          <div class="btn-row"><button type="submit" class="btn">Unggah Karya</button></div>
         </form>
-        <div id="karyaList" style="margin-top:16px"></div>
+        <div id="karyaList"></div>
       </div>
 
-      <!-- Tab Informasi & Undangan -->
-      <div id="tab-info" class="card tab-panel hidden">
-        <h2>Informasi & Undangan KKG</h2>
-        <div class="row-btns">
-          <button onclick="loadNotifikasi()">Muat Informasi</button>
-          <button class="secondary" onclick="markAllRead()">Tandai Semua Dibaca</button>
-        </div>
-        <div id="notifList" style="margin-top:12px"></div>
+      <div id="sub-sosmed" class="card sub-item hidden">
+        <h3>📱 Social Media KKG R.A. Kartini</h3>
+        <div id="sosmedList" class="list-box"></div>
       </div>
 
-      <!-- Tab Keuangan & Tabungan -->
-      <div id="tab-keuangan" class="card tab-panel hidden">
-        <h2>Ringkasan Keuangan & Tabungan KKG</h2>
-        <div class="row-btns">
-          <button onclick="loadKeuanganTabungan()">Muat Data Keuangan & Tabungan</button>
-        </div>
-        <div id="keuanganSummary" class="grid-3" style="margin-top:12px"></div>
-        <div id="keuanganTableWrap" class="table-wrap" style="margin-top:12px"></div>
+      <div id="sub-keuangan" class="card sub-item hidden">
+        <h3>💰 Laporan Keuangan KKG</h3>
+        <div id="kasRingkasan" class="list-box"></div>
+        <div id="kasList"></div>
       </div>
 
-      <!-- Tab Direktori Sekolah -->
-      <div id="tab-direktori" class="card tab-panel hidden">
-        <h2>Direktori Sekolah Sekbin I</h2>
-        <div class="row-btns">
-          <button onclick="loadDirektori()">Muat Ulang Direktori</button>
-        </div>
-        <div id="direktoriSekolahWrap" class="table-wrap" style="margin-top:12px"></div>
-        <h3 style="margin-top:16px">Daftar Anggota Terdaftar</h3>
-        <div id="direktoriAnggotaWrap" class="table-wrap" style="margin-top:8px"></div>
+      <div id="sub-laporan" class="card sub-item hidden">
+        <h3>📅 Laporan Kegiatan Folder Tahun 2026</h3>
+        <div id="lapList"></div>
       </div>
 
-      <!-- Tab Profil & KTA -->
-      <div id="tab-profil" class="card tab-panel hidden">
-        <h2>Profil Anggota & Kartu Tanda Anggota (KTA)</h2>
-        <div id="ktaCard" class="kta-box" style="margin-bottom:14px"></div>
-        <form onsubmit="handleUpdateProfil(event)">
-          <div class="grid-2">
-            <div>
-              <label>Nama Lengkap Baru</label>
-              <input type="text" id="profNama" required />
-              <label>Asal Sekolah / Instansi</label>
-              <input type="text" id="profInstansi" required />
-              <label>NIP</label>
-              <input type="text" id="profNip" />
-            </div>
-            <div>
-              <label>No. WhatsApp</label>
-              <input type="text" id="profWa" />
-              <label>Password Saat Ini (Wajib)</label>
-              <input type="password" id="profPassLama" required />
-              <label>Password Baru (Kosongkan jika tidak diubah)</label>
-              <input type="password" id="profPassBaru" />
-            </div>
-          </div>
-          <div class="row-btns">
-            <button type="submit">Simpan Perubahan Profil</button>
-          </div>
+      <div id="sub-tabungan" class="card sub-item hidden">
+        <h3>🏦 Laporan Tabungan KKG</h3>
+        <div id="tabRingkasan" class="list-box"></div>
+        <div id="tabList"></div>
+      </div>
+
+      <div id="sub-superadmin" class="card sub-item hidden">
+        <h3>🛡️ Panel Kontrol Super Admin</h3>
+        <form onsubmit="handleSimpanAdminMenu(event)">
+          <label>Menu</label>
+          <select id="saMenuSelect" class="field-input" style="margin-top:0"></select>
+          <label>Admin Penanggung Jawab</label>
+          <select id="saAdminSelect" class="field-input" style="margin-top:0"></select>
+          <div class="btn-row"><button type="submit" class="btn sm">Simpan Penugasan</button></div>
         </form>
-      </div>
+        <div id="saMenuTable" class="list-box"></div>
 
-      <!-- Tab Super Admin -->
-      <div id="tab-superadmin" class="card tab-panel hidden">
-        <h2>Manajemen Super Admin & Pengurus KKG</h2>
-        <div class="row-btns">
-          <button onclick="loadSuperAdmin()">Muat Data Super Admin</button>
-        </div>
-
-        <h3 style="margin-top:16px">Atur Penugasan Admin Menu</h3>
-        <form onsubmit="handleSimpanAdminMenu(event)" class="grid-2">
-          <div>
-            <label>Pilih Menu</label>
-            <select id="admMenuKey"></select>
-          </div>
-          <div>
-            <label>Pilih Pengurus / Admin Tugas</label>
-            <select id="admNamaTugas"></select>
-          </div>
-          <div class="row-btns" style="grid-column:1/-1;margin-top:4px">
-            <button type="submit">Simpan Admin Menu</button>
-          </div>
+        <h4 style="margin-top:12px;font-size:13px">Kirim Informasi / Undangan Baru</h4>
+        <form onsubmit="handleKirimInfo(event)">
+          <label>Kategori</label>
+          <select id="infoKat" class="field-input" style="margin-top:0">
+            <option value="Undangan Kegiatan">Undangan Kegiatan</option>
+            <option value="Informasi">Informasi</option>
+          </select>
+          <label>Judul</label>
+          <input type="text" id="infoJudul" class="field-input" style="margin-top:0" required />
+          <label>Isi Pesan</label>
+          <textarea id="infoPesan" class="field-input" style="margin-top:0" required></textarea>
+          <label>Tanggal Kegiatan</label>
+          <input type="text" id="infoTgl" class="field-input" style="margin-top:0" placeholder="15/12/2026" />
+          <label>Lokasi</label>
+          <input type="text" id="infoLok" class="field-input" style="margin-top:0" placeholder="Sekbin 1 Bumiayu" />
+          <label>Tautan PDF (Opsional)</label>
+          <input type="url" id="infoPdf" class="field-input" style="margin-top:0" placeholder="https://..." />
+          <div class="btn-row"><button type="submit" class="btn sm">Terbitkan Undangan / Info</button></div>
         </form>
-        <div id="admMenuTableWrap" class="table-wrap" style="margin-top:12px"></div>
-
-        <h3 style="margin-top:18px">Daftar Pengguna & Reset Password</h3>
-        <div id="admUsersWrap" class="table-wrap"></div>
-
-        <h3 style="margin-top:18px">Log Aktivitas Terbaru</h3>
-        <div id="admLogWrap" class="table-wrap"></div>
       </div>
     </div>
-  </main>
+  </div>
 
   <script>
-    const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxhHV28ug7zhGccgTXnFI0pYGT-IB20gc9VOw9OWVq9ZOfCVi9XtVpodOY2WXQKVQDFpg/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxhHV28ug7zhGccgTXnFI0pYGT-IB20gc9VOw9OWVq9ZOfCVi9XtVpodOY2WXQKVQDFpg/exec';
 
     let state = {
-      apiUrl: localStorage.getItem('rk_api_url') || DEFAULT_WEB_APP_URL,
-      user: JSON.parse(localStorage.getItem('rk_user') || 'null'),
-      portalConfig: null,
-      kegiatan: [],
-      superAdminData: null
+      user: JSON.parse(localStorage.getItem('rk_user_v3') || 'null'),
+      portal: null,
+      kegiatan: []
     };
 
-    if (!localStorage.getItem('rk_api_url')) {
-      localStorage.setItem('rk_api_url', DEFAULT_WEB_APP_URL);
-    }
-    document.getElementById('apiUrlInput').value = state.apiUrl;
-
     function showAlert(msg, type = 'ok') {
-      const box = document.getElementById('alertBox');
-      box.textContent = msg;
-      box.className = 'alert show ' + type;
+      const el = document.getElementById('alertBox');
+      el.textContent = msg;
+      el.className = 'alert show ' + type;
     }
 
-    function saveApiUrl() {
-      const val = document.getElementById('apiUrlInput').value.trim();
-      if (!val) return showAlert('URL Web App tidak boleh kosong.', 'err');
-      state.apiUrl = val;
-      localStorage.setItem('rk_api_url', val);
-      showAlert('URL Web App berhasil disimpan.');
-      loadPortalConfig();
-    }
-
-    async function callApi(action, payload = {}) {
-      if (!state.apiUrl) {
-        throw new Error('Silakan isi Web App URL Apps Script (/exec) terlebih dahulu.');
-      }
-      const res = await fetch(state.apiUrl, {
+    async function api(action, payload = {}) {
+      const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action, ...payload })
       });
       const data = await res.json();
-      if (!res.ok || data.status === 'error') {
-        throw new Error(data.message || 'Permintaan gagal diproses.');
-      }
+      if (!res.ok || data.status === 'error') throw new Error(data.message || 'Gagal menghubungi server.');
       return data;
-    }
-
-    async function testConnection() {
-      try {
-        const res = await callApi('ambilKonfigurasiPortal');
-        state.portalConfig = res;
-        applyPortalConfig(res);
-        showAlert('Koneksi ke Backend Rumah Kartini berhasil!');
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
-    }
-
-    async function loadPortalConfig() {
-      try {
-        const res = await callApi('ambilKonfigurasiPortal');
-        state.portalConfig = res;
-        applyPortalConfig(res);
-      } catch (_) {}
-    }
-
-    function applyPortalConfig(res) {
-      if (!res || !res.portal) return;
-      document.getElementById('portalTitle').textContent = res.portal.namaRumah || 'Rumah Kartini';
-      document.getElementById('portalSub').textContent = res.portal.namaKkg || 'KKG R.A. Kartini Kecamatan Bumiayu';
-      document.getElementById('lenteraDesc').textContent = res.portal.aplikasiUtama?.deskripsi || '';
-      const linkEl = document.getElementById('lenteraLink');
-      linkEl.href = res.portal.aplikasiUtama?.url || '#';
-      linkEl.textContent = 'Buka ' + (res.portal.aplikasiUtama?.nama || 'Lentera Kartini') + ' →';
-
-      const extWrap = document.getElementById('extMenuList');
-      extWrap.innerHTML = '';
-      (res.menuEksternal || []).filter(m => m.aktif).forEach(m => {
-        const div = document.createElement('div');
-        div.className = 'menu-item';
-        div.style.background = m.warna || '#f8fafc';
-        div.innerHTML = `<strong>${escapeHtml(m.ikon)} ${escapeHtml(m.judul)}</strong><p class="small">${escapeHtml(m.deskripsi)}</p><a class="link-btn" href="${escapeHtml(m.url)}" target="_blank" rel="noopener">Buka →</a>`;
-        extWrap.appendChild(div);
-      });
-    }
-
-    function openWaReset() {
-      const wa = state.portalConfig?.portal?.waLupaPassword || '085877507497';
-      const cleanWa = wa.replace(/\D/g, '').replace(/^0/, '62');
-      window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent('Halo Admin Rumah Kartini, saya lupa password akun saya.')}`, '_blank');
     }
 
     function switchAuth(mode) {
       const isLogin = mode === 'login';
       document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
-      document.getElementById('btnShowLogin').className = isLogin ? '' : 'secondary';
-      document.getElementById('btnShowRegister').className = isLogin ? 'secondary' : '';
+      document.getElementById('regForm').classList.toggle('hidden', isLogin);
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabReg').classList.toggle('active', !isLogin);
     }
 
     async function handleLogin(e) {
       e.preventDefault();
       try {
-        const nama = document.getElementById('loginNama').value.trim();
-        const pass = document.getElementById('loginPass').value;
-        const res = await callApi('prosesLogin', { nama, pass });
-        setSession(res);
-        showAlert('Berhasil masuk sebagai ' + res.nama);
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+        const res = await api('prosesLogin', {
+          nama: document.getElementById('loginNama').value.trim(),
+          pass: document.getElementById('loginPass').value
+        });
+        setUser(res);
+        showAlert('Selamat datang, ' + res.nama);
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
     async function handleRegister(e) {
       e.preventDefault();
       try {
-        const res = await callApi('prosesDaftar', {
+        const res = await api('prosesDaftar', {
           nama: document.getElementById('regNama').value.trim(),
           jabatan: document.getElementById('regJabatan').value,
           instansi: document.getElementById('regInstansi').value.trim(),
@@ -489,398 +610,322 @@
           noWa: document.getElementById('regWa').value.trim(),
           pass: document.getElementById('regPass').value
         });
-        setSession(res);
-        showAlert('Pendaftaran berhasil! Selamat datang, ' + res.nama);
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+        setUser(res);
+        showAlert('Akun berhasil dibuat untuk ' + res.nama);
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
-    function isSuperAdminUser() {
+    function isSuper() {
       const r = (state.user?.role || '').toLowerCase();
       const n = (state.user?.nama || '').toLowerCase();
       return r === 'super admin' || n.includes('didi amrulloh');
     }
 
-    function setSession(userData) {
-      state.user = userData;
-      localStorage.setItem('rk_user', JSON.stringify(userData));
-      renderAuthState();
-      loadPortalConfig();
-      loadKegiatan();
-      fillProfileForm();
-      if (isSuperAdminUser()) {
-        loadSuperAdmin();
-      }
+    function setUser(u) {
+      state.user = u;
+      localStorage.setItem('rk_user_v3', JSON.stringify(u));
+      renderUI();
+      initPortalAndBadges();
     }
 
-    function logoutUser() {
+    function logout() {
       state.user = null;
-      localStorage.removeItem('rk_user');
-      renderAuthState();
+      localStorage.removeItem('rk_user_v3');
+      closeSub();
+      renderUI();
     }
 
-    function renderAuthState() {
-      const loggedIn = !!state.user;
-      document.getElementById('authSection').classList.toggle('hidden', loggedIn);
-      document.getElementById('appSection').classList.toggle('hidden', !loggedIn);
-      document.getElementById('userBar').classList.toggle('hidden', !loggedIn);
-      document.getElementById('tabBtnSuperAdmin').classList.toggle('hidden', !(loggedIn && isSuperAdminUser()));
-      if (loggedIn) {
-        document.getElementById('userInfo').textContent = state.user.nama;
-        document.getElementById('userRoleInfo').textContent = `${state.user.role} • ${state.user.instansi}`;
-      }
+    function renderUI() {
+      const logged = !!state.user;
+      document.getElementById('authSection').classList.toggle('hidden', logged);
+      document.getElementById('dashSection').classList.toggle('hidden', !logged);
+      if (!logged) return;
+
+      document.getElementById('uNama').textContent = state.user.nama;
+      document.getElementById('uOrg').textContent = state.user.instansi || 'KKG R.A. Kartini';
+      const superUser = isSuper();
+      document.getElementById('uRoleBadge').textContent = superUser ? '🛡️ SUPER ADMIN' : ('👤 ' + (state.user.role || 'ANGGOTA').toUpperCase());
+      const menuCount = superUser ? 9 : (state.user.menuTerkelola?.length || 0);
+      document.getElementById('uMenuBadge').textContent = superUser ? '✨ Admin Semua Menu (9/9)' : `📋 Menu Dikelola (${menuCount})`;
+      document.getElementById('panelSuperAdmin').classList.toggle('hidden', !superUser);
     }
 
-    function showTab(tabName) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('tab-' + tabName).classList.remove('hidden');
+    async function initPortalAndBadges() {
+      try {
+        state.portal = await api('ambilKonfigurasiPortal');
+        if (state.user) {
+          const info = await api('ambilNotifikasiKKG', { nama: state.user.nama });
+          const badge = document.getElementById('notifBadge');
+          const unread = info.belumDibaca || 0;
+          badge.textContent = unread;
+          badge.classList.toggle('hidden', unread <= 0);
+        }
+      } catch (_) {}
+    }
 
-      if (tabName === 'kegiatan') loadKegiatan();
-      if (tabName === 'karya') loadKarya();
-      if (tabName === 'info') loadNotifikasi();
-      if (tabName === 'keuangan') loadKeuanganTabungan();
-      if (tabName === 'direktori') loadDirektori();
-      if (tabName === 'profil') fillProfileForm();
-      if (tabName === 'superadmin') loadSuperAdmin();
+    function openLentera() {
+      const url = state.portal?.portal?.aplikasiUtama?.url || 'https://zonarimba89-boop.github.io/lenterakartini';
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function openSub(id) {
+      document.getElementById('dashSection').classList.add('hidden');
+      document.getElementById('subWrap').classList.remove('hidden');
+      document.querySelectorAll('.sub-item').forEach(p => p.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+
+      if (id === 'sub-akun') fillAccount();
+      if (id === 'sub-info') loadInfo();
+      if (id === 'sub-presensi' || id === 'sub-sertifikat') loadKegiatan();
+      if (id === 'sub-karya') loadKarya();
+      if (id === 'sub-sosmed') renderSosmed();
+      if (id === 'sub-keuangan') loadKas();
+      if (id === 'sub-laporan') loadLaporan2026();
+      if (id === 'sub-tabungan') loadTabungan();
+      if (id === 'sub-superadmin') loadSuperAdmin();
+    }
+
+    function closeSub() {
+      document.getElementById('subWrap').classList.add('hidden');
+      if (state.user) document.getElementById('dashSection').classList.remove('hidden');
+    }
+
+    function fillAccount() {
+      document.getElementById('accNama').value = state.user.nama || '';
+      document.getElementById('accInstansi').value = state.user.instansi || '';
+      document.getElementById('accNip').value = state.user.nip || '';
+      document.getElementById('accWa').value = state.user.noWa || '';
+      document.getElementById('ktaInfo').innerHTML = `<b>KTA KKG R.A. Kartini</b><br/>Nama: ${esc(state.user.nama)}<br/>Role: ${esc(state.user.role)} | NIP: ${esc(state.user.nip || '-')}<br/>Instansi: ${esc(state.user.instansi)}`;
+    }
+
+    async function handleUpdateAccount(e) {
+      e.preventDefault();
+      try {
+        const res = await api('prosesUbahAkun', {
+          namaLama: state.user.nama,
+          namaBaru: document.getElementById('accNama').value.trim(),
+          instansiBaru: document.getElementById('accInstansi').value.trim(),
+          nipBaru: document.getElementById('accNip').value.trim(),
+          noWaBaru: document.getElementById('accWa').value.trim(),
+          passLama: document.getElementById('accPassLama').value,
+          passBaru: document.getElementById('accPassBaru').value
+        });
+        setUser({ ...state.user, nama: res.nama, instansi: res.instansi, nip: res.nip, noWa: res.noWa, menuTerkelola: res.menuTerkelola });
+        document.getElementById('accPassLama').value = '';
+        document.getElementById('accPassBaru').value = '';
+        showAlert(res.message);
+      } catch (err) { showAlert(err.message, 'err'); }
+    }
+
+    async function loadInfo() {
+      try {
+        const res = await api('ambilNotifikasiKKG', { nama: state.user.nama });
+        const badge = document.getElementById('notifBadge');
+        badge.textContent = res.belumDibaca || 0;
+        badge.classList.toggle('hidden', (res.belumDibaca || 0) <= 0);
+        const list = res.notifikasi || [];
+        document.getElementById('infoList').innerHTML = list.length ? list.map(n => `
+          <div class="list-box"><b>${esc(n.judul)}</b> (${esc(n.kategori)})<br/>${esc(n.pesan)}<br/><span class="welcome-org">${esc(n.tanggalKegiatan)} • ${esc(n.lokasi)}</span>${n.tautanPdf ? `<br/><a class="ext-link" href="${esc(n.tautanPdf)}" target="_blank">Buka PDF →</a>` : ''}</div>
+        `).join('') : '<div class="list-box">Belum ada informasi atau undangan.</div>';
+      } catch (err) { showAlert(err.message, 'err'); }
+    }
+
+    async function markRead() {
+      try {
+        await api('tandaiSemuaNotifDibaca', { nama: state.user.nama });
+        loadInfo();
+        showAlert('Semua notifikasi ditandai sudah dibaca.');
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
     async function loadKegiatan() {
       try {
-        const res = await callApi('ambilDaftarKegiatan', { nama: state.user?.nama || '' });
+        const res = await api('ambilDaftarKegiatan', { nama: state.user.nama });
         state.kegiatan = res.kegiatan || [];
-        const select = document.getElementById('presensiKegSelect');
-        select.innerHTML = '';
-        const listEl = document.getElementById('kegiatanList');
-        listEl.innerHTML = '';
-
-        if (!state.kegiatan.length) {
-          listEl.innerHTML = '<p class="small">Belum ada jadwal kegiatan.</p>';
-          return;
-        }
-
-        const tbl = document.createElement('table');
-        tbl.innerHTML = '<thead><tr><th>Kegiatan</th><th>Tanggal</th><th>Lokasi</th><th>Presensi</th><th>Notula</th></tr></thead><tbody></tbody>';
-        const tbody = tbl.querySelector('tbody');
-
+        const pSel = document.getElementById('pKegSelect');
+        const sSel = document.getElementById('sKegSelect');
+        pSel.innerHTML = '';
+        sSel.innerHTML = '';
         state.kegiatan.forEach(k => {
-          const opt = document.createElement('option');
-          opt.value = k.id;
-          opt.textContent = `${k.namaKegiatan} (${k.tanggalTampil}) — ${k.statusPresensi}`;
-          select.appendChild(opt);
-
-          const tr = document.createElement('tr');
-          tr.innerHTML = `<td><strong>${escapeHtml(k.namaKegiatan)}</strong></td><td>${escapeHtml(k.tanggalTampil)} ${escapeHtml(k.waktuMulai)}</td><td>${escapeHtml(k.lokasi)}</td><td>${escapeHtml(k.statusPresensi)} (${k.jumlahPeserta})</td><td>${escapeHtml(k.notula || '-')}</td>`;
-          tbody.appendChild(tr);
+          const o1 = document.createElement('option');
+          o1.value = k.id;
+          o1.textContent = `${k.namaKegiatan} (${k.tanggalTampil})`;
+          pSel.appendChild(o1);
+          sSel.appendChild(o1.cloneNode(true));
         });
-        listEl.appendChild(tbl);
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+        document.getElementById('kegJadwalList').innerHTML = state.kegiatan.length ? state.kegiatan.map(k =>
+          `<div style="margin-bottom:6px"><b>${esc(k.namaKegiatan)}</b> — ${esc(k.tanggalTampil)} (${esc(k.lokasi)}) [${esc(k.statusPresensi)}]</div>`
+        ).join('') : 'Belum ada kegiatan.';
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
-    function toggleIzinFields() {
-      const isIzin = document.getElementById('presensiJenis').value === 'IZIN';
-      document.getElementById('izinFields').classList.toggle('hidden', !isIzin);
+    function toggleIzin() {
+      document.getElementById('pIzinBox').classList.toggle('hidden', document.getElementById('pJenis').value !== 'IZIN');
     }
 
     async function handlePresensi(e) {
       e.preventDefault();
       try {
-        const jenis = document.getElementById('presensiJenis').value;
+        const jenis = document.getElementById('pJenis').value;
         const payload = {
-          idKegiatan: document.getElementById('presensiKegSelect').value,
+          idKegiatan: document.getElementById('pKegSelect').value,
           nama: state.user.nama,
           nip: state.user.nip || '-',
           jabatan: state.user.role || 'Guru',
           instansi: state.user.instansi || '-',
           jenisPresensi: jenis,
-          verifikasi: 'Web App'
+          verifikasi: 'Sidik Jari / GPS'
         };
-
         if (jenis === 'IZIN') {
-          payload.keteranganIzin = document.getElementById('presensiKetIzin').value;
-          payload.tautanBukti = document.getElementById('presensiBukti').value;
+          payload.keteranganIzin = document.getElementById('pKetIzin').value;
+          payload.tautanBukti = document.getElementById('pBukti').value;
         } else {
-          const pos = await getCurrentPositionPromise();
+          const pos = await new Promise((ok, fail) => {
+            if (!navigator.geolocation) return fail(new Error('GPS tidak didukung perangkat.'));
+            navigator.geolocation.getCurrentPosition(ok, () => fail(new Error('Aktifkan izin lokasi GPS.')));
+          });
           payload.lat = pos.coords.latitude;
           payload.lng = pos.coords.longitude;
         }
-
-        const res = await callApi('kirimPresensiKegiatan', payload);
+        const res = await api('kirimPresensiKegiatan', payload);
         showAlert(res.message);
-        loadKegiatan();
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
-    function getCurrentPositionPromise() {
-      return new Promise((resolve, reject) => {
-        if (!navigator.geolocation) return reject(new Error('Browser tidak mendukung GPS/Geolocation.'));
-        navigator.geolocation.getCurrentPosition(resolve, () => reject(new Error('Gagal mengambil lokasi GPS. Izinkan akses lokasi di browser.')));
-      });
+    async function cekSertifikat() {
+      try {
+        const idKeg = document.getElementById('sKegSelect').value;
+        const res = await api('ambilDataSertifikatPeserta', { idKegiatan: idKeg, nama: state.user.nama });
+        document.getElementById('sertifikatResult').innerHTML = `<b>E-Sertifikat Tersedia</b><br/>Nama: ${esc(res.peserta.nama)}<br/>Kegiatan: ${esc(res.desain.namaKegiatan)}<br/>No. Surat: ${esc(res.desain.nomorSurat)}<br/>Kode Verifikasi: ${esc(res.peserta.idPresensi)}`;
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
-    function toggleCustomKategori() {
-      const isOther = document.getElementById('karyaKategori').value === 'Lainnya';
-      document.getElementById('karyaKategoriCustomWrap').classList.toggle('hidden', !isOther);
+    function toggleKatLain() {
+      document.getElementById('kKatLainBox').classList.toggle('hidden', document.getElementById('kKategori').value !== 'Lainnya');
     }
 
-    async function handleSimpanKarya(e) {
+    async function handleKarya(e) {
       e.preventDefault();
       try {
-        const res = await callApi('simpanKaryaKKG', {
+        const res = await api('simpanKaryaKKG', {
           nama: state.user.nama,
           jabatan: state.user.role,
           instansi: state.user.instansi,
-          judul: document.getElementById('karyaJudul').value.trim(),
-          kategori: document.getElementById('karyaKategori').value,
-          kategoriCustom: document.getElementById('karyaKategoriCustom').value.trim(),
-          tipeGaleri: document.getElementById('karyaTipeGaleri').value,
-          linkManual: document.getElementById('karyaLink').value.trim(),
-          deskripsi: document.getElementById('karyaDeskripsi').value.trim()
+          judul: document.getElementById('kJudul').value.trim(),
+          kategori: document.getElementById('kKategori').value,
+          kategoriCustom: document.getElementById('kKatLain').value.trim(),
+          linkManual: document.getElementById('kLink').value.trim(),
+          deskripsi: document.getElementById('kDesk').value.trim()
         });
         showAlert(res.message);
         e.target.reset();
-        toggleCustomKategori();
         loadKarya();
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
     async function loadKarya() {
       try {
-        const res = await callApi('ambilDaftarKarya', { nama: state.user?.nama || '' });
-        const el = document.getElementById('karyaList');
+        const res = await api('ambilDaftarKarya', { nama: state.user.nama });
         const list = res.karya || [];
-        if (!list.length) return (el.innerHTML = '<p class="small">Belum ada karya terunggah.</p>');
-        el.innerHTML = list.map(item => `
-          <div class="menu-item" style="margin-bottom:10px">
-            <strong>${escapeHtml(item.judul)}</strong> <span class="small">(${escapeHtml(item.kategori)} • ${item.tipeGaleri === 'KARYA_BERSAMA' ? 'Karya Bersama' : 'Umum'} • ${escapeHtml(item.pembuat)})</span>
-            <p class="small">${escapeHtml(item.deskripsi)}</p>
-            ${item.tautan ? `<a class="link-btn" href="${escapeHtml(item.tautan)}" target="_blank" rel="noopener">Buka / Unduh Karya →</a>` : ''}
-          </div>
-        `).join('');
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+        document.getElementById('karyaList').innerHTML = list.map(k =>
+          `<div class="list-box"><b>${esc(k.judul)}</b> (${esc(k.kategori)}) — ${esc(k.pembuat)}<br/>${esc(k.deskripsi)}${k.tautan ? `<br/><a class="ext-link" href="${esc(k.tautan)}" target="_blank">Buka Karya →</a>` : ''}</div>`
+        ).join('');
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
-    async function loadNotifikasi() {
-      try {
-        const res = await callApi('ambilNotifikasiKKG', { nama: state.user?.nama || '' });
-        const el = document.getElementById('notifList');
-        const list = res.notifikasi || [];
-        if (!list.length) return (el.innerHTML = '<p class="small">Belum ada informasi atau undangan.</p>');
-        el.innerHTML = list.map(n => `
-          <div class="menu-item" style="margin-bottom:10px">
-            <strong>${n.unread ? '🔔 ' : ''}${escapeHtml(n.judul)}</strong> <span class="small">[${escapeHtml(n.kategori)} • ${escapeHtml(n.waktu)}]</span>
-            <p style="margin-top:4px;font-size:14px">${escapeHtml(n.pesan)}</p>
-            <div class="small">Tanggal: ${escapeHtml(n.tanggalKegiatan)} | Lokasi: ${escapeHtml(n.lokasi)}</div>
-            ${n.tautanPdf ? `<a class="link-btn" href="${escapeHtml(n.tautanPdf)}" target="_blank" rel="noopener">Lihat Lampiran PDF →</a>` : ''}
-          </div>
-        `).join('');
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+    function renderSosmed() {
+      const cfg = state.portal?.pengaturan || {};
+      const items = [
+        ['YouTube', cfg.LINK_YOUTUBE],
+        ['Instagram', cfg.LINK_INSTAGRAM],
+        ['Facebook', cfg.LINK_FACEBOOK],
+        ['TikTok', cfg.LINK_TIKTOK]
+      ];
+      document.getElementById('sosmedList').innerHTML = items.map(([label, url]) =>
+        `<div style="margin-bottom:8px"><b>${label}:</b> ${url ? `<a class="ext-link" href="${esc(url)}" target="_blank">${esc(url)}</a>` : 'Belum diatur di Pengaturan Sistem'}</div>`
+      ).join('');
     }
 
-    async function markAllRead() {
+    async function loadKas() {
       try {
-        await callApi('tandaiSemuaNotifDibaca', { nama: state.user.nama });
-        showAlert('Semua notifikasi ditandai sudah dibaca.');
-        loadNotifikasi();
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
-    }
-
-    async function loadKeuanganTabungan() {
-      try {
-        const [kas, tab] = await Promise.all([
-          callApi('ambilLaporanKeuangan', { nama: state.user?.nama || '' }),
-          callApi('ambilLaporanTabungan', { nama: state.user?.nama || '' })
-        ]);
+        const res = await api('ambilLaporanKeuangan', { nama: state.user.nama });
         const fmt = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-        document.getElementById('keuanganSummary').innerHTML = `
-          <div class="menu-item"><div class="small">Total Debet Kas</div><strong>${fmt(kas.totalDebet)}</strong></div>
-          <div class="menu-item"><div class="small">Total Kredit Kas</div><strong>${fmt(kas.totalKredit)}</strong></div>
-          <div class="menu-item"><div class="small">Sisa Kas / Total Tabungan</div><strong>${fmt(kas.sisaKas)} / ${fmt(tab.totalTabungan)}</strong></div>
-        `;
-        const rows = (kas.transaksi || []).slice(0, 15).map(t =>
-          `<tr><td>${escapeHtml(t.tanggal)}</td><td>${escapeHtml(t.uraian)}</td><td>${escapeHtml(t.jenis)}</td><td>${fmt(t.nominal)}</td><td>${escapeHtml(t.statusAudit)}</td></tr>`
+        document.getElementById('kasRingkasan').innerHTML = `Debet: <b>${fmt(res.totalDebet)}</b> | Kredit: <b>${fmt(res.totalKredit)}</b> | Sisa Kas: <b>${fmt(res.sisaKas)}</b>`;
+        document.getElementById('kasList').innerHTML = (res.transaksi || []).slice(0, 15).map(t =>
+          `<div class="list-box"><b>${esc(t.tanggal)}</b> — ${esc(t.uraian)} (${esc(t.jenis)} ${fmt(t.nominal)}) [${esc(t.statusAudit)}]</div>`
         ).join('');
-        document.getElementById('keuanganTableWrap').innerHTML = `
-          <table><thead><tr><th>Tanggal</th><th>Uraian</th><th>Jenis</th><th>Nominal</th><th>Status</th></tr></thead><tbody>${rows || '<tr><td colspan="5">Belum ada transaksi</td></tr>'}</tbody></table>
-        `;
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
-    async function loadDirektori() {
+    async function loadLaporan2026() {
       try {
-        const res = await callApi('ambilDirektoriSekolah', { nama: state.user?.nama || '' });
-        const sek = res.sekolah || [];
-        const sekRows = sek.map(s =>
-          `<tr><td>${escapeHtml(s.namaSekolah)}</td><td>${escapeHtml(s.npsn)}</td><td>${escapeHtml(s.desa)}</td><td>${escapeHtml(s.kepalaSekolah)}</td><td>${escapeHtml(s.noHp)}</td></tr>`
-        ).join('');
-        document.getElementById('direktoriSekolahWrap').innerHTML = `
-          <table><thead><tr><th>Nama Sekolah</th><th>NPSN</th><th>Desa</th><th>Kepala Sekolah</th><th>No. HP</th></tr></thead><tbody>${sekRows || '<tr><td colspan="5">Belum ada data sekolah</td></tr>'}</tbody></table>
-        `;
-
-        const ang = res.anggota || [];
-        const angRows = ang.map(a =>
-          `<tr><td>${escapeHtml(a.nama)}</td><td>${escapeHtml(a.role)}</td><td>${escapeHtml(a.instansi)}</td><td>${escapeHtml(a.nip)}</td><td>${escapeHtml(a.noWa)}</td></tr>`
-        ).join('');
-        document.getElementById('direktoriAnggotaWrap').innerHTML = `
-          <table><thead><tr><th>Nama</th><th>Jabatan</th><th>Instansi</th><th>NIP</th><th>No. WA</th></tr></thead><tbody>${angRows || '<tr><td colspan="5">Belum ada anggota</td></tr>'}</tbody></table>
-        `;
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+        const res = await api('ambilLaporanKegiatanTahunan');
+        const list = (res.laporan || []).filter(l => String(l.tahunFolder) === '2026');
+        document.getElementById('lapList').innerHTML = list.length ? list.map(l =>
+          `<div class="list-box"><b>${esc(l.judul)}</b> (${esc(l.bulan)} 2026)<br/>${esc(l.keterangan)}${l.tautan ? `<br/><a class="ext-link" href="${esc(l.tautan)}" target="_blank">Unduh / Lihat Dokumen →</a>` : ''}</div>`
+        ).join('') : '<div class="list-box">Belum ada laporan di Folder Tahun 2026.</div>';
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
-    function fillProfileForm() {
-      if (!state.user) return;
-      document.getElementById('profNama').value = state.user.nama || '';
-      document.getElementById('profInstansi').value = state.user.instansi || '';
-      document.getElementById('profNip').value = state.user.nip || '';
-      document.getElementById('profWa').value = state.user.noWa || '';
-      document.getElementById('ktaCard').innerHTML = `
-        <strong>Kartu Tanda Anggota — KKG R.A. Kartini Kecamatan Bumiayu</strong><br/>
-        Nama: <strong>${escapeHtml(state.user.nama)}</strong><br/>
-        Jabatan: ${escapeHtml(state.user.role)} | NIP: ${escapeHtml(state.user.nip || '-')}<br/>
-        Instansi: ${escapeHtml(state.user.instansi)} | No. WA: ${escapeHtml(state.user.noWa || '-')}
-      `;
-    }
-
-    async function handleUpdateProfil(e) {
-      e.preventDefault();
+    async function loadTabungan() {
       try {
-        const res = await callApi('prosesUbahAkun', {
-          namaLama: state.user.nama,
-          namaBaru: document.getElementById('profNama').value.trim(),
-          instansiBaru: document.getElementById('profInstansi').value.trim(),
-          nipBaru: document.getElementById('profNip').value.trim(),
-          noWaBaru: document.getElementById('profWa').value.trim(),
-          passLama: document.getElementById('profPassLama').value,
-          passBaru: document.getElementById('profPassBaru').value
-        });
-        const updated = {
-          ...state.user,
-          nama: res.nama,
-          instansi: res.instansi,
-          nip: res.nip,
-          noWa: res.noWa,
-          menuTerkelola: res.menuTerkelola
-        };
-        setSession(updated);
-        document.getElementById('profPassLama').value = '';
-        document.getElementById('profPassBaru').value = '';
-        showAlert(res.message);
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+        const res = await api('ambilLaporanTabungan', { nama: state.user.nama });
+        const fmt = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+        document.getElementById('tabRingkasan').innerHTML = `Total Tabungan KKG: <b>${fmt(res.totalTabungan)}</b>`;
+        document.getElementById('tabList').innerHTML = (res.catatan || []).slice(0, 15).map(c =>
+          `<div class="list-box"><b>${esc(c.namaGuru)}</b> (${esc(c.jenisTabungan)}) — ${esc(c.jenisMutasi)} ${fmt(c.nominal)} [${esc(c.tanggal)}]</div>`
+        ).join('');
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
     async function loadSuperAdmin() {
-      if (!isSuperAdminUser()) return;
+      if (!isSuper()) return;
       try {
-        const res = await callApi('ambilDataSuperAdmin', { adminNama: state.user.nama });
-        state.superAdminData = res;
-
-        const menuSel = document.getElementById('admMenuKey');
-        menuSel.innerHTML = (res.daftarAdminMenu || []).map(m =>
-          `<option value="${escapeHtml(m.menuKey)}">${escapeHtml(m.ikon)} ${escapeHtml(m.namaMenu)}</option>`
-        ).join('');
-
-        const guruList = res.pengurusKkg || res.guru || [];
-        const tugasSel = document.getElementById('admNamaTugas');
-        tugasSel.innerHTML = `<option value="__SUPER_ADMIN__">Super Admin (Default)</option>` +
-          guruList.map(g => `<option value="${escapeHtml(g.nama)}">${escapeHtml(g.nama)} (${escapeHtml(g.role)})</option>`).join('');
-
-        const menuRows = (res.daftarAdminMenu || []).map(m =>
-          `<tr><td>${escapeHtml(m.ikon)} ${escapeHtml(m.namaMenu)}</td><td>${escapeHtml(m.adminTugas)}</td><td><button class="secondary sm" onclick="resetAdminMenu('${escapeHtml(m.menuKey)}')">Kembalikan ke Super Admin</button></td></tr>`
-        ).join('');
-        document.getElementById('admMenuTableWrap').innerHTML = `
-          <table><thead><tr><th>Menu</th><th>Admin Tugas</th><th>Aksi</th></tr></thead><tbody>${menuRows}</tbody></table>
-        `;
-
-        const userRows = guruList.map(g =>
-          `<tr><td>${escapeHtml(g.nama)}</td><td>${escapeHtml(g.role)}</td><td>${escapeHtml(g.instansi)}</td><td>${escapeHtml(g.noWa)}</td><td><button class="secondary sm" onclick="handleResetPassword('${escapeHtml(g.nama)}')">Reset Pass</button></td></tr>`
-        ).join('');
-        document.getElementById('admUsersWrap').innerHTML = `
-          <table><thead><tr><th>Nama</th><th>Role</th><th>Instansi</th><th>No. WA</th><th>Aksi</th></tr></thead><tbody>${userRows}</tbody></table>
-        `;
-
-        const logRows = (res.log || []).map(l =>
-          `<tr><td>${escapeHtml(l.waktu)}</td><td>${escapeHtml(l.nama)}</td><td>${escapeHtml(l.aktivitas)}</td></tr>`
-        ).join('');
-        document.getElementById('admLogWrap').innerHTML = `
-          <table><thead><tr><th>Waktu</th><th>Pengguna</th><th>Aktivitas</th></tr></thead><tbody>${logRows}</tbody></table>
-        `;
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+        const res = await api('ambilDataSuperAdmin', { adminNama: state.user.nama });
+        const menus = res.daftarAdminMenu || [];
+        const gurus = res.pengurusKkg || res.guru || [];
+        document.getElementById('saMenuSelect').innerHTML = menus.map(m => `<option value="${esc(m.menuKey)}">${esc(m.namaMenu)}</option>`).join('');
+        document.getElementById('saAdminSelect').innerHTML = `<option value="__SUPER_ADMIN__">Super Admin</option>` + gurus.map(g => `<option value="${esc(g.nama)}">${esc(g.nama)}</option>`).join('');
+        document.getElementById('saMenuTable').innerHTML = menus.map(m => `<div>• <b>${esc(m.namaMenu)}</b>: ${esc(m.adminTugas)}</div>`).join('');
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
     async function handleSimpanAdminMenu(e) {
       e.preventDefault();
       try {
-        const res = await callApi('simpanAdminMenu', {
+        const res = await api('simpanAdminMenu', {
           adminNama: state.user.nama,
-          menuKey: document.getElementById('admMenuKey').value,
-          namaAdminTugas: document.getElementById('admNamaTugas').value
+          menuKey: document.getElementById('saMenuSelect').value,
+          namaAdminTugas: document.getElementById('saAdminSelect').value
         });
         showAlert(res.message);
         loadSuperAdmin();
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
-    async function resetAdminMenu(menuKey) {
+    async function handleKirimInfo(e) {
+      e.preventDefault();
       try {
-        const res = await callApi('hapusAdminMenu', { adminNama: state.user.nama, menuKey });
-        showAlert(res.message);
-        loadSuperAdmin();
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
-    }
-
-    async function handleResetPassword(namaTarget) {
-      const passBaru = prompt('Masukkan password baru untuk ' + namaTarget + ' (min. 4 karakter):');
-      if (!passBaru || passBaru.trim().length < 4) return;
-      try {
-        const res = await callApi('resetPasswordGuru', {
-          adminNama: state.user.nama,
-          namaTarget,
-          passBaru: passBaru.trim()
+        const res = await api('kirimNotifikasiKKG', {
+          pengirim: state.user.nama,
+          kategori: document.getElementById('infoKat').value,
+          judul: document.getElementById('infoJudul').value.trim(),
+          pesan: document.getElementById('infoPesan').value.trim(),
+          tanggalKegiatan: document.getElementById('infoTgl').value.trim() || '-',
+          lokasi: document.getElementById('infoLok').value.trim() || '-',
+          tautanPdf: document.getElementById('infoPdf').value.trim()
         });
         showAlert(res.message);
-      } catch (err) {
-        showAlert(err.message, 'err');
-      }
+        e.target.reset();
+      } catch (err) { showAlert(err.message, 'err'); }
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    renderAuthState();
-    loadPortalConfig();
-    if (state.user) {
-      loadKegiatan();
-      fillProfileForm();
-      if (isSuperAdminUser()) loadSuperAdmin();
-    }
+    renderUI();
+    initPortalAndBadges();
   </script>
 </body>
 </html>
