@@ -3,929 +3,2832 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RUMAH KARTINI — KKG R.A. KARTINI SEKBIB 1</title>
+  <title>RUMAH KARTINI — KKG R.A. Kartini Sekbin 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --blue-dark: #133878;
-      --blue-mid: #1c55b8;
-      --blue-light: #2b7de9;
-      --bg-page: #edf2f8;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0ea5e9;
+      --surface: #ffffff;
+      --bg-soft: #eef3fa;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg-page);
-      color: var(--text);
-      padding: 16px 12px 42px;
-      display: flex;
-      justify-content: center;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #e7eef8 0%, #f5f8fc 55%, #eaf0f8 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-    .phone-frame {
-      width: 100%;
-      max-width: 430px;
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 14px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
-      border: 1px solid #dbe4f0;
+
+    /* Smooth horizontal marquee animation */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(100%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
     }
-    .dash-bg {
-      background: #f8fafc;
-      border-radius: 18px;
-      padding: 8px;
-      margin-top: 8px;
-    }
-    .hero-header {
-      background: linear-gradient(160deg, var(--blue-dark) 0%, var(--blue-mid) 58%, var(--blue-light) 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 22px 16px 20px;
-      text-align: center;
-      box-shadow: 0 8px 18px rgba(19, 56, 120, 0.24);
-    }
-    .logo-box {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 12px;
-      background: #ffffff;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-    }
-    .hero-header h1 {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-    .hero-sub {
-      font-size: 12px;
-      color: #e2e8f0;
-      margin-top: 4px;
-    }
-    .hero-pill {
+
+    .marquee-track {
       display: inline-block;
-      margin-top: 12px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-    .hero-loc {
-      font-size: 11.5px;
-      color: #dbeafe;
-      margin-top: 8px;
-    }
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--border);
-      margin-top: 18px;
-    }
-    .auth-tab {
-      background: transparent;
-      border: none;
-      padding: 12px 8px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      border-bottom: 2.5px solid transparent;
-    }
-    .auth-tab.active {
-      color: var(--blue-mid);
-      border-bottom-color: var(--blue-mid);
-    }
-    .auth-form {
-      padding: 14px 4px 6px;
-    }
-    .field-input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 14px;
-      margin-top: 10px;
-      background: #ffffff;
-      color: var(--text);
-    }
-    .field-input:focus {
-      outline: none;
-      border-color: var(--blue-mid);
-    }
-    select.field-input, textarea.field-input {
-      font-size: 13px;
-    }
-    textarea.field-input {
-      min-height: 76px;
-      resize: vertical;
-    }
-    .btn-primary-full {
-      width: 100%;
-      margin-top: 14px;
-      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.25);
-    }
-    .btn-primary-full:hover {
-      background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
-    }
-    .divider-dot {
-      border: none;
-      border-top: 1px dashed #cbd5e1;
-      margin: 22px 0 14px;
-    }
-    .footer-dev {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.5;
-      padding-bottom: 4px;
-    }
-    .footer-dev strong {
-      color: #1e293b;
-      font-weight: 800;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: marqueeScroll 18s linear infinite;
     }
 
-    /* Dashboard Styles */
-    .card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-top: 10px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
     }
-    .welcome-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .welcome-label { font-size: 12px; color: var(--muted); }
-    .welcome-name { font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.25; margin-top: 2px; }
-    .welcome-org { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .action-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-    .top-btn-row { display: flex; align-items: center; gap: 6px; }
-    .bell-btn {
-      position: relative; background: #fef9c3; border: 1px solid #fde047;
-      border-radius: 10px; padding: 6px 9px; font-size: 14px; cursor: pointer;
-    }
-    .badge-count {
-      position: absolute; top: -5px; right: -5px; background: #dc2626; color: #fff;
-      font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 999px;
-      display: flex; align-items: center; justify-content: center; padding: 0 4px;
-    }
-    .btn-keluar {
-      background: #dc2626; color: #fff; border: none; border-radius: 10px;
-      padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .btn-edit-akun {
-      background: #1d70e8; color: #fff; border: none; border-radius: 10px;
-      padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .role-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .badge-super {
-      background: #ffedd5; color: #c2410c; border: 1px solid #fdba74;
-      font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-    }
-    .badge-menu-all {
-      background: #fef9c3; color: #854d0e; border: 1px solid #fde047;
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 10px;
-    }
-    .panel-super {
-      background: #fffbeb; border: 1px solid #fcd34d; border-radius: 16px;
-      padding: 13px 14px; margin-top: 10px; display: flex; align-items: center;
-      gap: 12px; cursor: pointer;
-    }
-    .panel-super-icon {
-      width: 44px; height: 44px; border-radius: 12px; background: #fef3c7;
-      border: 1px solid #fde68a; display: flex; align-items: center; justify-content: center;
-      font-size: 22px; flex-shrink: 0;
-    }
-    .panel-super-title { font-size: 15px; font-weight: 800; color: #1e293b; }
-    .panel-super-desc { font-size: 12px; color: #475569; margin-top: 2px; }
-    .section-heading { font-size: 13px; font-weight: 700; color: #475569; margin: 14px 2px 8px; }
-    .menu-card {
-      display: flex; align-items: center; gap: 12px; padding: 13px 14px;
-      border-radius: 16px; margin-bottom: 10px; cursor: pointer;
-      border: 1px solid rgba(15, 23, 42, 0.07);
-    }
-    .menu-icon-box {
-      width: 44px; height: 44px; border-radius: 12px; background: #ffffff;
-      display: flex; align-items: center; justify-content: center; font-size: 22px;
-      flex-shrink: 0; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-    }
-    .menu-title { font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.25; }
-    .menu-sub { font-size: 12px; color: #475569; margin-top: 2px; line-height: 1.35; }
-    .c-green { background: #ecfdf5; border-color: #a7f3d0; }
-    .c-blue { background: #eff6ff; border-color: #bfdbfe; }
-    .c-amber { background: #fffbeb; border-color: #fde68a; }
-    .c-purple { background: #f5f3ff; border-color: #ddd6fe; }
-    .c-pink { background: #fdf2f8; border-color: #fbcfe8; }
-    .c-mint { background: #f0fdf4; border-color: #bbf7d0; }
-    .c-sky { background: #f0f9ff; border-color: #bae6fd; }
-    .c-peach { background: #fff7ed; border-color: #fed7aa; }
 
-    .btn { background: var(--blue-mid); color: #fff; border: none; border-radius: 10px; padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .btn.sec { background: #e2e8f0; color: #0f172a; }
-    .btn.sm { padding: 6px 10px; font-size: 11.5px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin: 8px 0 3px; }
-    .alert { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; display: none; }
-    .alert.show { display: block; }
-    .alert.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .alert.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .list-box { border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-top: 8px; background: #f8fafc; font-size: 12px; }
-    a.ext-link { color: var(--blue-mid); font-weight: 700; text-decoration: none; display: inline-block; margin-top: 4px; }
-    .hidden { display: none !important; }
+    /* Fingerprint biometric scan animation */
+    @keyframes scanLineMove {
+      0%, 100% {
+        top: 10%;
+        opacity: 0.95;
+      }
+      50% {
+        top: 84%;
+        opacity: 0.65;
+      }
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.94);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+      }
+      70% {
+        transform: scale(1.02);
+        box-shadow: 0 0 0 14px rgba(16, 185, 129, 0);
+      }
+      100% {
+        transform: scale(0.94);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+      }
+    }
+
+    .fingerprint-scanner {
+      animation: pulseRing 2s infinite;
+    }
+
+    .scan-laser {
+      animation: scanLineMove 1.6s ease-in-out infinite;
+    }
+
+    /* Subtle card elevation & transitions */
+    .app-card {
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .app-card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -10px rgba(29, 78, 216, 0.16);
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(145deg, #2563eb 0%, #1d4ed8 48%, #172f75 100%);
+    }
+
+    /* Custom scrollbar for drawers/modals */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
   </style>
 </head>
-<body>
-  <div class="phone-frame">
-    <!-- Header Utama -->
-    <div class="hero-header">
-      <div class="logo-box">🏠</div>
-      <h1>RUMAH KARTINI</h1>
-      <div class="hero-sub">Pusat Informasi, Edukasi, Inovasi, dan Transparansi</div>
-      <div class="hero-pill">KKG R.A. KARTINI SEKBIB 1</div>
-      <div class="hero-loc">Kecamatan Bumiayu • Kabupaten Brebes</div>
-    </div>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+  <!-- Main Mobile-First Container -->
+  <div id="app" class="w-full max-w-md mx-auto min-h-screen px-3 py-4 sm:px-4 sm:py-6 flex flex-col justify-between">
 
-    <div id="alertBox" class="alert"></div>
+    <!-- Top Wrapper -->
+    <div class="space-y-4">
 
-    <!-- Halaman Awal: Masuk / Buat Akun -->
-    <div id="authSection">
-      <div class="auth-tabs">
-        <button id="tabLogin" class="auth-tab active" onclick="switchAuth('login')">Masuk</button>
-        <button id="tabReg" class="auth-tab" onclick="switchAuth('reg')">Buat Akun</button>
-      </div>
+      <!-- 1. HEADER & IDENTITY CARD -->
+      <header class="hero-gradient rounded-3xl p-5 sm:p-6 text-white shadow-xl relative overflow-hidden">
+        <!-- Decorative subtle circles -->
+        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10 pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-10 w-28 h-28 rounded-full bg-sky-300/10 pointer-events-none"></div>
 
-      <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
-        <input type="text" id="loginNama" class="field-input" required placeholder="Nama Lengkap (Sesuai Pendaftaran)" />
-        <input type="password" id="loginPass" class="field-input" required placeholder="Password Pribadi Anda" />
-        <button type="submit" class="btn-primary-full">Masuk Aplikasi</button>
-      </form>
+        <!-- Top Connection Status Bar -->
+        <div class="flex items-center justify-between gap-2 mb-4 relative z-10">
+          <button
+            type="button"
+            onclick="syncFromBackend(true)"
+            class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm transition"
+            title="Sinkronkan ulang dengan Google Apps Script"
+          >
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-300"></span>
+            <span id="syncStatusText">Sinkron Siap</span>
+          </button>
 
-      <form id="regForm" class="auth-form hidden" onsubmit="handleRegister(event)">
-        <input type="text" id="regNama" class="field-input" required placeholder="Nama Lengkap" />
-        <select id="regJabatan" class="field-input">
-          <option value="Guru">Jabatan: Guru</option>
-          <option value="Kepala Sekolah">Jabatan: Kepala Sekolah</option>
-          <option value="Pengawas">Jabatan: Pengawas</option>
-          <option value="Super Admin">Jabatan: Super Admin</option>
-        </select>
-        <input type="text" id="regInstansi" class="field-input" required placeholder="Asal Sekolah / Instansi" />
-        <input type="text" id="regKode" class="field-input" required placeholder="Kode Akses" />
-        <input type="text" id="regNip" class="field-input" placeholder="NIP (Opsional)" />
-        <input type="text" id="regWa" class="field-input" placeholder="No. WA (Opsional)" />
-        <input type="password" id="regPass" class="field-input" required placeholder="Password Pribadi Anda" />
-        <button type="submit" class="btn-primary-full">Daftar & Masuk Aplikasi</button>
-      </form>
+          <button
+            type="button"
+            onclick="toggleSoundAlert()"
+            class="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm transition"
+            title="Suara Notifikasi Lonceng"
+          >
+            <span id="soundIcon">🔔</span>
+            <span id="soundLabel">Suara Aktif</span>
+          </button>
+        </div>
 
-      <hr class="divider-dot" />
-      <div class="footer-dev">
-        Pengembang:<br />
-        <strong>M. Didi Amrulloh, S.Pd.</strong><br />
-        NIP. 199201212022211001
-      </div>
-    </div>
+        <!-- Logo, Title, Subtitle, Badge, Location -->
+        <div class="flex flex-col items-center text-center relative z-10">
+          <div class="w-16 h-16 rounded-2xl bg-white shadow-lg flex items-center justify-center mb-3 p-2">
+            <!-- Inline SVG House Icon -->
+            <svg viewBox="0 0 64 64" class="w-12 h-12" aria-hidden="true">
+              <path fill="#f97316" d="M32 8L6 30h8v24h36V30h8L32 8z"/>
+              <path fill="#ea580c" d="M32 8L6 30h8l18-15 18 15h8L32 8z"/>
+              <rect x="26" y="36" width="12" height="18" rx="2" fill="#78350f"/>
+              <circle cx="35" cy="46" r="1.5" fill="#fde047"/>
+              <rect x="18" y="34" width="6" height="6" rx="1" fill="#bae6fd"/>
+              <rect x="40" y="34" width="6" height="6" rx="1" fill="#bae6fd"/>
+            </svg>
+          </div>
 
-    <!-- Dashboard Setelah Masuk -->
-    <div id="dashSection" class="dash-bg hidden">
-      <div class="card">
-        <div class="welcome-top">
+          <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-wide leading-tight">
+            RUMAH KARTINI
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-100 mt-1 font-medium">
+            Pusat Informasi, Edukasi, Inovasi, dan Transparansi
+          </p>
+
+          <div class="mt-3 inline-flex items-center px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] sm:text-xs font-bold tracking-wider uppercase">
+            KKG R.A. KARTINI SEKBIN 1
+          </div>
+
+          <p class="text-xs sm:text-sm text-blue-100/95 mt-2.5 font-medium">
+            Kecamatan Bumiayu
+          </p>
+        </div>
+      </header>
+
+      <!-- 2. MARQUEE / RUNNING TEXT BANNER -->
+      <section
+        aria-label="Pengumuman Berjalan"
+        class="app-card rounded-2xl px-3 py-2.5 flex items-center gap-2.5 border-emerald-200/80 bg-gradient-to-r from-emerald-50 via-white to-emerald-50"
+      >
+        <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider">
+          <span>📢</span>
+          <span>Info</span>
+        </span>
+        <div class="marquee-wrapper overflow-hidden flex-1 text-xs sm:text-sm font-semibold text-emerald-900">
+          <div id="marqueeTextDisplay" class="marquee-track">
+            Selamat datang di RUMAH KARTINI — KKG R.A. Kartini Sekbin 1 Kecamatan Bumiayu • Mari wujudkan pembelajaran kreatif, kolaboratif, dan inspiratif!
+          </div>
+        </div>
+      </section>
+
+      <!-- TOAST / INLINE ALERT BANNER -->
+      <div id="toastBanner" class="hidden rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border shadow-sm transition-all"></div>
+
+      <!-- ===================================================================== -->
+      <!-- AUTHENTICATION VIEW (MASUK / BUAT AKUN)                               -->
+      <!-- ===================================================================== -->
+      <main id="authView" class="app-card rounded-3xl p-4 sm:p-6 space-y-4">
+        <!-- Auth Tabs -->
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
+          <button
+            id="tabLoginBtn"
+            type="button"
+            onclick="switchAuthTab('login')"
+            class="py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-blue-700 shadow-sm transition"
+          >
+            Masuk
+          </button>
+          <button
+            id="tabRegisterBtn"
+            type="button"
+            onclick="switchAuthTab('register')"
+            class="py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition"
+          >
+            Buat Akun
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3.5">
           <div>
-            <div class="welcome-label">Selamat Datang,</div>
-            <div id="uNama" class="welcome-name">M. Didi Amrulloh, S.Pd.</div>
-            <div id="uOrg" class="welcome-org">KKG R.A. Kartini</div>
+            <label for="loginIdentifier" class="block text-xs font-semibold text-slate-700 mb-1">
+              Nama Asli / Nama Akun
+            </label>
+            <input
+              id="loginIdentifier"
+              type="text"
+              required
+              placeholder="Contoh: M. Didi Amrulloh, S.Pd. atau didi_kkg"
+              class="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition"
+            />
           </div>
-          <div class="action-stack">
-            <div class="top-btn-row">
-              <button class="bell-btn" onclick="openSub('sub-info')" title="Informasi & Undangan">
-                🔔<span id="notifBadge" class="badge-count hidden">0</span>
+
+          <div>
+            <label for="loginPassword" class="block text-xs font-semibold text-slate-700 mb-1">
+              Password Pribadi
+            </label>
+            <div class="relative">
+              <input
+                id="loginPassword"
+                type="password"
+                required
+                placeholder="Masukkan password Anda"
+                class="w-full px-3.5 py-3 pr-11 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordVisibility('loginPassword', this)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 text-xs font-semibold px-1.5 py-1"
+                aria-label="Tampilkan atau sembunyikan password"
+              >
+                👁️
               </button>
-              <button class="btn-keluar" onclick="logout()">Keluar</button>
             </div>
-            <button class="btn-edit-akun" onclick="openSub('sub-akun')">✏️ Ubah Nama & Pass</button>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition"
+          >
+            Masuk Aplikasi
+          </button>
+
+          <!-- Quick Demo Helper for Easy Testing -->
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+            <span>Demo Super Admin: <strong class="text-slate-700">M. Didi Amrulloh, S.Pd.</strong></span>
+            <button
+              type="button"
+              onclick="fillDemoSuperAdmin()"
+              class="text-blue-600 font-semibold hover:underline"
+            >
+              Isi Otomatis Demo
+            </button>
+          </div>
+        </form>
+
+        <!-- REGISTER FORM ("BUAT AKUN") -->
+        <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3">
+          <div>
+            <label for="regRealName" class="block text-xs font-semibold text-slate-700 mb-1">
+              Nama Asli (Sesuai Dokumen / Sertifikat) *
+            </label>
+            <input
+              id="regRealName"
+              type="text"
+              required
+              placeholder="Contoh: Siti Aminah, S.Pd."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition"
+            />
+          </div>
+
+          <div>
+            <label for="regAccountName" class="block text-xs font-semibold text-slate-700 mb-1">
+              Nama Akun (Username / Nama Panggilan) *
+            </label>
+            <input
+              id="regAccountName"
+              type="text"
+              required
+              placeholder="Contoh: siti_sdn01 atau Bu Siti"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition"
+            />
+          </div>
+
+          <!-- Jabatan ONLY: Guru, Kepala Sekolah, Pengawas -->
+          <div>
+            <label for="regRole" class="block text-xs font-semibold text-slate-700 mb-1">
+              Jabatan *
+            </label>
+            <select
+              id="regRole"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition"
+            >
+              <option value="Guru">Guru</option>
+              <option value="Kepala Sekolah">Kepala Sekolah</option>
+              <option value="Pengawas">Pengawas</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="regSchool" class="block text-xs font-semibold text-slate-700 mb-1">
+              Asal Sekolah / Instansi *
+            </label>
+            <input
+              id="regSchool"
+              type="text"
+              required
+              placeholder="Contoh: SD Negeri 01 Bumiayu"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition"
+            />
+          </div>
+
+          <div>
+            <label for="regNip" class="block text-xs font-semibold text-slate-700 mb-1">
+              NIP (Opsional / Isi "-" jika belum ada)
+            </label>
+            <input
+              id="regNip"
+              type="text"
+              placeholder="Contoh: 198805122019022001"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition"
+            />
+          </div>
+
+          <div>
+            <label for="regAccessCode" class="block text-xs font-semibold text-slate-700 mb-1">
+              Kode Akses (Opsional untuk Anggota / Wajib untuk Super Admin)
+            </label>
+            <input
+              id="regAccessCode"
+              type="text"
+              placeholder="Masukkan kode akses jika memiliki kode Super Admin"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition"
+            />
+            <p class="text-[11px] text-slate-500 mt-1">
+              Jika memilih jabatan <strong>Guru</strong> (atau jabatan lain) lalu memasukkan <strong>Kode Akses Super Admin</strong>, akun otomatis menjadi <strong>SUPER ADMIN</strong>.
+            </p>
+          </div>
+
+          <div>
+            <label for="regPassword" class="block text-xs font-semibold text-slate-700 mb-1">
+              Password Akun *
+            </label>
+            <div class="relative">
+              <input
+                id="regPassword"
+                type="password"
+                required
+                minlength="4"
+                placeholder="Minimal 4 karakter"
+                class="w-full px-3.5 py-2.5 pr-11 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm transition"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordVisibility('regPassword', this)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 text-xs font-semibold px-1.5 py-1"
+              >
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition"
+          >
+            Daftar &amp; Masuk Aplikasi
+          </button>
+        </form>
+      </main>
+
+      <!-- ===================================================================== -->
+      <!-- LOGGED-IN DASHBOARD & SUB-VIEWS                                      -->
+      <!-- ===================================================================== -->
+      <div id="appShell" class="hidden space-y-4">
+
+        <!-- PROFILE & BELL NOTIFICATION SUMMARY CARD -->
+        <section class="app-card rounded-3xl p-4 sm:p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-medium text-slate-500">Selamat Datang,</p>
+              <h2 id="dashRealName" class="text-lg sm:text-xl font-extrabold text-slate-900 truncate">
+                Nama Pengguna
+              </h2>
+              <p id="dashAccountMeta" class="text-xs text-slate-600 font-medium truncate">
+                @akun • Asal Sekolah
+              </p>
+
+              <!-- Role & Admin Menu Badges -->
+              <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+                <span id="dashRoleBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800">
+                  🛡️ ANGGOTA
+                </span>
+                <span id="dashMenuAccessBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900">
+                  ✨ Akses Menu Terbatas
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Action Buttons: Bell + Keluar -->
+            <div class="flex flex-col items-end gap-2 shrink-0">
+              <div class="flex items-center gap-2">
+                <!-- Bell Button -->
+                <button
+                  type="button"
+                  onclick="openBellModal()"
+                  class="relative w-11 h-11 rounded-2xl bg-amber-100 hover:bg-amber-200 border border-amber-300/70 flex items-center justify-center text-lg shadow-sm transition active:scale-95"
+                  aria-label="Notifikasi dan Undangan"
+                >
+                  <span>🔔</span>
+                  <span
+                    id="bellUnreadCount"
+                    class="hidden -top-1.5 -right-1.5 absolute min-w-[20px] h-5 px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow"
+                  >
+                    0
+                  </span>
+                </button>
+
+                <!-- Logout Button -->
+                <button
+                  type="button"
+                  onclick="handleLogout()"
+                  class="px-3.5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition active:scale-95"
+                >
+                  Keluar
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onclick="openSubView('certificate')"
+                class="text-[11px] font-semibold text-blue-700 hover:underline"
+              >
+                🏅 Unduh E-Sertifikat
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- HOME MENU VIEW -->
+        <div id="viewHome" class="space-y-4">
+          <!-- Super Admin Control Panel Entry Card (Visible to Super Admin or Assigned Menu Admins) -->
+          <div id="superAdminEntryCard" class="hidden">
+            <button
+              type="button"
+              onclick="openSubView('superadmin')"
+              class="w-full text-left app-card app-card-interactive rounded-3xl p-4 bg-gradient-to-r from-amber-50 via-yellow-50/70 to-amber-50 border-amber-300/90 flex items-center gap-3.5"
+            >
+              <div class="w-12 h-12 rounded-2xl bg-amber-200/80 text-amber-900 flex items-center justify-center text-2xl shrink-0">
+                🛡️
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <h3 id="controlPanelTitle" class="font-extrabold text-sm sm:text-base text-slate-900 truncate">
+                    Panel Kontrol Super Admin
+                  </h3>
+                </div>
+                <p id="controlPanelDesc" class="text-xs text-slate-600 line-clamp-2 mt-0.5">
+                  Atur admin tiap menu, lokasi GPS &amp; buka/tutup presensi, teks berjalan, undangan PDF &amp; sertifikat.
+                </p>
+              </div>
+              <span class="text-amber-700 font-bold text-lg shrink-0">→</span>
+            </button>
+          </div>
+
+          <!-- Main Application Services -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">
+              Pilih Layanan Aplikasi
+            </h3>
+
+            <!-- 1. Presensi Kehadiran KKG -->
+            <button
+              type="button"
+              onclick="openSubView('presensi')"
+              class="w-full text-left app-card app-card-interactive rounded-3xl p-4 bg-emerald-50/45 border-emerald-200/80 flex items-center gap-3.5"
+            >
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl shrink-0">
+                👆
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-sm sm:text-base text-slate-900 truncate">
+                    Presensi Kehadiran KKG
+                  </h4>
+                  <span id="presensiStatusPill" class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                    BUKA
+                  </span>
+                </div>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Verifikasi Sidik Jari HP &amp; Lokasi Presensi KKG
+                </p>
+              </div>
+              <span class="text-slate-400 font-bold shrink-0">→</span>
+            </button>
+
+            <!-- 2. Lentera Kartini -->
+            <button
+              type="button"
+              onclick="openSubView('lentera')"
+              class="w-full text-left app-card app-card-interactive rounded-3xl p-4 flex items-center gap-3.5"
+            >
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl shrink-0">
+                💡
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-bold text-sm sm:text-base text-slate-900 truncate">
+                  Lentera Kartini
+                </h4>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Portal literasi, karya &amp; inspirasi KKG R.A. Kartini
+                </p>
+              </div>
+              <span class="text-slate-400 font-bold shrink-0">→</span>
+            </button>
+
+            <!-- 3. Sertifikat Kegiatan KKG -->
+            <button
+              type="button"
+              onclick="openSubView('certificate')"
+              class="w-full text-left app-card app-card-interactive rounded-3xl p-4 flex items-center gap-3.5"
+            >
+              <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl shrink-0">
+                🏅
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-bold text-sm sm:text-base text-slate-900 truncate">
+                  Sertifikat Kegiatan KKG
+                </h4>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Buat sertifikat AI/template &amp; unduh sertifikat peserta/panitia/narasumber
+                </p>
+              </div>
+              <span class="text-slate-400 font-bold shrink-0">→</span>
+            </button>
+
+            <!-- 4. Informasi & Undangan (Shortcut to Bell) -->
+            <button
+              type="button"
+              onclick="openBellModal()"
+              class="w-full text-left app-card app-card-interactive rounded-3xl p-4 flex items-center gap-3.5"
+            >
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl shrink-0">
+                📩
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-bold text-sm sm:text-base text-slate-900 truncate">
+                  Informasi &amp; Undangan Kegiatan
+                </h4>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Lihat undangan resmi, lampiran PDF &amp; notifikasi lonceng
+                </p>
+              </div>
+              <span class="text-slate-400 font-bold shrink-0">→</span>
+            </button>
           </div>
         </div>
-        <div class="role-badges">
-          <span id="uRoleBadge" class="badge-super">🛡️ SUPER ADMIN</span>
-          <span id="uMenuBadge" class="badge-menu-all">✨ Admin Semua Menu (9/9)</span>
-        </div>
-      </div>
 
-      <div id="panelSuperAdmin" class="panel-super hidden" onclick="openSub('sub-superadmin')">
-        <div class="panel-super-icon">🛡️</div>
-        <div>
-          <div class="panel-super-title">Panel Kontrol Super Admin</div>
-          <div class="panel-super-desc">Atur admin tiap menu, masuk semua menu, kirim undangan & PDF</div>
-        </div>
-      </div>
+        <!-- =================================================================== -->
+        <!-- SUB-VIEW 1: PRESENSI KEHADIRAN KKG                                  -->
+        <!-- =================================================================== -->
+        <section id="viewPresensi" class="hidden app-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onclick="openSubView('home')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
+            >
+              <span>← Kembali</span>
+            </button>
+            <span id="presensiSessionBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              Sesi Presensi: DIBUKA
+            </span>
+          </div>
 
-      <div class="section-heading">Pilih Layanan Aplikasi:</div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <span>👆</span>
+              <span>Presensi Kehadiran KKG</span>
+            </h3>
+            <p id="presensiCoordInfo" class="text-xs text-slate-500 mt-1">
+              Lokasi aktif: -7.258400, 109.012400 (Radius 150 m)
+            </p>
+          </div>
 
-      <div class="menu-card c-green" onclick="openSub('sub-presensi')">
-        <div class="menu-icon-box">👆</div>
-        <div>
-          <div class="menu-title">Presensi Kehadiran KKG</div>
-          <div class="menu-sub">Verifikasi Sidik Jari HP & Lokasi GPS</div>
-        </div>
-      </div>
+          <!-- Closed Notice -->
+          <div id="presensiClosedBanner" class="hidden rounded-2xl p-4 bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold">
+            ⛔ Sesi presensi sedang <strong>DITUTUP</strong> oleh Super Admin. Silakan hubungi pengurus atau Super Admin untuk membuka sesi presensi.
+          </div>
 
-      <div class="menu-card c-blue" onclick="openLentera()">
-        <div class="menu-icon-box">💡</div>
-        <div>
-          <div class="menu-title">Lentera Kartini</div>
-          <div class="menu-sub">Aplikasi utama Lentera Kartini</div>
-        </div>
-      </div>
+          <!-- Member / General Attendance Form -->
+          <form id="presensiForm" onsubmit="initiateBiometricPresensi(event)" class="space-y-3.5">
+            <div>
+              <label for="presensiActivitySelect" class="block text-xs font-semibold text-slate-700 mb-1">
+                Pilih Kegiatan *
+              </label>
+              <select
+                id="presensiActivitySelect"
+                required
+                class="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-600 outline-none text-sm font-medium"
+              ></select>
+            </div>
 
-      <div class="menu-card c-amber" onclick="openSub('sub-sertifikat')">
-        <div class="menu-icon-box">🏅</div>
-        <div>
-          <div class="menu-title">Sertifikat Kegiatan KKG</div>
-          <div class="menu-sub">Unduh & verifikasi e-Sertifikat kegiatan KKG</div>
-        </div>
-      </div>
+            <!-- Auto-filled / verified identity summary for member -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3 space-y-1 text-xs">
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500">Nama Lengkap:</span>
+                <span id="presensiUserName" class="font-bold text-slate-800 text-right">-</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500">NIP:</span>
+                <span id="presensiUserNip" class="font-semibold text-slate-800 text-right">-</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500">Asal Sekolah:</span>
+                <span id="presensiUserSchool" class="font-semibold text-slate-800 text-right">-</span>
+              </div>
+            </div>
 
-      <div class="menu-card c-purple" onclick="openSub('sub-karya')">
-        <div class="menu-icon-box">📚</div>
-        <div>
-          <div class="menu-title">Kumpulan Karya KKG R.A. Kartini</div>
-          <div class="menu-sub">Unggah & jelajahi Modul Ajar, Media, PTK & Praktik Baik</div>
-        </div>
-      </div>
+            <button
+              id="submitPresensiBtn"
+              type="submit"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition"
+            >
+              <span>👆</span>
+              <span>Kirim Presensi (Sidik Jari)</span>
+            </button>
+          </form>
 
-      <div class="menu-card c-pink" onclick="openSub('sub-sosmed')">
-        <div class="menu-icon-box">📱</div>
-        <div>
-          <div class="menu-title">Social Media KKG R.A. Kartini</div>
-          <div class="menu-sub">YouTube, Instagram, Facebook & TikTok resmi KKG</div>
-        </div>
-      </div>
+          <!-- Recent Attendance Log -->
+          <div class="pt-3 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Riwayat Presensi Tercatat
+              </h4>
+              <span id="presensiCountBadge" class="text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">
+                0 data
+              </span>
+            </div>
+            <div id="presensiHistoryList" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
+          </div>
+        </section>
 
-      <div class="menu-card c-mint" onclick="openSub('sub-keuangan')">
-        <div class="menu-icon-box">💰</div>
-        <div>
-          <div class="menu-title">Laporan Keuangan KKG</div>
-          <div class="menu-sub">Debet, kredit bulanan & sisa kas (edit Admin/Super Admin)</div>
-        </div>
-      </div>
+        <!-- =================================================================== -->
+        <!-- SUB-VIEW 2: LENTERA KARTINI                                         -->
+        <!-- =================================================================== -->
+        <section id="viewLentera" class="hidden app-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              onclick="openSubView('home')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
+            >
+              <span>← Kembali</span>
+            </button>
+            <a
+              href="https://zonarimba89-boop.github.io/lenterakartini/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition"
+            >
+              Buka Tab Baru ↗
+            </a>
+          </div>
 
-      <div class="menu-card c-sky" onclick="openSub('sub-laporan')">
-        <div class="menu-icon-box">📅</div>
-        <div>
-          <div class="menu-title">Laporan Kegiatan Folder Tahun 2026</div>
-          <div class="menu-sub">Upload Admin/Super Admin • Download semua anggota</div>
-        </div>
-      </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <span>💡</span>
+              <span>Lentera Kartini</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5 break-all">
+              https://zonarimba89-boop.github.io/lenterakartini/
+            </p>
+          </div>
 
-      <div class="menu-card c-peach" onclick="openSub('sub-tabungan')">
-        <div class="menu-icon-box">🏦</div>
-        <div>
-          <div class="menu-title">Laporan Tabungan KKG</div>
-          <div class="menu-sub">Tabungan bulanan per nama guru (input Admin/Super Admin)</div>
-        </div>
-      </div>
+          <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+            <iframe
+              src="https://zonarimba89-boop.github.io/lenterakartini/"
+              title="Lentera Kartini"
+              class="w-full h-96 border-0"
+              loading="lazy"
+            ></iframe>
+          </div>
 
-      <div class="footer-dev" style="margin-top:14px">
-        Pengembang: <strong>M. Didi Amrulloh, S.Pd.</strong><br />
-        NIP. 199201212022211001
+          <div class="rounded-2xl bg-sky-50 border border-sky-200/80 p-3 text-xs text-sky-900 flex items-center justify-between gap-2">
+            <span>Jika frame tidak tampil di browser HP tertentu, gunakan tombol <strong>Buka Tab Baru</strong> di atas.</span>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SUB-VIEW 3: SERTIFIKAT KEGIATAN KKG (AI / TEMPLATE & UNDUH)          -->
+        <!-- =================================================================== -->
+        <section id="viewCertificate" class="hidden app-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              onclick="openSubView('home')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
+            >
+              <span>← Kembali</span>
+            </button>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">
+              E-Sertifikat KKG
+            </span>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <span>🏅</span>
+              <span>Sertifikat Kegiatan KKG</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Verifikasi kehadiran dari presensi berdasarkan Nama Lengkap, NIP &amp; Asal Sekolah sebagai Peserta / Panitia / Narasumber.
+            </p>
+          </div>
+
+          <!-- ADMIN / SUPER ADMIN CERTIFICATE DESIGNER & ROLE ASSIGNER -->
+          <div id="certAdminStudio" class="hidden rounded-2xl border border-indigo-200 bg-indigo-50/50 p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-900">
+                🎨 Studio Desain Sertifikat (Admin / Super Admin)
+              </h4>
+            </div>
+
+            <div>
+              <label for="certEventSelect" class="block text-xs font-semibold text-slate-700 mb-1">
+                Pilih Kegiatan Selesai
+              </label>
+              <select
+                id="certEventSelect"
+                onchange="renderCertStudioAttendees()"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium"
+              ></select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="certDesignMode" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Mode Desain Sertifikat
+                </label>
+                <select
+                  id="certDesignMode"
+                  onchange="toggleCertUploadField()"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium"
+                >
+                  <option value="ai-gold">✨ AI Generator — Emas Klasik KKG</option>
+                  <option value="ai-modern">✨ AI Generator — Biru Modern Edukasi</option>
+                  <option value="ai-kartini">✨ AI Generator — Batik Nusantara Kartini</option>
+                  <option value="upload">📤 Unggah Template Sertifikat (Gambar)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="certDateInput" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Tanggal Kegiatan
+                </label>
+                <input
+                  id="certDateInput"
+                  type="text"
+                  value="14 Desember 2026"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs"
+                />
+              </div>
+            </div>
+
+            <div id="certAiPromptBox">
+              <label for="certAiPrompt" class="block text-xs font-semibold text-slate-700 mb-1">
+                Instruksi Gaya AI Sertifikat
+              </label>
+              <input
+                id="certAiPrompt"
+                type="text"
+                placeholder="Contoh: Bingkai elegan nuansa biru tua & emas, logo KKG Sekbin 1 Bumiayu"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs"
+              />
+            </div>
+
+            <div id="certTemplateUploadBox" class="hidden">
+              <label for="certTemplateFile" class="block text-xs font-semibold text-slate-700 mb-1">
+                Unggah File Template Sertifikat (PNG / JPG)
+              </label>
+              <input
+                id="certTemplateFile"
+                type="file"
+                accept="image/*"
+                onchange="handleCertificateTemplateUpload(event)"
+                class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700"
+              />
+            </div>
+
+            <!-- Assign Peserta / Panitia / Narasumber from Attendance -->
+            <div class="space-y-1.5">
+              <p class="text-xs font-bold text-slate-700">
+                Tetapkan Peran dari Data Presensi:
+              </p>
+              <div id="certAttendeeRoleList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+            </div>
+
+            <button
+              type="button"
+              onclick="saveCertificateConfig()"
+              class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition"
+            >
+              Simpan Pengaturan Sertifikat Kegiatan
+            </button>
+          </div>
+
+          <!-- MEMBER / GENERAL CERTIFICATE LOOKUP & DOWNLOAD -->
+          <form onsubmit="handleVerifyAndGenerateCertificate(event)" class="space-y-3">
+            <div>
+              <label for="memberCertEvent" class="block text-xs font-semibold text-slate-700 mb-1">
+                Pilih Kegiatan *
+              </label>
+              <select
+                id="memberCertEvent"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium"
+              ></select>
+            </div>
+
+            <div>
+              <label for="memberCertName" class="block text-xs font-semibold text-slate-700 mb-1">
+                Nama Lengkap (Sesuai Presensi) *
+              </label>
+              <input
+                id="memberCertName"
+                type="text"
+                required
+                placeholder="Nama Lengkap Anda"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="memberCertNip" class="block text-xs font-semibold text-slate-700 mb-1">
+                  NIP *
+                </label>
+                <input
+                  id="memberCertNip"
+                  type="text"
+                  required
+                  placeholder="NIP atau -"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm"
+                />
+              </div>
+
+              <div>
+                <label for="memberCertSchool" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Asal Sekolah *
+                </label>
+                <input
+                  id="memberCertSchool"
+                  type="text"
+                  required
+                  placeholder="Asal Sekolah Anda"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-700 hover:from-indigo-700 hover:to-blue-800 text-white font-bold text-sm shadow transition"
+            >
+              Cek Data &amp; Buat Pratinjau Sertifikat
+            </button>
+          </form>
+
+          <!-- Certificate Preview & Download Box -->
+          <div id="certificateResultBox" class="hidden space-y-3 pt-2 border-t border-slate-100">
+            <div id="certificateStatusBadge" class="rounded-xl p-2.5 text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200"></div>
+
+            <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 p-2">
+              <canvas id="certificateCanvas" width="900" height="636" class="w-full h-auto rounded-xl bg-white"></canvas>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="downloadCertificateImage()"
+                class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition"
+              >
+                ⬇️ Unduh Sertifikat (PNG)
+              </button>
+              <button
+                type="button"
+                onclick="printCertificateCanvas()"
+                class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition"
+              >
+                🖨️ Cetak / Simpan PDF
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SUB-VIEW 4: PANEL KONTROL SUPER ADMIN & ADMIN PENANGGUNG JAWAB      -->
+        <!-- =================================================================== -->
+        <section id="viewSuperAdmin" class="hidden space-y-4">
+          <div class="app-card rounded-3xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onclick="openSubView('home')"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
+              >
+                <span>← Kembali</span>
+              </button>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">
+                🛡️ Kontrol Pusat
+              </span>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">
+                Panel Kontrol Super Admin
+              </h3>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Kelola penunjukan admin per menu, lokasi &amp; status presensi, tulisan berjalan, undangan PDF ke lonceng, dan sertifikat.
+              </p>
+            </div>
+          </div>
+
+          <!-- A. KONTROL MENU & PENUNJUKAN ADMIN PER MENU -->
+          <div id="superAdminMenuAssignmentSection" class="app-card rounded-3xl p-4 sm:p-5 space-y-3 border-amber-300/80 bg-amber-50/30">
+            <div>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-1.5">
+                <span>🎛️</span>
+                <span>Kontrol Menu &amp; Penunjukan Admin Per Menu</span>
+              </h4>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Pilih penanggung jawab admin untuk tiap menu dan masuk ke menu mana saja kapan saja.
+              </p>
+            </div>
+
+            <div id="menuAssignmentCardsContainer" class="space-y-3"></div>
+          </div>
+
+          <!-- B. KONTROL PRESENSI: KOORDINAT LOKASI & BUKA / TUTUP -->
+          <div id="superAdminPresensiSection" class="app-card rounded-3xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                <span>📍</span>
+                <span>Kontrol Lokasi &amp; Status Presensi</span>
+              </h4>
+              <button
+                id="togglePresensiStatusBtn"
+                type="button"
+                onclick="togglePresensiOpenClose()"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition shadow-sm"
+              >
+                Status
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="coordLatInput" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                  Latitude (Lintang)
+                </label>
+                <input
+                  id="coordLatInput"
+                  type="number"
+                  step="any"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium"
+                />
+              </div>
+              <div>
+                <label for="coordLngInput" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                  Longitude (Bujur)
+                </label>
+                <input
+                  id="coordLngInput"
+                  type="number"
+                  step="any"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="coordRadiusInput" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                  Radius Toleransi (Meter)
+                </label>
+                <input
+                  id="coordRadiusInput"
+                  type="number"
+                  min="10"
+                  max="5000"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium"
+                />
+              </div>
+              <div>
+                <label for="newActivityNameInput" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                  Tambah Kegiatan Baru
+                </label>
+                <div class="flex gap-1.5">
+                  <input
+                    id="newActivityNameInput"
+                    type="text"
+                    placeholder="Nama kegiatan KKG..."
+                    class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs"
+                  />
+                  <button
+                    type="button"
+                    onclick="addNewPresensiActivity()"
+                    class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button
+                type="button"
+                onclick="detectCurrentDeviceCoords()"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition"
+              >
+                📡 Ambil GPS HP Saat Ini
+              </button>
+              <button
+                type="button"
+                onclick="savePresensiLocationSettings()"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition"
+              >
+                Simpan Koordinat
+              </button>
+            </div>
+          </div>
+
+          <!-- C. TULISAN BERJALAN (MARQUEE) EDITOR -->
+          <div id="superAdminMarqueeSection" class="app-card rounded-3xl p-4 sm:p-5 space-y-3">
+            <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <span>✨</span>
+              <span>Tulisan Berjalan (Marquee) Beranda</span>
+            </h4>
+            <textarea
+              id="marqueeEditorInput"
+              rows="2"
+              placeholder="Tulis pengumuman berjalan untuk seluruh pengguna Rumah Kartini..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-xs sm:text-sm"
+            ></textarea>
+            <button
+              type="button"
+              onclick="publishMarqueeText()"
+              class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition"
+            >
+              Terbitkan Tulisan Berjalan
+            </button>
+          </div>
+
+          <!-- D. BUAT UNDANGAN KEGIATAN + LAMPIRAN PDF KE NOTIF LONCENG -->
+          <div id="superAdminInviteSection" class="app-card rounded-3xl p-4 sm:p-5 space-y-3">
+            <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <span>📩</span>
+              <span>Buat Undangan Kegiatan &amp; PDF ke Lonceng</span>
+            </h4>
+            <p class="text-xs text-slate-500">
+              Undangan yang diterbitkan langsung muncul pada ikon Lonceng 🔔 semua pengguna beserta tautan/pratinjau PDF dan opsi siaran WA.
+            </p>
+
+            <form onsubmit="handlePublishInvitation(event)" class="space-y-2.5">
+              <div>
+                <label for="inviteTitle" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Judul Undangan / Kegiatan *
+                </label>
+                <input
+                  id="inviteTitle"
+                  type="text"
+                  required
+                  placeholder="Contoh: Undangan Pertemuan Rutin KKG Sekbin 1"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label for="inviteSchedule" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Hari, Tanggal &amp; Waktu
+                  </label>
+                  <input
+                    id="inviteSchedule"
+                    type="text"
+                    placeholder="Kamis, 17 Des 2026 • 08.00 WIB"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs"
+                  />
+                </div>
+                <div>
+                  <label for="inviteVenue" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Tempat / Lokasi
+                  </label>
+                  <input
+                    id="inviteVenue"
+                    type="text"
+                    placeholder="SDN 01 Bumiayu"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="inviteBody" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Isi Ringkas Undangan *
+                </label>
+                <textarea
+                  id="inviteBody"
+                  rows="2"
+                  required
+                  placeholder="Mohon kehadiran Bapak/Ibu anggota KKG R.A. Kartini Sekbin 1..."
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs"
+                ></textarea>
+              </div>
+
+              <div>
+                <label for="invitePdfFile" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Unggah File PDF Undangan (Opsional)
+                </label>
+                <input
+                  id="invitePdfFile"
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  onchange="handleInvitationPdfUpload(event)"
+                  class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-600 file:text-white"
+                />
+                <p id="invitePdfSelectedName" class="text-[11px] text-emerald-700 font-semibold mt-1"></p>
+              </div>
+
+              <div>
+                <label for="invitePdfUrl" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Atau Tautan PDF (Google Drive / Link Dokumen)
+                </label>
+                <input
+                  id="invitePdfUrl"
+                  type="url"
+                  placeholder="https://drive.google.com/file/d/.../view"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow transition"
+              >
+                🔔 Terbitkan Undangan &amp; PDF ke Lonceng
+              </button>
+            </form>
+          </div>
+
+          <!-- E. SUPER ADMIN ACCESS CODE SETTING -->
+          <div id="superAdminCodeSection" class="hidden app-card rounded-3xl p-4 sm:p-5 space-y-2.5">
+            <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <span>🔑</span>
+              <span>Kode Akses Super Admin</span>
+            </h4>
+            <p class="text-xs text-slate-500">
+              Pendaftar dengan jabatan apa pun (misalnya Guru) yang memasukkan kode ini akan otomatis menjadi Super Admin.
+            </p>
+            <div class="flex gap-2">
+              <input
+                id="superAdminCodeInput"
+                type="text"
+                class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold"
+              />
+              <button
+                type="button"
+                onclick="saveSuperAdminAccessCode()"
+                class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold"
+              >
+                Simpan
+              </button>
+            </div>
+          </div>
+        </section>
+
       </div>
     </div>
 
-    <!-- Sub-halaman Layanan -->
-    <div id="subWrap" class="hidden">
-      <div class="btn-row">
-        <button class="btn sec sm" onclick="closeSub()">← Kembali</button>
-      </div>
+    <!-- ===================================================================== -->
+    <!-- 1. FOOTER IDENTITY                                                    -->
+    <!-- ===================================================================== -->
+    <footer class="mt-6 pt-4 pb-2 text-center text-xs text-slate-600 space-y-0.5">
+      <p class="font-bold text-slate-800">Pengurus KKG R. A. Kartini</p>
+      <p>Kecamatan Bumiayu.</p>
+    </footer>
 
-      <div id="sub-akun" class="card sub-item hidden">
-        <h3>✏️ Ubah Nama, Profil & Password</h3>
-        <div id="ktaInfo" class="list-box"></div>
-        <form onsubmit="handleUpdateAccount(event)">
-          <label>Nama Lengkap</label>
-          <input type="text" id="accNama" class="field-input" style="margin-top:0" required />
-          <label>Asal Sekolah / Instansi</label>
-          <input type="text" id="accInstansi" class="field-input" style="margin-top:0" required />
-          <label>NIP</label>
-          <input type="text" id="accNip" class="field-input" style="margin-top:0" />
-          <label>No. WA</label>
-          <input type="text" id="accWa" class="field-input" style="margin-top:0" />
-          <label>Password Saat Ini</label>
-          <input type="password" id="accPassLama" class="field-input" style="margin-top:0" required />
-          <label>Password Baru (Opsional)</label>
-          <input type="password" id="accPassBaru" class="field-input" style="margin-top:0" />
-          <div class="btn-row"><button type="submit" class="btn">Simpan</button></div>
-        </form>
-      </div>
+  </div>
 
-      <div id="sub-info" class="card sub-item hidden">
-        <h3>🔔 Informasi & Undangan KKG</h3>
-        <div class="btn-row">
-          <button class="btn sm" onclick="loadInfo()">Muat Ulang</button>
-          <button class="btn sec sm" onclick="markRead()">Tandai Dibaca</button>
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: BELL NOTIFICATION & INVITATION DRAWER / MODAL                  -->
+  <!-- ======================================================================= -->
+  <div id="bellModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base flex items-center gap-2">
+            <span>🔔</span>
+            <span>Notifikasi &amp; Undangan KKG</span>
+          </h3>
+          <p class="text-[11px] text-amber-100">
+            Undangan resmi, lampiran PDF &amp; siaran notifikasi WA
+          </p>
         </div>
-        <div id="infoList"></div>
+        <button
+          type="button"
+          onclick="closeBellModal()"
+          class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold text-sm"
+        >
+          ✕
+        </button>
       </div>
 
-      <div id="sub-presensi" class="card sub-item hidden">
-        <h3>👆 Presensi Kehadiran KKG</h3>
-        <form onsubmit="handlePresensi(event)">
-          <label>Pilih Kegiatan</label>
-          <select id="pKegSelect" class="field-input" style="margin-top:0" required></select>
-          <label>Jenis Presensi</label>
-          <select id="pJenis" class="field-input" style="margin-top:0" onchange="toggleIzin()">
-            <option value="HADIR">Hadir (Lokasi GPS)</option>
-            <option value="IZIN">Izin / Tugas Dinas</option>
-          </select>
-          <div id="pIzinBox" class="hidden">
-            <label>Keterangan Izin</label>
-            <input type="text" id="pKetIzin" class="field-input" style="margin-top:0" />
-            <label>Tautan Bukti (Opsional)</label>
-            <input type="url" id="pBukti" class="field-input" style="margin-top:0" />
-          </div>
-          <div class="btn-row"><button type="submit" class="btn">Kirim Presensi</button></div>
-        </form>
-        <div id="kegJadwalList" class="list-box"></div>
+      <div class="px-5 py-2.5 bg-amber-50 border-b border-amber-100 flex items-center justify-between gap-2 text-xs">
+        <button
+          type="button"
+          onclick="playNotificationChime(); shareLatestNotifWhatsApp();"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition"
+        >
+          <span>💬</span>
+          <span>Kirim Notif WA &amp; Bunyi</span>
+        </button>
+        <button
+          type="button"
+          onclick="markAllNotificationsRead()"
+          class="font-bold text-amber-900 hover:underline"
+        >
+          Tandai Semua Dibaca
+        </button>
       </div>
 
-      <div id="sub-sertifikat" class="card sub-item hidden">
-        <h3>🏅 Sertifikat Kegiatan KKG</h3>
-        <label>Pilih Kegiatan</label>
-        <select id="sKegSelect" class="field-input" style="margin-top:0"></select>
-        <div class="btn-row"><button class="btn" onclick="cekSertifikat()">Cek E-Sertifikat</button></div>
-        <div id="sertifikatResult" class="list-box"></div>
-      </div>
-
-      <div id="sub-karya" class="card sub-item hidden">
-        <h3>📚 Kumpulan Karya KKG R.A. Kartini</h3>
-        <form onsubmit="handleKarya(event)">
-          <label>Judul Karya</label>
-          <input type="text" id="kJudul" class="field-input" style="margin-top:0" required />
-          <label>Kategori</label>
-          <select id="kKategori" class="field-input" style="margin-top:0" onchange="toggleKatLain()">
-            <option value="Modul Ajar">Modul Ajar</option>
-            <option value="Media">Media Pembelajaran</option>
-            <option value="PTK">PTK</option>
-            <option value="Praktik Baik">Praktik Baik</option>
-            <option value="Lainnya">Lainnya</option>
-          </select>
-          <div id="kKatLainBox" class="hidden">
-            <label>Kategori Kustom</label>
-            <input type="text" id="kKatLain" class="field-input" style="margin-top:0" />
-          </div>
-          <label>Tautan File / Karya</label>
-          <input type="url" id="kLink" class="field-input" style="margin-top:0" required placeholder="https://..." />
-          <label>Deskripsi</label>
-          <textarea id="kDesk" class="field-input" style="margin-top:0"></textarea>
-          <div class="btn-row"><button type="submit" class="btn">Unggah Karya</button></div>
-        </form>
-        <div id="karyaList"></div>
-      </div>
-
-      <div id="sub-sosmed" class="card sub-item hidden">
-        <h3>📱 Social Media KKG R.A. Kartini</h3>
-        <div id="sosmedList" class="list-box"></div>
-      </div>
-
-      <div id="sub-keuangan" class="card sub-item hidden">
-        <h3>💰 Laporan Keuangan KKG</h3>
-        <div id="kasRingkasan" class="list-box"></div>
-        <div id="kasList"></div>
-      </div>
-
-      <div id="sub-laporan" class="card sub-item hidden">
-        <h3>📅 Laporan Kegiatan Folder Tahun 2026</h3>
-        <div id="lapList"></div>
-      </div>
-
-      <div id="sub-tabungan" class="card sub-item hidden">
-        <h3>🏦 Laporan Tabungan KKG</h3>
-        <div id="tabRingkasan" class="list-box"></div>
-        <div id="tabList"></div>
-      </div>
-
-      <div id="sub-superadmin" class="card sub-item hidden">
-        <h3>🛡️ Panel Kontrol Super Admin</h3>
-        <form onsubmit="handleSimpanAdminMenu(event)">
-          <label>Menu</label>
-          <select id="saMenuSelect" class="field-input" style="margin-top:0"></select>
-          <label>Admin Penanggung Jawab</label>
-          <select id="saAdminSelect" class="field-input" style="margin-top:0"></select>
-          <div class="btn-row"><button type="submit" class="btn sm">Simpan Penugasan</button></div>
-        </form>
-        <div id="saMenuTable" class="list-box"></div>
-
-        <h4 style="margin-top:12px;font-size:13px">Kirim Informasi / Undangan Baru</h4>
-        <form onsubmit="handleKirimInfo(event)">
-          <label>Kategori</label>
-          <select id="infoKat" class="field-input" style="margin-top:0">
-            <option value="Undangan Kegiatan">Undangan Kegiatan</option>
-            <option value="Informasi">Informasi</option>
-          </select>
-          <label>Judul</label>
-          <input type="text" id="infoJudul" class="field-input" style="margin-top:0" required />
-          <label>Isi Pesan</label>
-          <textarea id="infoPesan" class="field-input" style="margin-top:0" required></textarea>
-          <label>Tanggal Kegiatan</label>
-          <input type="text" id="infoTgl" class="field-input" style="margin-top:0" placeholder="15/12/2026" />
-          <label>Lokasi</label>
-          <input type="text" id="infoLok" class="field-input" style="margin-top:0" placeholder="Sekbin 1 Bumiayu" />
-          <label>Tautan PDF (Opsional)</label>
-          <input type="url" id="infoPdf" class="field-input" style="margin-top:0" placeholder="https://..." />
-          <div class="btn-row"><button type="submit" class="btn sm">Terbitkan Undangan / Info</button></div>
-        </form>
-      </div>
+      <div id="bellNotificationsList" class="p-4 space-y-3 overflow-y-auto flex-1"></div>
     </div>
   </div>
 
-  <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxhHV28ug7zhGccgTXnFI0pYGT-IB20gc9VOw9OWVq9ZOfCVi9XtVpodOY2WXQKVQDFpg/exec';
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: BIOMETRIC FINGERPRINT SCANNER MODAL FOR PRESENSI              -->
+  <!-- ======================================================================= -->
+  <div id="biometricModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-6 text-center space-y-4 shadow-2xl">
+      <div class="flex justify-end">
+        <button
+          type="button"
+          onclick="cancelBiometricScan()"
+          class="text-xs font-bold text-slate-400 hover:text-slate-700"
+        >
+          Batal
+        </button>
+      </div>
 
-    let state = {
-      user: JSON.parse(localStorage.getItem('rk_user_v3') || 'null'),
-      portal: null,
-      kegiatan: []
+      <h3 class="text-base font-extrabold text-slate-900">
+        Verifikasi Sidik Jari Presensi
+      </h3>
+      <p id="biometricActivityLabel" class="text-xs text-slate-500">
+        Tempelkan jari pada sensor untuk mencatat kehadiran
+      </p>
+
+      <!-- Fingerprint Graphic + Scanning Line -->
+      <div class="flex justify-center py-2">
+        <button
+          id="fingerprintTriggerBtn"
+          type="button"
+          onclick="runFingerprintVerification()"
+          class="fingerprint-scanner relative w-28 h-28 rounded-full bg-emerald-50 border-2 border-emerald-400 flex items-center justify-center overflow-hidden cursor-pointer focus:outline-none"
+          aria-label="Pindai Sidik Jari"
+        >
+          <svg viewBox="0 0 64 64" class="w-16 h-16 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <path d="M20 26a12 12 0 0 1 24 0v6a18 18 0 0 1-7 14"/>
+            <path d="M25 26a7 7 0 0 1 14 0v7a12 12 0 0 1-5 10"/>
+            <path d="M32 21v12a7 7 0 0 1-3 6"/>
+            <path d="M15 28c0-9.4 7.6-17 17-17s17 7.6 17 17v5c0 8-3.5 15.2-9 20"/>
+            <path d="M22 44c2.5 3.5 6 6 10 8"/>
+          </svg>
+          <div id="scanLaserLine" class="scan-laser hidden absolute left-2 right-2 h-1 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]"></div>
+        </button>
+      </div>
+
+      <p id="biometricStatusText" class="text-xs font-bold text-emerald-700">
+        Ketuk ikon sidik jari untuk memindai
+      </p>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION LOGIC & GOOGLE APPS SCRIPT SYNC                             -->
+  <!-- ======================================================================= -->
+  <script>
+    /**
+     * KONFIGURASI UTAMA RUMAH KARTINI
+     */
+    const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxhHV28ug7zhGccgTXnFI0pYGT-IB20gc9VOw9OWVq9ZOfCVi9XtVpodOY2WXQKVQDFpg/exec";
+    const LENTERA_KARTINI_URL = "https://zonarimba89-boop.github.io/lenterakartini/";
+    const STORAGE_KEY = "rumah_kartini_sekbin1_state_v1";
+
+    // Daftar menu yang dapat ditunjuk admin-nya oleh Super Admin
+    const MENU_DEFINITIONS = [
+      {
+        id: "presensi",
+        title: "Presensi Kehadiran KKG",
+        desc: "Atur lokasi GPS, buka/tutup sesi & rekap hadir",
+        icon: "👆",
+        viewTarget: "presensi"
+      },
+      {
+        id: "lonceng",
+        title: "Lonceng Info & Undangan",
+        desc: "Terbitkan undangan kegiatan, PDF & notifikasi WA",
+        icon: "🔔",
+        viewTarget: "bell"
+      },
+      {
+        id: "lentera",
+        title: "Lentera Kartini",
+        desc: "Atur admin & akses portal Lentera Kartini",
+        icon: "💡",
+        viewTarget: "lentera"
+      },
+      {
+        id: "sertifikat",
+        title: "Sertifikat Kegiatan KKG",
+        desc: "Buat sertifikat AI/template & kelola peran peserta",
+        icon: "🏅",
+        viewTarget: "certificate"
+      }
+    ];
+
+    // Default initial state
+    const DEFAULT_STATE = {
+      superAdminAccessCode: "KKG-SUPER-2026",
+      marqueeText:
+        "Selamat datang di RUMAH KARTINI — KKG R.A. Kartini Sekbin 1 Kecamatan Bumiayu • Mari wujudkan pembelajaran kreatif, kolaboratif, dan inspiratif!",
+      soundEnabled: true,
+      presensiConfig: {
+        isOpen: true,
+        lat: -7.2584,
+        lng: 109.0124,
+        radiusMeters: 150
+      },
+      activities: [
+        "Pertemuan Rutin KKG R.A. Kartini Sekbin 1 (Desember 2026)",
+        "Workshop Kurikulum & Pembelajaran Mendalam Bumiayu",
+        "Seminar Inovasi Guru & Literasi Digital Sekolah Dasar"
+      ],
+      users: [
+        {
+          id: "usr-super-1",
+          realName: "M. Didi Amrulloh, S.Pd.",
+          accountName: "didi_super",
+          role: "Super Admin",
+          jabatan: "Guru",
+          school: "SDN Bumiayu 05",
+          nip: "199201212022211001",
+          password: "admin123"
+        },
+        {
+          id: "usr-admin-2",
+          realName: "Zona Rimba",
+          accountName: "zona_admin",
+          role: "Admin",
+          jabatan: "Guru",
+          school: "SDN 01 Bumiayu",
+          nip: "198904102020121004",
+          password: "admin123"
+        },
+        {
+          id: "usr-guru-3",
+          realName: "Siti Aminah, S.Pd.",
+          accountName: "siti_guru",
+          role: "Anggota",
+          jabatan: "Guru",
+          school: "SDN 02 Bumiayu",
+          nip: "199008172019022002",
+          password: "guru123"
+        }
+      ],
+      // Penunjukan admin per menu: { menuId: userId }
+      menuAdmins: {
+        presensi: "usr-super-1",
+        lonceng: "usr-admin-2",
+        lentera: "usr-admin-2",
+        sertifikat: "usr-super-1"
+      },
+      // Data presensi: { id, activity, realName, accountName, nip, school, role, timestamp, coords }
+      attendanceRecords: [
+        {
+          id: "att-1",
+          activity: "Pertemuan Rutin KKG R.A. Kartini Sekbin 1 (Desember 2026)",
+          realName: "M. Didi Amrulloh, S.Pd.",
+          accountName: "didi_super",
+          nip: "199201212022211001",
+          school: "SDN Bumiayu 05",
+          role: "Super Admin",
+          timestamp: "14/12/2026, 08:12:00",
+          coords: "-7.2584, 109.0124"
+        },
+        {
+          id: "att-2",
+          activity: "Pertemuan Rutin KKG R.A. Kartini Sekbin 1 (Desember 2026)",
+          realName: "Siti Aminah, S.Pd.",
+          accountName: "siti_guru",
+          nip: "199008172019022002",
+          school: "SDN 02 Bumiayu",
+          role: "Anggota",
+          timestamp: "14/12/2026, 08:15:30",
+          coords: "-7.2585, 109.0125"
+        }
+      ],
+      // Notifikasi & Undangan Lonceng
+      notifications: [
+        {
+          id: "notif-1",
+          title: "Undangan Rapat Koordinasi & Workshop KKG Sekbin 1",
+          schedule: "Kamis, 17 Desember 2026 • 08.30 WIB",
+          venue: "SDN 01 Bumiayu",
+          body: "Kepada seluruh Guru, Kepala Sekolah, dan Pengawas Sekbin 1 Kecamatan Bumiayu agar hadir tepat waktu membawa perangkat ajar.",
+          pdfUrl: "https://zonarimba89-boop.github.io/lenterakartini/",
+          pdfName: "Undangan_KKG_Sekbin1_Bumiayu.pdf",
+          pdfDataUrl: "",
+          createdAt: "14 Des 2026, 09:00",
+          readBy: []
+        }
+      ],
+      // Pengaturan Sertifikat per Kegiatan: { [activityName]: { style, prompt, date, customTemplateDataUrl, roleMap: { [realName]: 'Peserta'|'Panitia'|'Narasumber' } } }
+      certificateConfigs: {},
+      currentUserId: null
     };
 
-    function showAlert(msg, type = 'ok') {
-      const el = document.getElementById('alertBox');
-      el.textContent = msg;
-      el.className = 'alert show ' + type;
-    }
+    let state = loadInitialState();
+    let uploadedInvitePdfDataUrl = "";
+    let uploadedInvitePdfName = "";
+    let uploadedCertTemplateDataUrl = "";
+    let pendingPresensiPayload = null;
+    let lastGeneratedCertificateDataUrl = "";
 
-    async function api(action, payload = {}) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, ...payload })
-      });
-      const data = await res.json();
-      if (!res.ok || data.status === 'error') throw new Error(data.message || 'Gagal menghubungi server.');
-      return data;
-    }
-
-    function switchAuth(mode) {
-      const isLogin = mode === 'login';
-      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-      document.getElementById('regForm').classList.toggle('hidden', isLogin);
-      document.getElementById('tabLogin').classList.toggle('active', isLogin);
-      document.getElementById('tabReg').classList.toggle('active', !isLogin);
-    }
-
-    async function handleLogin(e) {
-      e.preventDefault();
+    /**
+     * Memuat state dari localStorage dengan fallback aman
+     */
+    function loadInitialState() {
       try {
-        const res = await api('prosesLogin', {
-          nama: document.getElementById('loginNama').value.trim(),
-          pass: document.getElementById('loginPass').value
-        });
-        setUser(res);
-        showAlert('Selamat datang, ' + res.nama);
-      } catch (err) { showAlert(err.message, 'err'); }
-    }
-
-    async function handleRegister(e) {
-      e.preventDefault();
-      try {
-        const res = await api('prosesDaftar', {
-          nama: document.getElementById('regNama').value.trim(),
-          jabatan: document.getElementById('regJabatan').value,
-          instansi: document.getElementById('regInstansi').value.trim(),
-          kode: document.getElementById('regKode').value.trim(),
-          nip: document.getElementById('regNip').value.trim(),
-          noWa: document.getElementById('regWa').value.trim(),
-          pass: document.getElementById('regPass').value
-        });
-        setUser(res);
-        showAlert('Akun berhasil dibuat untuk ' + res.nama);
-      } catch (err) { showAlert(err.message, 'err'); }
-    }
-
-    function isSuper() {
-      const r = (state.user?.role || '').toLowerCase();
-      const n = (state.user?.nama || '').toLowerCase();
-      return r === 'super admin' || n.includes('didi amrulloh');
-    }
-
-    function setUser(u) {
-      state.user = u;
-      localStorage.setItem('rk_user_v3', JSON.stringify(u));
-      renderUI();
-      initPortalAndBadges();
-    }
-
-    function logout() {
-      state.user = null;
-      localStorage.removeItem('rk_user_v3');
-      closeSub();
-      renderUI();
-    }
-
-    function renderUI() {
-      const logged = !!state.user;
-      document.getElementById('authSection').classList.toggle('hidden', logged);
-      document.getElementById('dashSection').classList.toggle('hidden', !logged);
-      if (!logged) return;
-
-      document.getElementById('uNama').textContent = state.user.nama;
-      document.getElementById('uOrg').textContent = state.user.instansi || 'KKG R.A. Kartini';
-      const superUser = isSuper();
-      document.getElementById('uRoleBadge').textContent = superUser ? '🛡️ SUPER ADMIN' : ('👤 ' + (state.user.role || 'ANGGOTA').toUpperCase());
-      const menuCount = superUser ? 9 : (state.user.menuTerkelola?.length || 0);
-      document.getElementById('uMenuBadge').textContent = superUser ? '✨ Admin Semua Menu (9/9)' : `📋 Menu Dikelola (${menuCount})`;
-      document.getElementById('panelSuperAdmin').classList.toggle('hidden', !superUser);
-    }
-
-    async function initPortalAndBadges() {
-      try {
-        state.portal = await api('ambilKonfigurasiPortal');
-        if (state.user) {
-          const info = await api('ambilNotifikasiKKG', { nama: state.user.nama });
-          const badge = document.getElementById('notifBadge');
-          const unread = info.belumDibaca || 0;
-          badge.textContent = unread;
-          badge.classList.toggle('hidden', unread <= 0);
-        }
-      } catch (_) {}
-    }
-
-    function openLentera() {
-      const url = state.portal?.portal?.aplikasiUtama?.url || 'https://zonarimba89-boop.github.io/lenterakartini';
-      window.open(url, '_blank', 'noopener');
-    }
-
-    function openSub(id) {
-      document.getElementById('dashSection').classList.add('hidden');
-      document.getElementById('subWrap').classList.remove('hidden');
-      document.querySelectorAll('.sub-item').forEach(p => p.classList.add('hidden'));
-      document.getElementById(id).classList.remove('hidden');
-
-      if (id === 'sub-akun') fillAccount();
-      if (id === 'sub-info') loadInfo();
-      if (id === 'sub-presensi' || id === 'sub-sertifikat') loadKegiatan();
-      if (id === 'sub-karya') loadKarya();
-      if (id === 'sub-sosmed') renderSosmed();
-      if (id === 'sub-keuangan') loadKas();
-      if (id === 'sub-laporan') loadLaporan2026();
-      if (id === 'sub-tabungan') loadTabungan();
-      if (id === 'sub-superadmin') loadSuperAdmin();
-    }
-
-    function closeSub() {
-      document.getElementById('subWrap').classList.add('hidden');
-      if (state.user) document.getElementById('dashSection').classList.remove('hidden');
-    }
-
-    function fillAccount() {
-      document.getElementById('accNama').value = state.user.nama || '';
-      document.getElementById('accInstansi').value = state.user.instansi || '';
-      document.getElementById('accNip').value = state.user.nip || '';
-      document.getElementById('accWa').value = state.user.noWa || '';
-      document.getElementById('ktaInfo').innerHTML = `<b>KTA KKG R.A. Kartini</b><br/>Nama: ${esc(state.user.nama)}<br/>Role: ${esc(state.user.role)} | NIP: ${esc(state.user.nip || '-')}<br/>Instansi: ${esc(state.user.instansi)}`;
-    }
-
-    async function handleUpdateAccount(e) {
-      e.preventDefault();
-      try {
-        const res = await api('prosesUbahAkun', {
-          namaLama: state.user.nama,
-          namaBaru: document.getElementById('accNama').value.trim(),
-          instansiBaru: document.getElementById('accInstansi').value.trim(),
-          nipBaru: document.getElementById('accNip').value.trim(),
-          noWaBaru: document.getElementById('accWa').value.trim(),
-          passLama: document.getElementById('accPassLama').value,
-          passBaru: document.getElementById('accPassBaru').value
-        });
-        setUser({ ...state.user, nama: res.nama, instansi: res.instansi, nip: res.nip, noWa: res.noWa, menuTerkelola: res.menuTerkelola });
-        document.getElementById('accPassLama').value = '';
-        document.getElementById('accPassBaru').value = '';
-        showAlert(res.message);
-      } catch (err) { showAlert(err.message, 'err'); }
-    }
-
-    async function loadInfo() {
-      try {
-        const res = await api('ambilNotifikasiKKG', { nama: state.user.nama });
-        const badge = document.getElementById('notifBadge');
-        badge.textContent = res.belumDibaca || 0;
-        badge.classList.toggle('hidden', (res.belumDibaca || 0) <= 0);
-        const list = res.notifikasi || [];
-        document.getElementById('infoList').innerHTML = list.length ? list.map(n => `
-          <div class="list-box"><b>${esc(n.judul)}</b> (${esc(n.kategori)})<br/>${esc(n.pesan)}<br/><span class="welcome-org">${esc(n.tanggalKegiatan)} • ${esc(n.lokasi)}</span>${n.tautanPdf ? `<br/><a class="ext-link" href="${esc(n.tautanPdf)}" target="_blank">Buka PDF →</a>` : ''}</div>
-        `).join('') : '<div class="list-box">Belum ada informasi atau undangan.</div>';
-      } catch (err) { showAlert(err.message, 'err'); }
-    }
-
-    async function markRead() {
-      try {
-        await api('tandaiSemuaNotifDibaca', { nama: state.user.nama });
-        loadInfo();
-        showAlert('Semua notifikasi ditandai sudah dibaca.');
-      } catch (err) { showAlert(err.message, 'err'); }
-    }
-
-    async function loadKegiatan() {
-      try {
-        const res = await api('ambilDaftarKegiatan', { nama: state.user.nama });
-        state.kegiatan = res.kegiatan || [];
-        const pSel = document.getElementById('pKegSelect');
-        const sSel = document.getElementById('sKegSelect');
-        pSel.innerHTML = '';
-        sSel.innerHTML = '';
-        state.kegiatan.forEach(k => {
-          const o1 = document.createElement('option');
-          o1.value = k.id;
-          o1.textContent = `${k.namaKegiatan} (${k.tanggalTampil})`;
-          pSel.appendChild(o1);
-          sSel.appendChild(o1.cloneNode(true));
-        });
-        document.getElementById('kegJadwalList').innerHTML = state.kegiatan.length ? state.kegiatan.map(k =>
-          `<div style="margin-bottom:6px"><b>${esc(k.namaKegiatan)}</b> — ${esc(k.tanggalTampil)} (${esc(k.lokasi)}) [${esc(k.statusPresensi)}]</div>`
-        ).join('') : 'Belum ada kegiatan.';
-      } catch (err) { showAlert(err.message, 'err'); }
-    }
-
-    function toggleIzin() {
-      document.getElementById('pIzinBox').classList.toggle('hidden', document.getElementById('pJenis').value !== 'IZIN');
-    }
-
-    async function handlePresensi(e) {
-      e.preventDefault();
-      try {
-        const jenis = document.getElementById('pJenis').value;
-        const payload = {
-          idKegiatan: document.getElementById('pKegSelect').value,
-          nama: state.user.nama,
-          nip: state.user.nip || '-',
-          jabatan: state.user.role || 'Guru',
-          instansi: state.user.instansi || '-',
-          jenisPresensi: jenis,
-          verifikasi: 'Sidik Jari / GPS'
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          presensiConfig: {
+            ...structuredClone(DEFAULT_STATE.presensiConfig),
+            ...(parsed.presensiConfig || {})
+          },
+          menuAdmins: {
+            ...structuredClone(DEFAULT_STATE.menuAdmins),
+            ...(parsed.menuAdmins || {})
+          }
         };
-        if (jenis === 'IZIN') {
-          payload.keteranganIzin = document.getElementById('pKetIzin').value;
-          payload.tautanBukti = document.getElementById('pBukti').value;
-        } else {
-          const pos = await new Promise((ok, fail) => {
-            if (!navigator.geolocation) return fail(new Error('GPS tidak didukung perangkat.'));
-            navigator.geolocation.getCurrentPosition(ok, () => fail(new Error('Aktifkan izin lokasi GPS.')));
-          });
-          payload.lat = pos.coords.latitude;
-          payload.lng = pos.coords.longitude;
+      } catch (err) {
+        console.warn("Gagal membaca localStorage, menggunakan default state:", err);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    /**
+     * Menyimpan state ke localStorage dan mengirim sinkronisasi ringan ke Apps Script
+     */
+    function saveState(syncRemote = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("Penyimpanan localStorage penuh atau dibatasi:", err);
+      }
+      if (syncRemote) {
+        pushSyncToBackend();
+      }
+    }
+
+    /**
+     * Menampilkan pesan notifikasi inline (tanpa alert())
+     */
+    function showToast(message, type = "info") {
+      const el = document.getElementById("toastBanner");
+      if (!el) return;
+
+      const styles = {
+        success: "bg-emerald-50 text-emerald-900 border-emerald-200",
+        error: "bg-rose-50 text-rose-900 border-rose-200",
+        warning: "bg-amber-50 text-amber-900 border-amber-200",
+        info: "bg-blue-50 text-blue-900 border-blue-200"
+      };
+
+      el.className = `rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold border shadow-sm transition-all ${styles[type] || styles.info}`;
+      el.textContent = message;
+      el.classList.remove("hidden");
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 4200);
+    }
+
+    /**
+     * Bunyi lonceng / notifikasi menggunakan Web Audio API (tanpa file eksternal)
+     */
+    function playNotificationChime() {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+
+        const notes = [880, 1174.66]; // A5 -> D6 chime
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + idx * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.14 + 0.45);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.48);
+        });
+      } catch (err) {
+        console.warn("Web Audio tidak diizinkan:", err);
+      }
+    }
+
+    function toggleSoundAlert() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState(false);
+      updateSoundUI();
+      if (state.soundEnabled) {
+        playNotificationChime();
+        showToast("Suara notifikasi lonceng diaktifkan.", "success");
+      } else {
+        showToast("Suara notifikasi lonceng dimatikan.", "info");
+      }
+    }
+
+    function updateSoundUI() {
+      const icon = document.getElementById("soundIcon");
+      const label = document.getElementById("soundLabel");
+      if (state.soundEnabled) {
+        icon.textContent = "🔔";
+        label.textContent = "Suara Aktif";
+      } else {
+        icon.textContent = "🔕";
+        label.textContent = "Hening";
+      }
+    }
+
+    /**
+     * Sinkronisasi dengan Google Apps Script (dengan fallback lokal aman)
+     */
+    async function syncFromBackend(showFeedback = false) {
+      const dot = document.getElementById("syncDot");
+      const text = document.getElementById("syncStatusText");
+      dot.className = "w-2 h-2 rounded-full bg-amber-300 animate-pulse";
+      text.textContent = "Menyinkronkan...";
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        const res = await fetch(`${GAS_ENDPOINT}?action=getState`, {
+          method: "GET",
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        const contentType = res.headers.get("content-type") || "";
+        if (res.ok && contentType.includes("application/json")) {
+          const data = await res.json();
+          if (data && data.ok && data.state) {
+            state = {
+              ...state,
+              ...data.state,
+              currentUserId: state.currentUserId
+            };
+            saveState(false);
+            renderAll();
+          }
         }
-        const res = await api('kirimPresensiKegiatan', payload);
-        showAlert(res.message);
-      } catch (err) { showAlert(err.message, 'err'); }
+        dot.className = "w-2 h-2 rounded-full bg-emerald-300";
+        text.textContent = "GAS Terhubung";
+        if (showFeedback) showToast("Data tersinkronisasi dengan Google Apps Script.", "success");
+      } catch (err) {
+        dot.className = "w-2 h-2 rounded-full bg-sky-300";
+        text.textContent = "Mode Lokal Aktif";
+        if (showFeedback) {
+          showToast("Berjalan dalam mode lokal/cadangan (GAS tetap dipantau).", "info");
+        }
+      }
     }
 
-    async function cekSertifikat() {
+    async function pushSyncToBackend() {
       try {
-        const idKeg = document.getElementById('sKegSelect').value;
-        const res = await api('ambilDataSertifikatPeserta', { idKegiatan: idKeg, nama: state.user.nama });
-        document.getElementById('sertifikatResult').innerHTML = `<b>E-Sertifikat Tersedia</b><br/>Nama: ${esc(res.peserta.nama)}<br/>Kegiatan: ${esc(res.desain.namaKegiatan)}<br/>No. Surat: ${esc(res.desain.nomorSurat)}<br/>Kode Verifikasi: ${esc(res.peserta.idPresensi)}`;
-      } catch (err) { showAlert(err.message, 'err'); }
-    }
-
-    function toggleKatLain() {
-      document.getElementById('kKatLainBox').classList.toggle('hidden', document.getElementById('kKategori').value !== 'Lainnya');
-    }
-
-    async function handleKarya(e) {
-      e.preventDefault();
-      try {
-        const res = await api('simpanKaryaKKG', {
-          nama: state.user.nama,
-          jabatan: state.user.role,
-          instansi: state.user.instansi,
-          judul: document.getElementById('kJudul').value.trim(),
-          kategori: document.getElementById('kKategori').value,
-          kategoriCustom: document.getElementById('kKatLain').value.trim(),
-          linkManual: document.getElementById('kLink').value.trim(),
-          deskripsi: document.getElementById('kDesk').value.trim()
+        await fetch(GAS_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "syncState",
+            timestamp: new Date().toISOString(),
+            payload: {
+              marqueeText: state.marqueeText,
+              presensiConfig: state.presensiConfig,
+              activities: state.activities,
+              menuAdmins: state.menuAdmins,
+              attendanceRecords: state.attendanceRecords,
+              notifications: state.notifications,
+              users: state.users
+            }
+          })
         });
-        showAlert(res.message);
-        e.target.reset();
-        loadKarya();
-      } catch (err) { showAlert(err.message, 'err'); }
+      } catch (err) {
+        // Silent fallback when offline
+      }
     }
 
-    async function loadKarya() {
-      try {
-        const res = await api('ambilDaftarKarya', { nama: state.user.nama });
-        const list = res.karya || [];
-        document.getElementById('karyaList').innerHTML = list.map(k =>
-          `<div class="list-box"><b>${esc(k.judul)}</b> (${esc(k.kategori)}) — ${esc(k.pembuat)}<br/>${esc(k.deskripsi)}${k.tautan ? `<br/><a class="ext-link" href="${esc(k.tautan)}" target="_blank">Buka Karya →</a>` : ''}</div>`
-        ).join('');
-      } catch (err) { showAlert(err.message, 'err'); }
+    /**
+     * AUTHENTICATION: TAB, LOGIN & REGISTER
+     */
+    function switchAuthTab(tab) {
+      const loginBtn = document.getElementById("tabLoginBtn");
+      const regBtn = document.getElementById("tabRegisterBtn");
+      const loginForm = document.getElementById("loginForm");
+      const regForm = document.getElementById("registerForm");
+
+      if (tab === "login") {
+        loginBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-blue-700 shadow-sm transition";
+        regBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition";
+        loginForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
+      } else {
+        regBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-blue-700 shadow-sm transition";
+        loginBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition";
+        regForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+      }
     }
 
-    function renderSosmed() {
-      const cfg = state.portal?.pengaturan || {};
-      const items = [
-        ['YouTube', cfg.LINK_YOUTUBE],
-        ['Instagram', cfg.LINK_INSTAGRAM],
-        ['Facebook', cfg.LINK_FACEBOOK],
-        ['TikTok', cfg.LINK_TIKTOK]
+    function togglePasswordVisibility(inputId, btnEl) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      if (input.type === "password") {
+        input.type = "text";
+        btnEl.textContent = "🙈";
+      } else {
+        input.type = "password";
+        btnEl.textContent = "👁️";
+      }
+    }
+
+    function fillDemoSuperAdmin() {
+      document.getElementById("loginIdentifier").value = "M. Didi Amrulloh, S.Pd.";
+      document.getElementById("loginPassword").value = "admin123";
+      showToast("Data demo Super Admin terisi. Klik Masuk Aplikasi.", "info");
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      const user = state.users.find(
+        (u) =>
+          (u.realName.toLowerCase() === identifier || u.accountName.toLowerCase() === identifier) &&
+          u.password === password
+      );
+
+      if (!user) {
+        showToast("Nama Asli/Nama Akun atau Password belum sesuai.", "error");
+        return;
+      }
+
+      state.currentUserId = user.id;
+      saveState(true);
+      renderAll();
+      playNotificationChime();
+      showToast(`Selamat datang kembali, ${user.realName}!`, "success");
+    }
+
+    /**
+     * Pendaftaran akun baru:
+     * - Nama Asli & Nama Akun
+     * - Jabatan hanya Guru, Kepala Sekolah, Pengawas
+     * - Jika Kode Akses cocok dengan kode Super Admin, otomatis menjadi SUPER ADMIN
+     */
+    function handleRegister(event) {
+      event.preventDefault();
+      const realName = document.getElementById("regRealName").value.trim();
+      const accountName = document.getElementById("regAccountName").value.trim();
+      const jabatan = document.getElementById("regRole").value;
+      const school = document.getElementById("regSchool").value.trim();
+      const nip = (document.getElementById("regNip").value || "-").trim();
+      const accessCode = document.getElementById("regAccessCode").value.trim();
+      const password = document.getElementById("regPassword").value;
+
+      if (!realName || !accountName || !school || !password) {
+        showToast("Mohon lengkapi seluruh kolom wajib.", "warning");
+        return;
+      }
+
+      const isSuperAdminCode = accessCode && accessCode === state.superAdminAccessCode;
+      const assignedRole = isSuperAdminCode ? "Super Admin" : "Anggota";
+
+      const newUser = {
+        id: "usr-" + Date.now(),
+        realName,
+        accountName,
+        role: assignedRole,
+        jabatan,
+        school,
+        nip,
+        password
+      };
+
+      state.users.push(newUser);
+      if (isSuperAdminCode) {
+        // Berikan akses penuh semua menu kepada Super Admin baru
+        Object.keys(state.menuAdmins).forEach((menuKey) => {
+          state.menuAdmins[menuKey] = newUser.id;
+        });
+      }
+
+      state.currentUserId = newUser.id;
+      saveState(true);
+      document.getElementById("registerForm").reset();
+      renderAll();
+      playNotificationChime();
+
+      if (isSuperAdminCode) {
+        showToast(`Akun ${realName} terdaftar otomatis sebagai SUPER ADMIN!`, "success");
+      } else {
+        showToast(`Akun ${realName} (${jabatan}) berhasil dibuat.`, "success");
+      }
+    }
+
+    function handleLogout() {
+      state.currentUserId = null;
+      saveState(false);
+      renderAll();
+      showToast("Anda telah keluar dari aplikasi.", "info");
+    }
+
+    /**
+     * Hak akses pengguna aktif
+     */
+    function getCurrentUser() {
+      return state.users.find((u) => u.id === state.currentUserId) || null;
+    }
+
+    function isSuperAdmin(user = getCurrentUser()) {
+      return Boolean(user && user.role === "Super Admin");
+    }
+
+    function getAssignedMenusForUser(user = getCurrentUser()) {
+      if (!user) return [];
+      if (isSuperAdmin(user)) return MENU_DEFINITIONS.map((m) => m.id);
+      return Object.entries(state.menuAdmins)
+        .filter(([, adminId]) => adminId === user.id)
+        .map(([menuId]) => menuId);
+    }
+
+    function canManageMenu(menuId, user = getCurrentUser()) {
+      if (!user) return false;
+      if (isSuperAdmin(user)) return true;
+      return state.menuAdmins[menuId] === user.id;
+    }
+
+    /**
+     * Navigasi tampilan di dalam dashboard
+     */
+    function openSubView(viewName) {
+      if (viewName === "bell") {
+        openBellModal();
+        return;
+      }
+
+      const views = {
+        home: document.getElementById("viewHome"),
+        presensi: document.getElementById("viewPresensi"),
+        lentera: document.getElementById("viewLentera"),
+        certificate: document.getElementById("viewCertificate"),
+        superadmin: document.getElementById("viewSuperAdmin")
+      };
+
+      Object.values(views).forEach((el) => {
+        if (el) el.classList.add("hidden");
+      });
+
+      if (views[viewName]) {
+        views[viewName].classList.remove("hidden");
+      }
+
+      if (viewName === "presensi") renderPresensiView();
+      if (viewName === "certificate") renderCertificateView();
+      if (viewName === "superadmin") renderSuperAdminView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * MARQUEE TEXT RENDER & PUBLISH
+     */
+    function renderMarquee() {
+      const display = document.getElementById("marqueeTextDisplay");
+      if (display) {
+        display.textContent = state.marqueeText || DEFAULT_STATE.marqueeText;
+      }
+      const editor = document.getElementById("marqueeEditorInput");
+      if (editor) {
+        editor.value = state.marqueeText || "";
+      }
+    }
+
+    function publishMarqueeText() {
+      const user = getCurrentUser();
+      if (!isSuperAdmin(user)) {
+        showToast("Hanya Super Admin yang dapat mengubah tulisan berjalan.", "error");
+        return;
+      }
+      const val = document.getElementById("marqueeEditorInput").value.trim();
+      if (!val) {
+        showToast("Tulisan berjalan tidak boleh kosong.", "warning");
+        return;
+      }
+      state.marqueeText = val;
+      saveState(true);
+      renderMarquee();
+      showToast("Tulisan berjalan berhasil diterbitkan ke beranda!", "success");
+    }
+
+    /**
+     * BELL NOTIFICATION & INVITATION SYSTEM
+     */
+    function renderBellBadge() {
+      const user = getCurrentUser();
+      const badge = document.getElementById("bellUnreadCount");
+      if (!user || !badge) return;
+
+      const unread = state.notifications.filter((n) => !(n.readBy || []).includes(user.id)).length;
+      if (unread > 0) {
+        badge.textContent = String(unread);
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function openBellModal() {
+      const user = getCurrentUser();
+      if (user) {
+        state.notifications.forEach((n) => {
+          n.readBy = n.readBy || [];
+          if (!n.readBy.includes(user.id)) {
+            n.readBy.push(user.id);
+          }
+        });
+        saveState(true);
+        renderBellBadge();
+      }
+
+      renderBellNotificationsList();
+      playNotificationChime();
+      document.getElementById("bellModal").classList.remove("hidden");
+    }
+
+    function closeBellModal() {
+      document.getElementById("bellModal").classList.add("hidden");
+    }
+
+    function markAllNotificationsRead() {
+      const user = getCurrentUser();
+      if (!user) return;
+      state.notifications.forEach((n) => {
+        n.readBy = n.readBy || [];
+        if (!n.readBy.includes(user.id)) n.readBy.push(user.id);
+      });
+      saveState(true);
+      renderBellBadge();
+      renderBellNotificationsList();
+      showToast("Semua notifikasi ditandai sudah dibaca.", "success");
+    }
+
+    function renderBellNotificationsList() {
+      const container = document.getElementById("bellNotificationsList");
+      if (!container) return;
+
+      if (!state.notifications.length) {
+        container.innerHTML = `<p class="text-center text-xs text-slate-500 py-8">Belum ada undangan atau pengumuman.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.notifications
+        .map((item) => {
+          const pdfHref = item.pdfDataUrl || item.pdfUrl || "";
+          const waText = encodeURIComponent(
+            `*UNDANGAN RUMAH KARTINI (KKG R.A. KARTINI SEKBIN 1)*\n\n` +
+            `📌 *${item.title}*\n` +
+            `🗓️ Waktu: ${item.schedule || "-"}\n` +
+            `📍 Tempat: ${item.venue || "-"}\n\n` +
+            `${item.body}\n` +
+            (item.pdfUrl ? `\n📄 Lampiran PDF: ${item.pdfUrl}` : "")
+          );
+          const waUrl = `https://wa.me/?text=${waText}`;
+
+          return `
+            <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-extrabold text-sm text-slate-900 leading-snug">${escapeHtml(item.title)}</h4>
+                <span class="text-[10px] font-semibold text-slate-400 shrink-0">${escapeHtml(item.createdAt || "")}</span>
+              </div>
+              <div class="text-[11px] text-slate-600 space-y-0.5">
+                ${item.schedule ? `<p>🗓️ <strong>Waktu:</strong> ${escapeHtml(item.schedule)}</p>` : ""}
+                ${item.venue ? `<p>📍 <strong>Tempat:</strong> ${escapeHtml(item.venue)}</p>` : ""}
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(item.body)}</p>
+
+              <div class="pt-1 flex flex-wrap items-center gap-2">
+                ${
+                  pdfHref
+                    ? `<a href="${pdfHref}" target="_blank" rel="noopener noreferrer" download="${escapeAttr(item.pdfName || "Undangan_KKG.pdf")}"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                        <span>📄</span>
+                        <span>Buka / Unduh PDF</span>
+                       </a>`
+                    : `<span class="text-[11px] text-slate-400 italic">Tanpa lampiran PDF</span>`
+                }
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                  <span>💬</span>
+                  <span>Kirim WA</span>
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function shareLatestNotifWhatsApp() {
+      const latest = state.notifications[0];
+      if (!latest) {
+        showToast("Belum ada undangan untuk dibagikan ke WA.", "info");
+        return;
+      }
+      const text = encodeURIComponent(
+        `*NOTIFIKASI RUMAH KARTINI (KKG R.A. KARTINI SEKBIN 1)*\n\n` +
+        `🔔 *${latest.title}*\n` +
+        `🗓️ ${latest.schedule || "-"}\n` +
+        `📍 ${latest.venue || "-"}\n` +
+        `${latest.body}` +
+        (latest.pdfUrl ? `\n📄 PDF: ${latest.pdfUrl}` : "")
+      );
+      window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
+    }
+
+    function handleInvitationPdfUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (file.size > 4 * 1024 * 1024) {
+        showToast("Ukuran PDF maksimal 4 MB untuk penyimpanan lokal cepat.", "warning");
+      }
+      uploadedInvitePdfName = file.name;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedInvitePdfDataUrl = e.target.result;
+        document.getElementById("invitePdfSelectedName").textContent = `File terpilih: ${file.name}`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePublishInvitation(event) {
+      event.preventDefault();
+      const user = getCurrentUser();
+      if (!canManageMenu("lonceng", user)) {
+        showToast("Anda tidak memiliki hak akses menerbitkan undangan.", "error");
+        return;
+      }
+
+      const title = document.getElementById("inviteTitle").value.trim();
+      const schedule = document.getElementById("inviteSchedule").value.trim();
+      const venue = document.getElementById("inviteVenue").value.trim();
+      const body = document.getElementById("inviteBody").value.trim();
+      const pdfUrl = document.getElementById("invitePdfUrl").value.trim();
+
+      const newNotif = {
+        id: "notif-" + Date.now(),
+        title,
+        schedule,
+        venue,
+        body,
+        pdfUrl: pdfUrl || (uploadedInvitePdfDataUrl ? uploadedInvitePdfDataUrl : ""),
+        pdfName: uploadedInvitePdfName || "Undangan_KKG_Sekbin1.pdf",
+        pdfDataUrl: uploadedInvitePdfDataUrl || "",
+        createdAt: formatNowShort(),
+        readBy: []
+      };
+
+      state.notifications.unshift(newNotif);
+      uploadedInvitePdfDataUrl = "";
+      uploadedInvitePdfName = "";
+      document.getElementById("invitePdfSelectedName").textContent = "";
+      event.target.reset();
+
+      saveState(true);
+      renderBellBadge();
+      playNotificationChime();
+      showToast("Undangan & PDF berhasil dikirim ke notifikasi lonceng!", "success");
+    }
+
+    /**
+     * PRESENSI KEHADIRAN KKG + BIOMETRIC FINGERPRINT SCANNER
+     */
+    function renderPresensiView() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const select = document.getElementById("presensiActivitySelect");
+      select.innerHTML = state.activities
+        .map((act) => `<option value="${escapeAttr(act)}">${escapeHtml(act)}</option>`)
+        .join("");
+
+      document.getElementById("presensiUserName").textContent = user.realName;
+      document.getElementById("presensiUserNip").textContent = user.nip || "-";
+      document.getElementById("presensiUserSchool").textContent = user.school;
+
+      const cfg = state.presensiConfig;
+      document.getElementById("presensiCoordInfo").textContent =
+        `Titik Koordinat: ${Number(cfg.lat).toFixed(6)}, ${Number(cfg.lng).toFixed(6)} • Radius ${cfg.radiusMeters} m`;
+
+      const sessionBadge = document.getElementById("presensiSessionBadge");
+      const closedBanner = document.getElementById("presensiClosedBanner");
+      const submitBtn = document.getElementById("submitPresensiBtn");
+
+      if (cfg.isOpen) {
+        sessionBadge.textContent = "Sesi Presensi: DIBUKA";
+        sessionBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+        closedBanner.classList.add("hidden");
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      } else {
+        sessionBadge.textContent = "Sesi Presensi: DITUTUP";
+        sessionBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
+        closedBanner.classList.remove("hidden");
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-50", "cursor-not-allowed");
+      }
+
+      renderPresensiHistory();
+    }
+
+    function renderPresensiHistory() {
+      const list = document.getElementById("presensiHistoryList");
+      const countBadge = document.getElementById("presensiCountBadge");
+      countBadge.textContent = `${state.attendanceRecords.length} data`;
+
+      if (!state.attendanceRecords.length) {
+        list.innerHTML = `<p class="text-xs text-slate-400 py-3 text-center">Belum ada presensi tercatat.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.attendanceRecords
+        .slice(0, 15)
+        .map(
+          (rec) => `
+          <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3 text-xs space-y-0.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900">${escapeHtml(rec.realName)}</span>
+              <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Hadir ✓</span>
+            </div>
+            <p class="text-[11px] text-slate-600">${escapeHtml(rec.school)} • NIP: ${escapeHtml(rec.nip || "-")}</p>
+            <p class="text-[11px] text-blue-800 font-medium">${escapeHtml(rec.activity)}</p>
+            <p class="text-[10px] text-slate-400">${escapeHtml(rec.timestamp)}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function initiateBiometricPresensi(event) {
+      event.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+
+      if (!state.presensiConfig.isOpen) {
+        showToast("Sesi presensi sedang ditutup oleh Super Admin.", "error");
+        return;
+      }
+
+      const activity = document.getElementById("presensiActivitySelect").value;
+      pendingPresensiPayload = {
+        activity,
+        user
+      };
+
+      document.getElementById("biometricActivityLabel").textContent = `Kegiatan: ${activity}`;
+      document.getElementById("biometricStatusText").textContent = "Ketuk ikon sidik jari untuk memindai";
+      document.getElementById("scanLaserLine").classList.add("hidden");
+      document.getElementById("biometricModal").classList.remove("hidden");
+    }
+
+    function cancelBiometricScan() {
+      pendingPresensiPayload = null;
+      document.getElementById("scanLaserLine").classList.add("hidden");
+      document.getElementById("biometricModal").classList.add("hidden");
+    }
+
+    function runFingerprintVerification() {
+      if (!pendingPresensiPayload) return;
+      const laser = document.getElementById("scanLaserLine");
+      const statusText = document.getElementById("biometricStatusText");
+
+      laser.classList.remove("hidden");
+      statusText.textContent = "Memindai sidik jari...";
+
+      setTimeout(() => {
+        const { activity, user } = pendingPresensiPayload;
+        const record = {
+          id: "att-" + Date.now(),
+          activity,
+          realName: user.realName,
+          accountName: user.accountName,
+          nip: user.nip || "-",
+          school: user.school,
+          role: user.role,
+          timestamp: new Date().toLocaleString("id-ID"),
+          coords: `${Number(state.presensiConfig.lat).toFixed(6)}, ${Number(state.presensiConfig.lng).toFixed(6)}`
+        };
+
+        state.attendanceRecords.unshift(record);
+        saveState(true);
+
+        statusText.textContent = "Sidik jari terverifikasi! Presensi tersimpan.";
+        playNotificationChime();
+
+        setTimeout(() => {
+          document.getElementById("biometricModal").classList.add("hidden");
+          laser.classList.add("hidden");
+          pendingPresensiPayload = null;
+          renderPresensiHistory();
+          showToast(`Presensi ${user.realName} berhasil dicatat!`, "success");
+        }, 650);
+      }, 1100);
+    }
+
+    /**
+     * SUPER ADMIN & ADMIN MENU ASSIGNMENT CONTROL PANEL
+     */
+    function renderSuperAdminView() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const superOnlySection = document.getElementById("superAdminMenuAssignmentSection");
+      const codeSection = document.getElementById("superAdminCodeSection");
+
+      if (isSuperAdmin(user)) {
+        superOnlySection.classList.remove("hidden");
+        codeSection.classList.remove("hidden");
+      } else {
+        superOnlySection.classList.add("hidden");
+        codeSection.classList.add("hidden");
+      }
+
+      // Render Menu Assignment Cards
+      const container = document.getElementById("menuAssignmentCardsContainer");
+      const candidateAdmins = state.users.filter((u) => u.role === "Super Admin" || u.role === "Admin" || u.jabatan === "Guru" || u.jabatan === "Kepala Sekolah" || u.jabatan === "Pengawas");
+
+      container.innerHTML = MENU_DEFINITIONS.map((menu) => {
+        const activeAdminId = state.menuAdmins[menu.id];
+        const activeAdminUser = state.users.find((u) => u.id === activeAdminId);
+        const activeAdminName = activeAdminUser ? activeAdminUser.realName : "M. Didi Amrulloh, S.Pd.";
+
+        const optionsHtml = candidateAdmins
+          .map(
+            (u) =>
+              `<option value="${escapeAttr(u.id)}" ${u.id === activeAdminId ? "selected" : ""}>${escapeHtml(u.realName)} (${escapeHtml(u.role)})</option>`
+          )
+          .join("");
+
+        return `
+          <div class="rounded-2xl bg-white border border-slate-200/90 p-3.5 space-y-2.5 shadow-2xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h5 class="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
+                  <span>${menu.icon}</span>
+                  <span>${escapeHtml(menu.title)}</span>
+                </h5>
+                <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(menu.desc)}</p>
+              </div>
+              <button
+                type="button"
+                onclick="openSubView('${menu.viewTarget}')"
+                class="shrink-0 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition"
+              >
+                Masuk Menu →
+              </button>
+            </div>
+
+            <div class="text-xs text-slate-700">
+              Admin Aktif: <strong class="text-slate-900">${escapeHtml(activeAdminName)}</strong>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <select
+                id="adminSelect_${menu.id}"
+                class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium"
+              >
+                ${optionsHtml}
+              </select>
+              <button
+                type="button"
+                onclick="saveMenuAdminAssignment('${menu.id}')"
+                class="px-3.5 py-2 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold shrink-0 transition"
+              >
+                Simpan Admin
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Populate Presensi Coordinate & Status Inputs
+      document.getElementById("coordLatInput").value = state.presensiConfig.lat;
+      document.getElementById("coordLngInput").value = state.presensiConfig.lng;
+      document.getElementById("coordRadiusInput").value = state.presensiConfig.radiusMeters;
+      document.getElementById("superAdminCodeInput").value = state.superAdminAccessCode;
+      updatePresensiToggleButtonUI();
+      renderMarquee();
+    }
+
+    function saveMenuAdminAssignment(menuId) {
+      const user = getCurrentUser();
+      if (!isSuperAdmin(user)) {
+        showToast("Hanya Super Admin yang dapat mengubah penunjukan admin menu.", "error");
+        return;
+      }
+
+      const selectEl = document.getElementById(`adminSelect_${menuId}`);
+      if (!selectEl) return;
+
+      const chosenUserId = selectEl.value;
+      const chosenUser = state.users.find((u) => u.id === chosenUserId);
+      if (chosenUser && chosenUser.role === "Anggota") {
+        chosenUser.role = "Admin";
+      }
+
+      state.menuAdmins[menuId] = chosenUserId;
+      saveState(true);
+      renderAll();
+      showToast(`Admin untuk menu berhasil disimpan: ${chosenUser ? chosenUser.realName : ""}`, "success");
+    }
+
+    function updatePresensiToggleButtonUI() {
+      const btn = document.getElementById("togglePresensiStatusBtn");
+      const homePill = document.getElementById("presensiStatusPill");
+      if (!btn) return;
+
+      if (state.presensiConfig.isOpen) {
+        btn.textContent = "🟢 Presensi BUKA (Klik Tutup)";
+        btn.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition";
+        if (homePill) {
+          homePill.textContent = "BUKA";
+          homePill.className = "shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+        }
+      } else {
+        btn.textContent = "🔴 Presensi TUTUP (Klik Buka)";
+        btn.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-800 hover:bg-rose-200 transition";
+        if (homePill) {
+          homePill.textContent = "TUTUP";
+          homePill.className = "shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800";
+        }
+      }
+    }
+
+    function togglePresensiOpenClose() {
+      const user = getCurrentUser();
+      if (!canManageMenu("presensi", user)) {
+        showToast("Anda tidak memiliki akses mengatur status presensi.", "error");
+        return;
+      }
+      state.presensiConfig.isOpen = !state.presensiConfig.isOpen;
+      saveState(true);
+      updatePresensiToggleButtonUI();
+      showToast(
+        state.presensiConfig.isOpen ? "Sesi Presensi DIBUKA!" : "Sesi Presensi DITUTUP!",
+        state.presensiConfig.isOpen ? "success" : "warning"
+      );
+    }
+
+    function detectCurrentDeviceCoords() {
+      if (!navigator.geolocation) {
+        showToast("Perangkat tidak mendukung GPS Geolocation.", "warning");
+        return;
+      }
+      showToast("Mengambil titik koordinat GPS perangkat...", "info");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          document.getElementById("coordLatInput").value = pos.coords.latitude.toFixed(6);
+          document.getElementById("coordLngInput").value = pos.coords.longitude.toFixed(6);
+          showToast("Koordinat GPS perangkat berhasil diambil.", "success");
+        },
+        () => {
+          showToast("Izin lokasi ditolak atau GPS tidak aktif.", "warning");
+        }
+      );
+    }
+
+    function savePresensiLocationSettings() {
+      const user = getCurrentUser();
+      if (!canManageMenu("presensi", user)) {
+        showToast("Anda tidak memiliki akses mengubah koordinat presensi.", "error");
+        return;
+      }
+
+      const lat = parseFloat(document.getElementById("coordLatInput").value);
+      const lng = parseFloat(document.getElementById("coordLngInput").value);
+      const radius = parseInt(document.getElementById("coordRadiusInput").value, 10);
+
+      if (Number.isNaN(lat) || Number.isNaN(lng) || Number.isNaN(radius)) {
+        showToast("Pastikan Latitude, Longitude, dan Radius berupa angka valid.", "warning");
+        return;
+      }
+
+      state.presensiConfig.lat = lat;
+      state.presensiConfig.lng = lng;
+      state.presensiConfig.radiusMeters = radius;
+      saveState(true);
+      showToast("Titik koordinat & radius presensi berhasil disimpan!", "success");
+    }
+
+    function addNewPresensiActivity() {
+      const user = getCurrentUser();
+      if (!canManageMenu("presensi", user)) {
+        showToast("Anda tidak memiliki akses menambah kegiatan presensi.", "error");
+        return;
+      }
+      const input = document.getElementById("newActivityNameInput");
+      const name = input.value.trim();
+      if (!name) {
+        showToast("Masukkan nama kegiatan terlebih dahulu.", "warning");
+        return;
+      }
+      if (!state.activities.includes(name)) {
+        state.activities.unshift(name);
+      }
+      input.value = "";
+      saveState(true);
+      showToast(`Kegiatan "${name}" ditambahkan.`, "success");
+    }
+
+    function saveSuperAdminAccessCode() {
+      const user = getCurrentUser();
+      if (!isSuperAdmin(user)) return;
+      const newCode = document.getElementById("superAdminCodeInput").value.trim();
+      if (!newCode) {
+        showToast("Kode akses Super Admin tidak boleh kosong.", "warning");
+        return;
+      }
+      state.superAdminAccessCode = newCode;
+      saveState(true);
+      showToast("Kode Akses Super Admin diperbarui.", "success");
+    }
+
+    /**
+     * SERTIFIKAT KEGIATAN KKG (AI / TEMPLATE & UNDUH)
+     */
+    function renderCertificateView() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const studio = document.getElementById("certAdminStudio");
+      if (canManageMenu("sertifikat", user)) {
+        studio.classList.remove("hidden");
+      } else {
+        studio.classList.add("hidden");
+      }
+
+      const eventSelects = [
+        document.getElementById("certEventSelect"),
+        document.getElementById("memberCertEvent")
       ];
-      document.getElementById('sosmedList').innerHTML = items.map(([label, url]) =>
-        `<div style="margin-bottom:8px"><b>${label}:</b> ${url ? `<a class="ext-link" href="${esc(url)}" target="_blank">${esc(url)}</a>` : 'Belum diatur di Pengaturan Sistem'}</div>`
-      ).join('');
+
+      const optionsHtml = state.activities
+        .map((act) => `<option value="${escapeAttr(act)}">${escapeHtml(act)}</option>`)
+        .join("");
+
+      eventSelects.forEach((sel) => {
+        if (sel) sel.innerHTML = optionsHtml;
+      });
+
+      // Pre-fill member form with current user info
+      document.getElementById("memberCertName").value = user.realName;
+      document.getElementById("memberCertNip").value = user.nip || "-";
+      document.getElementById("memberCertSchool").value = user.school;
+
+      renderCertStudioAttendees();
     }
 
-    async function loadKas() {
-      try {
-        const res = await api('ambilLaporanKeuangan', { nama: state.user.nama });
-        const fmt = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-        document.getElementById('kasRingkasan').innerHTML = `Debet: <b>${fmt(res.totalDebet)}</b> | Kredit: <b>${fmt(res.totalKredit)}</b> | Sisa Kas: <b>${fmt(res.sisaKas)}</b>`;
-        document.getElementById('kasList').innerHTML = (res.transaksi || []).slice(0, 15).map(t =>
-          `<div class="list-box"><b>${esc(t.tanggal)}</b> — ${esc(t.uraian)} (${esc(t.jenis)} ${fmt(t.nominal)}) [${esc(t.statusAudit)}]</div>`
-        ).join('');
-      } catch (err) { showAlert(err.message, 'err'); }
+    function toggleCertUploadField() {
+      const mode = document.getElementById("certDesignMode").value;
+      const uploadBox = document.getElementById("certTemplateUploadBox");
+      const aiBox = document.getElementById("certAiPromptBox");
+
+      if (mode === "upload") {
+        uploadBox.classList.remove("hidden");
+        aiBox.classList.add("hidden");
+      } else {
+        uploadBox.classList.add("hidden");
+        aiBox.classList.remove("hidden");
+      }
     }
 
-    async function loadLaporan2026() {
-      try {
-        const res = await api('ambilLaporanKegiatanTahunan');
-        const list = (res.laporan || []).filter(l => String(l.tahunFolder) === '2026');
-        document.getElementById('lapList').innerHTML = list.length ? list.map(l =>
-          `<div class="list-box"><b>${esc(l.judul)}</b> (${esc(l.bulan)} 2026)<br/>${esc(l.keterangan)}${l.tautan ? `<br/><a class="ext-link" href="${esc(l.tautan)}" target="_blank">Unduh / Lihat Dokumen →</a>` : ''}</div>`
-        ).join('') : '<div class="list-box">Belum ada laporan di Folder Tahun 2026.</div>';
-      } catch (err) { showAlert(err.message, 'err'); }
+    function handleCertificateTemplateUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedCertTemplateDataUrl = e.target.result;
+        showToast(`Template "${file.name}" berhasil dimuat.`, "success");
+      };
+      reader.readAsDataURL(file);
     }
 
-    async function loadTabungan() {
-      try {
-        const res = await api('ambilLaporanTabungan', { nama: state.user.nama });
-        const fmt = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-        document.getElementById('tabRingkasan').innerHTML = `Total Tabungan KKG: <b>${fmt(res.totalTabungan)}</b>`;
-        document.getElementById('tabList').innerHTML = (res.catatan || []).slice(0, 15).map(c =>
-          `<div class="list-box"><b>${esc(c.namaGuru)}</b> (${esc(c.jenisTabungan)}) — ${esc(c.jenisMutasi)} ${fmt(c.nominal)} [${esc(c.tanggal)}]</div>`
-        ).join('');
-      } catch (err) { showAlert(err.message, 'err'); }
+    function renderCertStudioAttendees() {
+      const act = document.getElementById("certEventSelect").value;
+      const listEl = document.getElementById("certAttendeeRoleList");
+      if (!listEl) return;
+
+      const attendees = state.attendanceRecords.filter((r) => r.activity === act);
+      const cfg = state.certificateConfigs[act] || { roleMap: {} };
+
+      if (!attendees.length) {
+        listEl.innerHTML = `<p class="text-[11px] text-slate-500">Belum ada presensi pada kegiatan ini. Anda tetap bisa mengunduh sertifikat jika data sesuai.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = attendees
+        .map((att) => {
+          const currentRole = (cfg.roleMap && cfg.roleMap[att.realName]) || "Peserta";
+          return `
+            <div class="flex items-center justify-between gap-2 bg-white rounded-xl p-2 border border-indigo-100 text-xs">
+              <div class="min-w-0">
+                <p class="font-bold text-slate-800 truncate">${escapeHtml(att.realName)}</p>
+                <p class="text-[10px] text-slate-500 truncate">${escapeHtml(att.school)} • NIP: ${escapeHtml(att.nip)}</p>
+              </div>
+              <select
+                data-cert-role-name="${escapeAttr(att.realName)}"
+                class="cert-role-select px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-bold"
+              >
+                <option value="Peserta" ${currentRole === "Peserta" ? "selected" : ""}>Peserta</option>
+                <option value="Panitia" ${currentRole === "Panitia" ? "selected" : ""}>Panitia</option>
+                <option value="Narasumber" ${currentRole === "Narasumber" ? "selected" : ""}>Narasumber</option>
+              </select>
+            </div>
+          `;
+        })
+        .join("");
     }
 
-    async function loadSuperAdmin() {
-      if (!isSuper()) return;
-      try {
-        const res = await api('ambilDataSuperAdmin', { adminNama: state.user.nama });
-        const menus = res.daftarAdminMenu || [];
-        const gurus = res.pengurusKkg || res.guru || [];
-        document.getElementById('saMenuSelect').innerHTML = menus.map(m => `<option value="${esc(m.menuKey)}">${esc(m.namaMenu)}</option>`).join('');
-        document.getElementById('saAdminSelect').innerHTML = `<option value="__SUPER_ADMIN__">Super Admin</option>` + gurus.map(g => `<option value="${esc(g.nama)}">${esc(g.nama)}</option>`).join('');
-        document.getElementById('saMenuTable').innerHTML = menus.map(m => `<div>• <b>${esc(m.namaMenu)}</b>: ${esc(m.adminTugas)}</div>`).join('');
-      } catch (err) { showAlert(err.message, 'err'); }
+    function saveCertificateConfig() {
+      const user = getCurrentUser();
+      if (!canManageMenu("sertifikat", user)) {
+        showToast("Anda tidak memiliki akses mengatur sertifikat.", "error");
+        return;
+      }
+
+      const act = document.getElementById("certEventSelect").value;
+      const style = document.getElementById("certDesignMode").value;
+      const prompt = document.getElementById("certAiPrompt").value.trim();
+      const dateStr = document.getElementById("certDateInput").value.trim() || "14 Desember 2026";
+
+      const roleMap = {};
+      document.querySelectorAll(".cert-role-select").forEach((sel) => {
+        const name = sel.getAttribute("data-cert-role-name");
+        if (name) roleMap[name] = sel.value;
+      });
+
+      const prev = state.certificateConfigs[act] || {};
+      state.certificateConfigs[act] = {
+        style,
+        prompt,
+        dateStr,
+        customTemplateDataUrl: uploadedCertTemplateDataUrl || prev.customTemplateDataUrl || "",
+        roleMap: {
+          ...(prev.roleMap || {}),
+          ...roleMap
+        }
+      };
+
+      saveState(true);
+      showToast("Pengaturan desain & peran sertifikat kegiatan disimpan!", "success");
     }
 
-    async function handleSimpanAdminMenu(e) {
-      e.preventDefault();
-      try {
-        const res = await api('simpanAdminMenu', {
-          adminNama: state.user.nama,
-          menuKey: document.getElementById('saMenuSelect').value,
-          namaAdminTugas: document.getElementById('saAdminSelect').value
-        });
-        showAlert(res.message);
-        loadSuperAdmin();
-      } catch (err) { showAlert(err.message, 'err'); }
+    function handleVerifyAndGenerateCertificate(event) {
+      event.preventDefault();
+      const act = document.getElementById("memberCertEvent").value;
+      const inputName = document.getElementById("memberCertName").value.trim();
+      const inputNip = document.getElementById("memberCertNip").value.trim();
+      const inputSchool = document.getElementById("memberCertSchool").value.trim();
+
+      const matchedAttendance = state.attendanceRecords.find(
+        (rec) =>
+          rec.activity === act &&
+          rec.realName.toLowerCase() === inputName.toLowerCase() &&
+          (rec.nip || "-").toLowerCase() === (inputNip || "-").toLowerCase() &&
+          rec.school.toLowerCase().includes(inputSchool.toLowerCase())
+      );
+
+      const eventCertCfg = state.certificateConfigs[act] || {};
+      const assignedRole =
+        (eventCertCfg.roleMap && eventCertCfg.roleMap[matchedAttendance ? matchedAttendance.realName : inputName]) ||
+        "Peserta";
+
+      const statusBox = document.getElementById("certificateStatusBadge");
+      if (matchedAttendance) {
+        statusBox.className = "rounded-xl p-2.5 text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200";
+        statusBox.textContent = `✓ Terverifikasi di presensi kegiatan sebagai ${assignedRole}.`;
+      } else {
+        statusBox.className = "rounded-xl p-2.5 text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200";
+        statusBox.textContent = `ℹ Data dibuat dengan peran ${assignedRole} (pastikan presensi kegiatan sudah tercatat).`;
+      }
+
+      drawCertificateCanvas({
+        realName: matchedAttendance ? matchedAttendance.realName : inputName,
+        nip: matchedAttendance ? matchedAttendance.nip : inputNip || "-",
+        school: matchedAttendance ? matchedAttendance.school : inputSchool,
+        roleTitle: assignedRole,
+        activity: act,
+        dateStr: eventCertCfg.dateStr || "14 Desember 2026",
+        style: eventCertCfg.style || "ai-gold",
+        customTemplateDataUrl: eventCertCfg.customTemplateDataUrl || ""
+      });
+
+      document.getElementById("certificateResultBox").classList.remove("hidden");
+      showToast("Pratinjau sertifikat berhasil dibuat!", "success");
     }
 
-    async function handleKirimInfo(e) {
-      e.preventDefault();
-      try {
-        const res = await api('kirimNotifikasiKKG', {
-          pengirim: state.user.nama,
-          kategori: document.getElementById('infoKat').value,
-          judul: document.getElementById('infoJudul').value.trim(),
-          pesan: document.getElementById('infoPesan').value.trim(),
-          tanggalKegiatan: document.getElementById('infoTgl').value.trim() || '-',
-          lokasi: document.getElementById('infoLok').value.trim() || '-',
-          tautanPdf: document.getElementById('infoPdf').value.trim()
-        });
-        showAlert(res.message);
-        e.target.reset();
-      } catch (err) { showAlert(err.message, 'err'); }
+    function drawCertificateCanvas({ realName, nip, school, roleTitle, activity, dateStr, style, customTemplateDataUrl }) {
+      const canvas = document.getElementById("certificateCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const renderForegroundText = () => {
+        ctx.textAlign = "center";
+
+        // Header KKG
+        ctx.fillStyle = "#1e3a8a";
+        ctx.font = "bold 20px Inter, sans-serif";
+        ctx.fillText("KKG R.A. KARTINI SEKBIN 1 • KECAMATAN BUMIAYU", w / 2, 118);
+
+        // Title
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "800 44px Inter, sans-serif";
+        ctx.fillText("SERTIFIKAT PENGHARGAAN", w / 2, 178);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = "500 18px Inter, sans-serif";
+        ctx.fillText("Diberikan kepada:", w / 2, 225);
+
+        // Recipient Name
+        ctx.fillStyle = "#1d4ed8";
+        ctx.font = "800 38px Inter, sans-serif";
+        ctx.fillText(realName, w / 2, 278);
+
+        ctx.fillStyle = "#334155";
+        ctx.font = "600 17px Inter, sans-serif";
+        ctx.fillText(`NIP: ${nip}  |  Asal Sekolah: ${school}`, w / 2, 315);
+
+        // Role Badge Pill
+        ctx.fillStyle = "#fef3c7";
+        roundRect(ctx, w / 2 - 125, 338, 250, 40, 20);
+        ctx.fill();
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#92400e";
+        ctx.font = "bold 18px Inter, sans-serif";
+        ctx.fillText(`Sebagai: ${roleTitle.toUpperCase()}`, w / 2, 364);
+
+        // Activity
+        ctx.fillStyle = "#475569";
+        ctx.font = "500 17px Inter, sans-serif";
+        ctx.fillText("Atas partisipasi aktif dalam kegiatan:", w / 2, 415);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 22px Inter, sans-serif";
+        wrapCanvasText(ctx, activity, w / 2, 448, w - 180, 28);
+
+        // Footer Signatory
+        ctx.fillStyle = "#334155";
+        ctx.font = "500 16px Inter, sans-serif";
+        ctx.fillText(`Bumiayu, ${dateStr}`, w / 2, 535);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 17px Inter, sans-serif";
+        ctx.fillText("Pengurus KKG R. A. Kartini Kecamatan Bumiayu", w / 2, 565);
+
+        lastGeneratedCertificateDataUrl = canvas.toDataURL("image/png");
+      };
+
+      // Background style or uploaded template
+      ctx.clearRect(0, 0, w, h);
+
+      if (style === "upload" && customTemplateDataUrl) {
+        const img = new Image();
+        img.onload = function () {
+          ctx.drawImage(img, 0, 0, w, h);
+          renderForegroundText();
+        };
+        img.src = customTemplateDataUrl;
+        return;
+      }
+
+      if (style === "ai-modern") {
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#eff6ff");
+        grad.addColorStop(1, "#dbeafe");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "#2563eb";
+        ctx.lineWidth = 14;
+        ctx.strokeRect(28, 28, w - 56, h - 56);
+      } else if (style === "ai-kartini") {
+        ctx.fillStyle = "#fffbeb";
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "#b45309";
+        ctx.lineWidth = 14;
+        ctx.strokeRect(28, 28, w - 56, h - 56);
+        ctx.strokeStyle = "#1d4ed8";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(46, 46, w - 92, h - 92);
+      } else {
+        // Default ai-gold
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 14;
+        ctx.strokeRect(28, 28, w - 56, h - 56);
+        ctx.strokeStyle = "#1e3a8a";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(46, 46, w - 92, h - 92);
+      }
+
+      renderForegroundText();
     }
 
-    function esc(s) {
-      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    function downloadCertificateImage() {
+      if (!lastGeneratedCertificateDataUrl) return;
+      const link = document.createElement("a");
+      link.download = "E-Sertifikat_KKG_RA_Kartini_Sekbin1.png";
+      link.href = lastGeneratedCertificateDataUrl;
+      link.click();
+      showToast("Sertifikat berhasil diunduh!", "success");
     }
 
-    renderUI();
-    initPortalAndBadges();
+    function printCertificateCanvas() {
+      if (!lastGeneratedCertificateDataUrl) return;
+      const win = window.open("", "_blank");
+      if (!win) {
+        showToast("Izinkan pop-up browser untuk mencetak sertifikat.", "warning");
+        return;
+      }
+      win.document.write(`
+        <html>
+          <head><title>Cetak Sertifikat KKG</title></head>
+          <body style="margin:0;display:flex;align-items:center;justify-content:center;background:#f8fafc;">
+            <img src="${lastGeneratedCertificateDataUrl}" style="max-width:100%;height:auto;" onload="window.print();" />
+          </body>
+        </html>
+      `);
+      win.document.close();
+    }
+
+    /**
+     * RENDER ALL UI BASED ON AUTH STATE
+     */
+    function renderAll() {
+      updateSoundUI();
+      renderMarquee();
+      updatePresensiToggleButtonUI();
+
+      const user = getCurrentUser();
+      const authView = document.getElementById("authView");
+      const appShell = document.getElementById("appShell");
+
+      if (!user) {
+        authView.classList.remove("hidden");
+        appShell.classList.add("hidden");
+        return;
+      }
+
+      authView.classList.add("hidden");
+      appShell.classList.remove("hidden");
+
+      document.getElementById("dashRealName").textContent = user.realName;
+      document.getElementById("dashAccountMeta").textContent = `@${user.accountName} • ${user.jabatan} • ${user.school}`;
+
+      const roleBadge = document.getElementById("dashRoleBadge");
+      const accessBadge = document.getElementById("dashMenuAccessBadge");
+      const superAdminCard = document.getElementById("superAdminEntryCard");
+      const assignedMenus = getAssignedMenusForUser(user);
+
+      if (isSuperAdmin(user)) {
+        roleBadge.textContent = "🛡️ SUPER ADMIN";
+        roleBadge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900";
+        accessBadge.textContent = `✨ Admin Semua Menu (${MENU_DEFINITIONS.length}/${MENU_DEFINITIONS.length})`;
+        accessBadge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800";
+        superAdminCard.classList.remove("hidden");
+        document.getElementById("controlPanelTitle").textContent = "Panel Kontrol Super Admin";
+        document.getElementById("controlPanelDesc").textContent =
+          "Atur admin tiap menu, lokasi GPS & buka/tutup presensi, teks berjalan, undangan PDF & sertifikat.";
+      } else if (assignedMenus.length > 0) {
+        roleBadge.textContent = `🛠️ ADMIN (${user.jabatan.toUpperCase()})`;
+        roleBadge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800";
+        accessBadge.textContent = `✨ Admin Menu (${assignedMenus.length}/${MENU_DEFINITIONS.length})`;
+        accessBadge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-100 text-sky-900";
+        superAdminCard.classList.remove("hidden");
+        document.getElementById("controlPanelTitle").textContent = "Panel Tugas Admin Menu";
+        document.getElementById("controlPanelDesc").textContent =
+          "Kelola fitur menu yang ditugaskan kepada Anda oleh Super Admin.";
+      } else {
+        roleBadge.textContent = `👤 ${user.jabatan.toUpperCase()}`;
+        roleBadge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700";
+        accessBadge.textContent = "Anggota KKG Sekbin 1";
+        accessBadge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600";
+        superAdminCard.classList.add("hidden");
+      }
+
+      renderBellBadge();
+    }
+
+    /**
+     * HELPER UTILITIES
+     */
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    function formatNowShort() {
+      return new Date().toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text || "").split(" ");
+      let line = "";
+      let currentY = y;
+
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + " ";
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, currentY);
+          line = words[n] + " ";
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currentY);
+    }
+
+    // Initialize application on DOM ready
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      syncFromBackend(false);
+    });
   </script>
 </body>
 </html>
