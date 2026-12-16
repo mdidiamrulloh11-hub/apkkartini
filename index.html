@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rumah Kartini — KKG R.A. Kartini Bumiayu SEKBIN 1, KECAMATAN BUMIAYU</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     @keyframes marqueeScroll {
       0% { transform: translateX(100%); }
@@ -18,6 +20,93 @@
     .animate-marquee:hover {
       animation-play-state: paused;
     }
+
+    /* Mode cetak khusus Sertifikat Lanskap penuh */
+    body.printing-certificate .no-print,
+    body.printing-certificate header,
+    body.printing-certificate footer,
+    body.printing-certificate #authSection,
+    body.printing-certificate #menuGridSection,
+    body.printing-certificate #activeMenuContainer > :first-child,
+    body.printing-certificate #view_sertifikat > :not(#certificatePrintWrapper),
+    body.printing-certificate #certificatePrintWrapper > :not(#certificateLandscapeFrame) {
+      display: none !important;
+    }
+    body.printing-certificate,
+    body.printing-certificate main,
+    body.printing-certificate #portalSection,
+    body.printing-certificate #activeMenuContainer,
+    body.printing-certificate #view_sertifikat,
+    body.printing-certificate #certificatePrintWrapper {
+      display: block !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: #fff !important;
+    }
+    body.printing-certificate #certificateLandscapeFrame {
+      display: flex !important;
+      width: 277mm !important;
+      min-height: 190mm !important;
+      margin: 0 auto !important;
+      box-sizing: border-box !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    /* Mode cetak khusus Daftar Hadir Resmi penuh */
+    body.printing-attendance .no-print,
+    body.printing-attendance header,
+    body.printing-attendance footer,
+    body.printing-attendance #authSection,
+    body.printing-attendance #menuGridSection,
+    body.printing-attendance #activeMenuContainer > :first-child,
+    body.printing-attendance #view_presensi > :not(#officialAttendancePrintCard) {
+      display: none !important;
+    }
+    body.printing-attendance,
+    body.printing-attendance main,
+    body.printing-attendance #portalSection,
+    body.printing-attendance #activeMenuContainer,
+    body.printing-attendance #view_presensi {
+      display: block !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: #fff !important;
+    }
+    body.printing-attendance #officialAttendancePrintCard {
+      display: block !important;
+      width: 100% !important;
+      margin: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Mode cetak khusus Kartu KTA penuh */
+    body.printing-kta body > :not(#ktaModal),
+    body.printing-kta #ktaModal > div > :not(#ktaPrintableCard) {
+      display: none !important;
+    }
+    body.printing-kta #ktaModal {
+      display: flex !important;
+      position: static !important;
+      background: #fff !important;
+      padding: 0 !important;
+    }
+    body.printing-kta #ktaModal > div {
+      box-shadow: none !important;
+      max-width: none !important;
+      width: 100% !important;
+      padding: 0 !important;
+    }
+
     @media print {
       .no-print { display: none !important; }
       body { background: #fff !important; }
@@ -27,7 +116,7 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- HERO / TAMPILAN AWAL -->
+  <!-- HERO / TAMPILAN AWAL & HEADER TETAP TAMPIL -->
   <header class="pt-5 pb-3 px-4 no-print">
     <div class="max-w-xl mx-auto space-y-3">
       <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 text-white shadow-lg px-6 py-7 text-center">
@@ -42,6 +131,7 @@
           </button>
         </div>
 
+        <!-- LOGO KARTINI TAMPIL DI AWAL MAUPUN SETELAH LOGIN -->
         <div class="relative mx-auto w-16 h-16 rounded-2xl bg-white shadow-md flex items-center justify-center overflow-hidden">
           <img id="kartiniLogoImg" src="" alt="Logo Kartini" class="hidden w-full h-full object-contain p-1" />
           <div id="kartiniLogoFallback" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-50 to-orange-100">
@@ -87,12 +177,15 @@
     <!-- AUTH / LOGIN & REGISTER VIEW -->
     <section id="authSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
       <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
-        <div>
-          <h2 class="text-xl font-bold text-slate-900">Akses Portal Rumah Kartini</h2>
-          <p class="text-xs text-slate-500 leading-snug">
-            KKG R.A. Kartini Bumiayu SEKBIN 1<br />
-            KECAMATAN BUMIAYU
-          </p>
+        <div class="flex items-center gap-2.5">
+          <img id="authKartiniLogoImg" src="" alt="Logo Kartini" class="hidden w-10 h-10 rounded-xl object-contain border border-slate-200 p-0.5 bg-white shrink-0" />
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Akses Portal Rumah Kartini</h2>
+            <p class="text-xs text-slate-500 leading-snug">
+              KKG R.A. Kartini Bumiayu SEKBIN 1<br />
+              KECAMATAN BUMIAYU
+            </p>
+          </div>
         </div>
         <div class="flex gap-1 bg-slate-100 p-1 rounded-xl text-xs font-semibold">
           <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="px-3 py-1.5 rounded-lg bg-blue-800 text-white">Masuk</button>
@@ -220,12 +313,14 @@
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
-            <p class="text-[11px] font-bold text-blue-900 leading-tight">
-              KKG R.A. Kartini Bumiayu SEKBIN 1 • KECAMATAN BUMIAYU
-            </p>
+            <div class="flex items-center gap-1.5">
+              <img id="portalKartiniLogoImg" src="" alt="Logo Kartini" class="hidden w-5 h-5 rounded object-contain shrink-0" />
+              <p class="text-[11px] font-bold text-blue-900 leading-tight">
+                KKG R.A. Kartini Bumiayu SEKBIN 1 • KECAMATAN BUMIAYU
+              </p>
+            </div>
             <p class="text-xs text-slate-500 mt-0.5">Selamat Datang.</p>
             <h2 id="userDisplayName" class="text-lg font-extrabold text-slate-900 leading-snug">M. Didi Amrulloh, S.Pd.</h2>
-            <!-- INFO SDN DI ATAS ANGGOTA + INSERT FOTO -->
             <p id="userSchoolLine" class="text-xs font-semibold text-blue-800">SDN Bumiayu 05</p>
             <p id="userMetaInfo" class="text-xs text-slate-600">Anggota • Jabatan: Guru</p>
 
@@ -239,7 +334,7 @@
                   <span>📷 Insert Foto</span>
                   <input id="quickInsertPhotoInput" type="file" accept="image/*" onchange="handleQuickPhotoUpload(this)" class="hidden" />
                 </label>
-                <p class="text-[10px] text-slate-500">Foto tampil di KTA & profil anggota</p>
+                <p id="photoSaveStatusText" class="text-[10px] text-slate-500">Foto tersimpan permanen di akun & KTA</p>
               </div>
             </div>
 
@@ -273,7 +368,6 @@
               </button>
             </div>
 
-            <!-- MENU KTA TEPAT DI BAWAH LONCENG -->
             <button type="button" onclick="openKtaModal()"
               class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center gap-1">
               <span>🪪</span>
@@ -301,7 +395,7 @@
         </div>
       </div>
 
-      <!-- BANNER PANEL KONTROL SUPER ADMIN (HANYA UNTUK SUPER ADMIN) -->
+      <!-- BANNER PANEL KONTROL SUPER ADMIN -->
       <div id="superAdminBanner" onclick="toggleSuperAdminPanel()"
         class="hidden cursor-pointer bg-amber-50/90 hover:bg-amber-100/80 border border-amber-300/80 rounded-2xl p-3.5 shadow-sm transition flex items-center gap-3.5 no-print">
         <div class="w-11 h-11 rounded-xl bg-white border border-amber-200 flex items-center justify-center text-xl shrink-0 shadow-xs">
@@ -316,7 +410,7 @@
         <span id="superAdminPanelChevron" class="text-xs font-bold text-amber-900">▼</span>
       </div>
 
-      <!-- PANEL KONTROL SUPER ADMIN DETAIL (HANYA MUNCUL UNTUK SUPER ADMIN) -->
+      <!-- PANEL KONTROL SUPER ADMIN DETAIL -->
       <div id="superAdminPanelBody" class="hidden bg-indigo-950 text-white rounded-2xl shadow-sm p-4 space-y-5 no-print">
         <div class="flex items-center justify-between border-b border-indigo-800 pb-2.5">
           <div>
@@ -354,9 +448,9 @@
           </button>
         </form>
 
-        <!-- 3. KOP SURAT, TANDA TANGAN DIGITAL & STEMPEL BASAH -->
+        <!-- 3. LOGO KARTINI, TANDA TANGAN DIGITAL & STEMPEL BASAH -->
         <form onsubmit="handleSaveOfficialSignaturesSubmit(event)" class="bg-indigo-900/60 border border-indigo-800 rounded-xl p-3.5 space-y-2.5 text-xs">
-          <h5 class="font-bold text-amber-300">3. Kop Surat, Tanda Tangan Digital & Stempel Basah Resmi</h5>
+          <h5 class="font-bold text-amber-300">3. Logo Kartini, Tanda Tangan Digital & Stempel Basah Resmi</h5>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="block text-indigo-200 mb-1">Nama Penandatangan Resmi</label>
@@ -378,16 +472,21 @@
               <input id="cfgStampFile" type="file" accept="image/*"
                 class="w-full px-2 py-1.5 rounded-xl bg-indigo-950 border border-indigo-700 text-white text-[11px]" />
             </div>
+            <div class="sm:col-span-2">
+              <label class="block text-indigo-200 mb-1">Upload Logo Kartini Resmi (Tampil di Awal, Login, Portal & Sertifikat)</label>
+              <input id="cfgLogoFile" type="file" accept="image/*"
+                class="w-full px-2 py-1.5 rounded-xl bg-indigo-950 border border-indigo-700 text-white text-[11px]" />
+            </div>
           </div>
           <button type="submit"
             class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold">
-            Simpan TTD Digital & Stempel Basah
+            Simpan Logo, TTD Digital & Stempel Basah
           </button>
         </form>
 
-        <!-- 4. PENGATURAN SISTEM, GPS & TEKS BERJALAN -->
+        <!-- 4. PENGATURAN SISTEM, PETA / LOKASI GPS & TEKS BERJALAN -->
         <form id="settingsForm" onsubmit="handleSaveSettings(event)" class="space-y-3 text-xs">
-          <h5 class="font-bold text-amber-300">4. Teks Berjalan, Link Lentera Kartini, Status Presensi & Lokasi GPS</h5>
+          <h5 class="font-bold text-amber-300">4. Teks Berjalan, Link Lentera Kartini, Status Presensi & Peta Lokasi GPS</h5>
           <div>
             <label class="block text-indigo-200 font-semibold mb-1">Teks Berjalan (Marquee)</label>
             <input id="cfgMarquee" type="text"
@@ -398,33 +497,70 @@
             <input id="cfgLenteraUrl" type="url"
               class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-indigo-200 font-semibold mb-1">Status Presensi</label>
-              <select id="cfgPresensiOpen" class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white">
-                <option value="true">DIBUKA</option>
-                <option value="false">DITUTUP</option>
-              </select>
+
+          <div class="bg-indigo-900/70 border border-indigo-800 rounded-xl p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-emerald-300">🗺️ Peta Lokasi Presensi (Klik Peta / Cari / Gunakan Lokasi Saat Ini)</span>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="useCurrentGpsForAdmin()"
+                  class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">
+                  📍 Lokasi Saya
+                </button>
+                <button type="button" onclick="lookupLocationNameFromCoords(true)"
+                  class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[11px]">
+                  🔎 Nama Tempat Otomatis
+                </button>
+              </div>
             </div>
-            <div>
-              <label class="block text-indigo-200 font-semibold mb-1">Radius GPS (Meter)</label>
-              <input id="cfgGpsRadius" type="number"
-                class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
+
+            <div class="flex gap-1.5">
+              <input id="cfgMapSearchQuery" type="text" placeholder="Cari nama tempat / sekolah / lokasi di Bumiayu..."
+                class="flex-1 px-3 py-1.5 rounded-lg bg-indigo-950 border border-indigo-700 text-white text-xs" />
+              <button type="button" onclick="searchPlaceOnMap()"
+                class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">
+                Cari
+              </button>
             </div>
+
+            <div id="adminGpsMap" class="w-full h-48 rounded-xl border border-indigo-700 overflow-hidden bg-indigo-950 z-10"></div>
+
             <div>
-              <label class="block text-indigo-200 font-semibold mb-1">Latitude GPS</label>
-              <input id="cfgGpsLat" type="text"
-                class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
+              <label class="block text-indigo-200 font-semibold mb-1">Nama Lokasi Tempat Kegiatan (Otomatis / Dapat Diedit)</label>
+              <input id="cfgGpsLocationName" type="text"
+                placeholder="Nama lokasi tempat otomatis muncul dari koordinat/peta"
+                class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" />
             </div>
-            <div>
-              <label class="block text-indigo-200 font-semibold mb-1">Longitude GPS</label>
-              <input id="cfgGpsLng" type="text"
-                class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-indigo-200 font-semibold mb-1">Latitude GPS</label>
+                <input id="cfgGpsLat" type="text" onchange="syncMapFromInputs()"
+                  class="w-full px-2.5 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" />
+              </div>
+              <div>
+                <label class="block text-indigo-200 font-semibold mb-1">Longitude GPS</label>
+                <input id="cfgGpsLng" type="text" onchange="syncMapFromInputs()"
+                  class="w-full px-2.5 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" />
+              </div>
+              <div>
+                <label class="block text-indigo-200 font-semibold mb-1">Radius (Meter)</label>
+                <input id="cfgGpsRadius" type="number" onchange="syncMapFromInputs()"
+                  class="w-full px-2.5 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" />
+              </div>
             </div>
           </div>
+
+          <div>
+            <label class="block text-indigo-200 font-semibold mb-1">Status Presensi</label>
+            <select id="cfgPresensiOpen" class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white">
+              <option value="true">DIBUKA</option>
+              <option value="false">DITUTUP</option>
+            </select>
+          </div>
+
           <button type="submit"
             class="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
-            Simpan Pengaturan Sistem
+            Simpan Pengaturan Sistem & Lokasi GPS
           </button>
         </form>
       </div>
@@ -450,7 +586,7 @@
           </div>
         </button>
 
-        <!-- 2. Lentera Kartini (LANGSUNG TAUTAN LINK) -->
+        <!-- 2. Lentera Kartini -->
         <div class="w-full text-left bg-sky-50/80 hover:bg-sky-100/80 border border-sky-200/90 rounded-2xl p-3.5 shadow-2xs transition flex items-center gap-3.5">
           <div class="w-11 h-11 rounded-xl bg-white/90 border border-sky-200 flex items-center justify-center text-xl shrink-0">
             💡
@@ -485,7 +621,7 @@
                 Sertifikat
               </span>
             </div>
-            <p class="text-[11px] text-slate-600 mt-0.5">Terbitkan & unduh e-Sertifikat PDF kegiatan KKG</p>
+            <p class="text-[11px] text-slate-600 mt-0.5">Terbitkan & unduh e-Sertifikat PDF Lanskap & Barcode Keaslian</p>
           </div>
         </button>
 
@@ -565,7 +701,7 @@
           <div>
             <h3 class="text-lg font-bold text-slate-900">🏅 Sertifikat Kegiatan KKG</h3>
             <p class="text-xs text-slate-500">
-              Verifikasi kehadiran dari presensi berdasarkan Nama Lengkap, NIP & Asal Sekolah sebagai Peserta / Panitia / Narasumber.
+              Format Lanskap resmi dengan Logo Kartini, TTD & Stempel otomatis, serta Barcode Keaslian yang dapat dicek otomatis.
             </p>
           </div>
 
@@ -588,10 +724,10 @@
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">Tanggal Kegiatan (Kalender)</label>
-                <input id="certEventDatePicker" type="date" value="2026-12-15"
+                <input id="certEventDatePicker" type="date" value="2026-12-16"
                   onchange="syncCertDateFromPicker(this.value)"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white mb-1" />
-                <input id="certEventDate" type="text" value="15 Desember 2026"
+                <input id="certEventDate" type="text" value="16 Desember 2026"
                   oninput="updateCertificatePreview()"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
               </div>
@@ -609,6 +745,12 @@
                 <label class="block font-semibold text-slate-700 mb-1">Unggah Desain Template Sertifikat</label>
                 <input id="certTemplateFile" type="file" accept="image/*,application/pdf"
                   onchange="handleCertTemplateUpload(this)"
+                  class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-[11px]" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-semibold text-slate-700 mb-1">Upload Logo Kartini Khusus Sertifikat (Opsional)</label>
+                <input id="certLogoFile" type="file" accept="image/*"
+                  onchange="handleCertLogoUpload(this)"
                   class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-[11px]" />
               </div>
             </div>
@@ -631,15 +773,15 @@
 
             <button type="button" onclick="handleIssueCertificateSubmit()"
               class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs transition">
-              Terbitkan Sertifikat (PDF Siap Unduh)
+              Terbitkan Sertifikat (PDF Lanskap Siap Unduh)
             </button>
           </div>
 
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3.5">
-            <div>
-              <h4 class="text-sm font-bold text-slate-900">Verifikasi & Unduh E-Sertifikat PDF</h4>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-4">
+            <div class="no-print">
+              <h4 class="text-sm font-bold text-slate-900">Verifikasi & Unduh E-Sertifikat PDF (Lanskap)</h4>
               <p class="text-[11px] text-slate-500">
-                Siapa saja dapat menyesuaikan identitas, melihat pratinjau, dan mengunduh sertifikat dalam format PDF.
+                Sesuaikan identitas, lihat pratinjau lanskap lengkap dengan Logo Kartini, TTD/Stempel & Barcode Keaslian, lalu unduh/cetak PDF.
               </p>
             </div>
 
@@ -671,35 +813,113 @@
               </button>
               <button type="button" onclick="downloadCertificatePdfNow()"
                 class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">
-                📄 Unduh Sertifikat PDF
+                📄 Unduh / Cetak Sertifikat PDF Lanskap
               </button>
             </div>
 
-            <div id="certificatePreviewCard"
-              class="relative overflow-hidden bg-white border-4 border-double border-amber-500 rounded-2xl p-6 text-center space-y-2 shadow-inner">
-              <img id="certTemplateBgImg" src="" alt="Template Sertifikat"
-                class="hidden pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20" />
-              <div class="relative z-10 space-y-1.5">
-                <p class="text-[10px] font-bold uppercase tracking-widest text-amber-700">Sertifikat Kegiatan Resmi</p>
-                <h5 class="text-base sm:text-lg font-extrabold text-blue-950 leading-snug">
-                  KKG R.A. Kartini Bumiayu SEKBIN 1<br />
-                  KECAMATAN BUMIAYU
-                </h5>
-                <p class="text-[11px] text-slate-500">Diberikan kepada:</p>
-                <p id="certPreviewName" class="text-lg font-extrabold text-slate-900 underline decoration-amber-400">
-                  M. Didi Amrulloh, S.Pd.
-                </p>
-                <p id="certPreviewIdentity" class="text-[11px] text-slate-600">
-                  NIP: — • Asal Sekolah: SDN Bumiayu 05
-                </p>
-                <p class="text-[11px] text-slate-600 pt-1">
-                  Sebagai <span id="certPreviewRole" class="font-bold text-indigo-800">Peserta</span> pada kegiatan:
-                </p>
-                <p id="certPreviewActivity" class="text-xs font-bold text-blue-900">
-                  Pertemuan Rutin KKG R.A. Kartini Bumiayu SEKBIN 1
-                </p>
-                <p id="certPreviewDate" class="text-[11px] text-slate-500">Tanggal: 15 Desember 2026</p>
+            <!-- WRAPPER SERTIFIKAT LANSKAP FULL -->
+            <div id="certificatePrintWrapper" class="overflow-x-auto">
+              <div id="certificateLandscapeFrame"
+                class="relative min-w-[640px] aspect-[297/210] w-full overflow-hidden bg-white border-[6px] border-double border-amber-500 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-inner">
+                <img id="certTemplateBgImg" src="" alt="Template Sertifikat"
+                  class="hidden pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20" />
+
+                <!-- HEADER SERTIFIKAT DENGAN LOGO KARTINI -->
+                <div class="relative z-10 flex items-center justify-between gap-4 border-b-2 border-amber-400/70 pb-3">
+                  <div class="w-16 h-16 rounded-xl bg-white border border-amber-300 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
+                    <img id="certLogoImg" src="" alt="Logo Kartini" class="hidden w-full h-full object-contain p-1" />
+                    <span id="certLogoFallback" class="text-2xl">🌸</span>
+                  </div>
+
+                  <div class="flex-1 text-center">
+                    <p class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-700">
+                      Sertifikat Kegiatan Resmi
+                    </p>
+                    <h5 class="text-sm sm:text-lg font-black text-blue-950 leading-snug uppercase">
+                      KKG R.A. Kartini Bumiayu SEKBIN 1 • KECAMATAN BUMIAYU
+                    </h5>
+                    <p id="certNumberDisplay" class="text-[10px] font-mono font-bold text-slate-600">
+                      Nomor: KKG-BMA-S1/2026/1001
+                    </p>
+                  </div>
+
+                  <div class="w-16 h-16 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
+                    <img id="certQrImg" src="" alt="Barcode / QR Keaslian Sertifikat" class="w-14 h-14 object-contain" />
+                  </div>
+                </div>
+
+                <!-- ISI UTAMA SERTIFIKAT -->
+                <div class="relative z-10 text-center my-auto py-2 space-y-1.5">
+                  <p class="text-[11px] text-slate-500 font-medium">Diberikan dengan bangga kepada:</p>
+                  <p id="certPreviewName" class="text-xl sm:text-2xl font-black text-slate-900 underline decoration-amber-400">
+                    M. Didi Amrulloh, S.Pd.
+                  </p>
+                  <p id="certPreviewIdentity" class="text-xs text-slate-700 font-semibold">
+                    NIP: — • Asal Sekolah: SDN Bumiayu 05
+                  </p>
+                  <p class="text-xs text-slate-600 pt-1">
+                    Sebagai <span id="certPreviewRole" class="font-extrabold text-indigo-800 uppercase">Peserta</span> pada kegiatan:
+                  </p>
+                  <p id="certPreviewActivity" class="text-sm sm:text-base font-extrabold text-blue-950">
+                    Pertemuan Rutin KKG R.A. Kartini Bumiayu SEKBIN 1
+                  </p>
+                  <p id="certPreviewDate" class="text-xs text-slate-600">Tanggal: 16 Desember 2026</p>
+                </div>
+
+                <!-- FOOTER SERTIFIKAT: BARCODE KEASLIAN + TTD & STEMPEL MENEMPEL NAMA/NIP -->
+                <div class="relative z-10 flex items-end justify-between gap-4 pt-2 border-t border-amber-200">
+                  <div class="text-left space-y-1 max-w-[48%]">
+                    <p class="text-[9px] font-extrabold uppercase text-emerald-800">✓ Kode Keaslian Sertifikat</p>
+                    <p id="certBarcodeText" class="text-[10px] font-mono font-bold text-slate-800 break-all">
+                      CERT-BMA-S1-202601
+                    </p>
+                    <p class="text-[9px] text-slate-500">
+                      Pindai QR atau cek kode pada kolom Verifikasi Keaslian di bawah.
+                    </p>
+                  </div>
+
+                  <div class="relative w-60 text-center text-[11px] leading-tight">
+                    <p id="certSignPlaceDate" class="text-[10px] text-slate-600">
+                      Bumiayu, <span id="certSignDateSpan">16 Desember 2026</span>
+                    </p>
+                    <p id="certSignerRoleText" class="font-bold text-slate-800 text-[10px]">
+                      Ketua / Super Admin KKG R.A. Kartini Bumiayu SEKBIN 1
+                    </p>
+
+                    <!-- STEMPEL BASAH & TTD DIGITAL MENEMPEL DI ATAS NAMA & NIP -->
+                    <div class="relative h-16 flex items-center justify-center my-0.5">
+                      <img id="certStampImg" src="" alt="Stempel Basah"
+                        class="hidden w-16 h-16 object-contain opacity-85 -mr-6 mix-blend-multiply z-10" />
+                      <img id="certSignatureImg" src="" alt="Tanda Tangan Digital"
+                        class="hidden h-12 object-contain z-20" />
+                      <span id="certSigFallback" class="text-[9px] italic text-slate-400">
+                        [TTD & Stempel Resmi]
+                      </span>
+                    </div>
+
+                    <p id="certSignerNameText" class="font-extrabold text-slate-900 underline text-xs">
+                      M. Didi Amrulloh, S.Pd.
+                    </p>
+                    <p id="certSignerNipText" class="text-[10px] font-semibold text-slate-700">
+                      NIP. —
+                    </p>
+                  </div>
+                </div>
               </div>
+            </div>
+
+            <!-- CEK KEASLIAN SERTIFIKAT OTOMATIS -->
+            <div class="border-t border-slate-200 pt-3 space-y-2 text-xs no-print">
+              <label class="block font-bold text-slate-800">🔍 Cek Keaslian Sertifikat Otomatis (Nomor Sertifikat / Kode Barcode)</label>
+              <div class="flex gap-2">
+                <input id="certVerifyInput" type="text" placeholder="Masukkan Nomor Sertifikat atau Kode Barcode..."
+                  class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+                <button type="button" onclick="handleVerifyCertificateCode()"
+                  class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
+                  Cek Keaslian
+                </button>
+              </div>
+              <div id="certVerifyResultBox" class="text-[11px] text-slate-600"></div>
             </div>
           </div>
         </div>
@@ -979,10 +1199,24 @@
 
         <!-- 7. PRESENSI KEHADIRAN KKG + DAFTAR HADIR RESMI -->
         <div id="view_presensi" class="hidden space-y-5">
-          <div>
+          <div class="no-print">
             <h3 class="text-lg font-bold text-slate-900">👆 Presensi Kehadiran KKG</h3>
-            <p class="text-xs text-slate-500">Klik Kirim Presensi untuk memunculkan verifikasi sidik jari HP di layar.</p>
+            <p class="text-xs text-slate-500">Klik Kirim Presensi untuk memunculkan verifikasi sidik jari HP & pengecekan lokasi GPS di layar.</p>
           </div>
+
+          <!-- INFO LOKASI RESMI YANG DITETAPKAN SUPER ADMIN -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs space-y-1 no-print">
+            <p class="font-bold text-emerald-950">
+              📍 Lokasi Presensi Ditetapkan: <span id="activeGpsLocationLabel">Sekretariat KKG R.A. Kartini Bumiayu SEKBIN 1, Kecamatan Bumiayu</span>
+            </p>
+            <p id="activeGpsCoordsLabel" class="text-[11px] text-emerald-800">
+              Koordinat: -7.2535, 109.0128 • Radius Maksimal: 250 m
+            </p>
+            <p id="userLiveGpsStatus" class="text-[11px] font-semibold text-blue-900">
+              Mendeteksi lokasi GPS perangkat Anda...
+            </p>
+          </div>
+
           <form onsubmit="handleSubmitAttendance(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-emerald-50/50 p-4 rounded-2xl border border-emerald-200 no-print">
             <div class="sm:col-span-2">
               <label class="block font-semibold text-slate-700 mb-1">Nama Kegiatan</label>
@@ -1021,13 +1255,13 @@
               <button type="submit" id="submitAttendanceBtn"
                 class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center gap-2">
                 <span>🫆</span>
-                <span>Kirim Presensi Kehadiran (Verifikasi Sidik Jari HP)</span>
+                <span>Kirim Presensi Kehadiran (Verifikasi Sidik Jari HP & GPS)</span>
               </button>
             </div>
           </form>
 
           <!-- DAFTAR HADIR KEGIATAN LENGKAP DENGAN KOP SURAT, TTD DIGITAL & STEMPEL BASAH -->
-          <div class="border border-slate-300 rounded-2xl p-4 bg-white space-y-4">
+          <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 no-print">
               <div class="flex items-center gap-2">
                 <label class="text-xs font-bold text-slate-700">Pilih Tanggal Daftar Hadir:</label>
@@ -1044,45 +1278,48 @@
               </button>
             </div>
 
-            <!-- KOP SURAT -->
-            <div class="border-b-4 border-double border-slate-900 pb-3 text-center space-y-0.5">
-              <p id="kopInstansiText" class="text-[10px] font-bold uppercase tracking-wider text-slate-700">
-                PEMERINTAH KABUPATEN BREBES • DINAS PENDIDIKAN PEMUDA DAN OLAH RAGA
-              </p>
-              <h4 class="text-sm sm:text-base font-black uppercase text-blue-950 leading-snug">
-                KKG R.A. Kartini Bumiayu SEKBIN 1<br />
-                KECAMATAN BUMIAYU
-              </h4>
-              <p id="kopAlamatText" class="text-[10px] text-slate-600">
-                Sekretariat Sekbin 1 Kecamatan Bumiayu, Kabupaten Brebes, Jawa Tengah
-              </p>
-              <p class="text-[11px] font-extrabold uppercase underline pt-1 text-slate-900">
-                DAFTAR HADIR KEGIATAN KKG
-              </p>
-            </div>
-
-            <div id="attendanceListSummary" class="space-y-2 text-xs"></div>
-
-            <!-- TANDA TANGAN DIGITAL & STEMPEL BASAH -->
-            <div class="pt-4 border-t border-slate-200 flex justify-end">
-              <div class="relative w-64 text-center text-xs space-y-1">
-                <p id="officialSignDateLine" class="text-[11px] text-slate-600">Bumiayu, <span id="attSignDateVal">15 Desember 2026</span></p>
-                <p id="officialSignerRoleLine" class="font-bold text-slate-800">Ketua / Super Admin KKG R.A. Kartini Bumiayu SEKBIN 1</p>
-
-                <div class="relative h-20 flex items-center justify-center my-1">
-                  <img id="officialStampImg" src="" alt="Stempel Basah"
-                    class="hidden w-20 h-20 object-contain opacity-80 -ml-10 mix-blend-multiply" />
-                  <img id="officialSignatureImg" src="" alt="Tanda Tangan Digital"
-                    class="hidden h-14 object-contain -ml-6" />
-                  <span id="officialSigFallback" class="text-[10px] italic text-slate-400">
-                    [TTD Digital & Stempel Basah Resmi]
-                  </span>
-                </div>
-
-                <p id="officialSignerNameLine" class="font-extrabold text-slate-900 underline">M. Didi Amrulloh, S.Pd.</p>
-                <p class="text-[10px] text-emerald-700 font-semibold">
-                  ✓ Waktu & keaslian tercatat pada sistem Rumah Kartini
+            <div id="officialAttendancePrintCard" class="border border-slate-300 rounded-2xl p-5 bg-white space-y-4">
+              <!-- KOP SURAT -->
+              <div class="border-b-4 border-double border-slate-900 pb-3 text-center space-y-0.5">
+                <p id="kopInstansiText" class="text-[10px] font-bold uppercase tracking-wider text-slate-700">
+                  PEMERINTAH KABUPATEN BREBES • DINAS PENDIDIKAN PEMUDA DAN OLAH RAGA
                 </p>
+                <h4 class="text-sm sm:text-base font-black uppercase text-blue-950 leading-snug">
+                  KKG R.A. Kartini Bumiayu SEKBIN 1<br />
+                  KECAMATAN BUMIAYU
+                </h4>
+                <p id="kopAlamatText" class="text-[10px] text-slate-600">
+                  Sekretariat Sekbin 1 Kecamatan Bumiayu, Kabupaten Brebes, Jawa Tengah
+                </p>
+                <p class="text-[11px] font-extrabold uppercase underline pt-1 text-slate-900">
+                  DAFTAR HADIR KEGIATAN KKG
+                </p>
+              </div>
+
+              <div id="attendanceListSummary" class="space-y-2 text-xs"></div>
+
+              <!-- TANDA TANGAN DIGITAL & STEMPEL BASAH MENEMPEL NAMA & NIP -->
+              <div class="pt-4 border-t border-slate-200 flex justify-end">
+                <div class="relative w-64 text-center text-xs space-y-0.5">
+                  <p id="officialSignDateLine" class="text-[11px] text-slate-600">Bumiayu, <span id="attSignDateVal">16 Desember 2026</span></p>
+                  <p id="officialSignerRoleLine" class="font-bold text-slate-800">Ketua / Super Admin KKG R.A. Kartini Bumiayu SEKBIN 1</p>
+
+                  <div class="relative h-16 flex items-center justify-center my-0.5">
+                    <img id="officialStampImg" src="" alt="Stempel Basah"
+                      class="hidden w-16 h-16 object-contain opacity-85 -mr-6 mix-blend-multiply z-10" />
+                    <img id="officialSignatureImg" src="" alt="Tanda Tangan Digital"
+                      class="hidden h-12 object-contain z-20" />
+                    <span id="officialSigFallback" class="text-[10px] italic text-slate-400">
+                      [TTD Digital & Stempel Basah Resmi]
+                    </span>
+                  </div>
+
+                  <p id="officialSignerNameLine" class="font-extrabold text-slate-900 underline">M. Didi Amrulloh, S.Pd.</p>
+                  <p id="officialSignerNipLine" class="text-[10px] font-semibold text-slate-700">NIP. —</p>
+                  <p class="text-[10px] text-emerald-700 font-semibold no-print">
+                    ✓ Waktu & keaslian tercatat pada sistem Rumah Kartini
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -1150,14 +1387,12 @@
           class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
       </div>
 
-      <!-- INSERT FOTO DI ATAS NAMA/ANGGOTA -->
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2 text-xs">
-        <label class="block font-bold text-slate-700">Insert / Ganti Foto KTA</label>
+        <label class="block font-bold text-slate-700">Insert / Ganti Foto KTA (Tersimpan Permanen)</label>
         <input id="ktaPhotoFileInput" type="file" accept="image/*" onchange="handleKtaPhotoUpload(this)"
           class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]" />
       </div>
 
-      <!-- KARTU KTA -->
       <div id="ktaPrintableCard" class="rounded-2xl border-2 border-blue-900 bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-900 text-white p-4 space-y-3 shadow-md">
         <div class="border-b border-white/20 pb-2 text-center">
           <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Kartu Tanda Anggota Resmi</p>
@@ -1199,7 +1434,6 @@
         </button>
       </div>
 
-      <!-- CEK / SCAN KEASLIAN KTA -->
       <div class="border-t border-slate-200 pt-3 space-y-2 text-xs">
         <label class="block font-bold text-slate-800">🔍 Cek / Scan Keaslian KTA Anggota</label>
         <div class="flex gap-2">
@@ -1332,6 +1566,7 @@
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby3nimdKtcstdLoGhTxtDfcvq-b4m0DV7oRiFJktnPQclLBGfOoJiyxpVM_K4VXkEeQ7Q/exec';
     const KARTINI_LOGO_URL = 'logo-kartini.png';
     const PASSKEY_STORAGE_KEY = 'rumah_kartini_passkey_v1';
+    const PHOTO_CACHE_KEY = 'rumah_kartini_user_photos_v1';
     const DEFAULT_LENTERA_URL = 'https://zonarimba89-boop.github.io/lenterakartini';
 
     const MENU_VIEW_TO_KEY = {
@@ -1358,8 +1593,10 @@
         presensi_open: 'true',
         gps_lat: '-7.2535',
         gps_lng: '109.0128',
+        gps_location_name: 'Sekretariat KKG R.A. Kartini Bumiayu SEKBIN 1, Kecamatan Bumiayu',
         gps_radius_meters: '250',
         lentera_kartini_url: DEFAULT_LENTERA_URL,
+        kartini_logo_url: KARTINI_LOGO_URL,
         kop_surat_instansi: 'PEMERINTAH KABUPATEN BREBES • DINAS PENDIDIKAN PEMUDA DAN OLAH RAGA',
         kop_surat_unit: 'KKG R.A. Kartini Bumiayu SEKBIN 1 • KECAMATAN BUMIAYU',
         kop_surat_alamat: 'Sekretariat Sekbin 1 Kecamatan Bumiayu, Kabupaten Brebes, Jawa Tengah',
@@ -1388,20 +1625,81 @@
       savings: [],
       roleAssignments: [],
       uploadedTemplateDataUrl: '',
+      uploadedCertLogoDataUrl: '',
       uploadedKtaPhotoDataUrl: '',
       uploadedSigDataUrl: '',
-      uploadedStampDataUrl: ''
+      uploadedStampDataUrl: '',
+      liveUserCoords: null
     };
 
+    let adminMapInstance = null;
+    let adminMapMarker = null;
+    let adminMapCircle = null;
+
+    function getUserPhotoCache() {
+      try {
+        return JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY) || '{}');
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveUserPhotoToCache(userObj, photoUrl) {
+      if (!userObj || !photoUrl) return;
+      const cache = getUserPhotoCache();
+      if (userObj.id) cache['id:' + userObj.id] = photoUrl;
+      if (userObj.nama_akun) cache['acc:' + String(userObj.nama_akun).toLowerCase()] = photoUrl;
+      if (userObj.nama_asli) cache['name:' + String(userObj.nama_asli).toLowerCase()] = photoUrl;
+      try {
+        localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(cache));
+      } catch (_) {}
+    }
+
+    function resolveUserPhoto(userObj) {
+      if (!userObj) return '';
+      if (userObj.photo_url && String(userObj.photo_url).trim() !== '') {
+        return String(userObj.photo_url).trim();
+      }
+      const cache = getUserPhotoCache();
+      if (userObj.id && cache['id:' + userObj.id]) return cache['id:' + userObj.id];
+      if (userObj.nama_akun && cache['acc:' + String(userObj.nama_akun).toLowerCase()]) {
+        return cache['acc:' + String(userObj.nama_akun).toLowerCase()];
+      }
+      if (userObj.nama_asli && cache['name:' + String(userObj.nama_asli).toLowerCase()]) {
+        return cache['name:' + String(userObj.nama_asli).toLowerCase()];
+      }
+      return '';
+    }
+
+    function getActiveKartiniLogoUrl() {
+      return state.uploadedCertLogoDataUrl || state.settings.kartini_logo_url || KARTINI_LOGO_URL || '';
+    }
+
     function applyKartiniLogo() {
-      if (!KARTINI_LOGO_URL) return;
-      const img = document.getElementById('kartiniLogoImg');
-      const fb = document.getElementById('kartiniLogoFallback');
-      img.src = KARTINI_LOGO_URL;
-      img.onload = () => {
-        img.classList.remove('hidden');
-        fb.classList.add('hidden');
-      };
+      const logoSrc = getActiveKartiniLogoUrl();
+      if (!logoSrc) return;
+
+      const targets = [
+        { img: 'kartiniLogoImg', fb: 'kartiniLogoFallback' },
+        { img: 'authKartiniLogoImg', fb: null },
+        { img: 'portalKartiniLogoImg', fb: null },
+        { img: 'certLogoImg', fb: 'certLogoFallback' }
+      ];
+
+      targets.forEach(({ img, fb }) => {
+        const imgEl = document.getElementById(img);
+        const fbEl = fb ? document.getElementById(fb) : null;
+        if (!imgEl) return;
+        imgEl.src = logoSrc;
+        imgEl.onload = () => {
+          imgEl.classList.remove('hidden');
+          if (fbEl) fbEl.classList.add('hidden');
+        };
+        imgEl.onerror = () => {
+          imgEl.classList.add('hidden');
+          if (fbEl) fbEl.classList.remove('hidden');
+        };
+      });
     }
 
     function toggleSoundMode() {
@@ -1457,6 +1755,181 @@
       const chev = document.getElementById('superAdminPanelChevron');
       body.classList.toggle('hidden');
       chev.textContent = body.classList.contains('hidden') ? '▼' : '▲';
+      if (!body.classList.contains('hidden')) {
+        setTimeout(initOrRefreshAdminMap, 120);
+      }
+    }
+
+    function initOrRefreshAdminMap() {
+      const mapEl = document.getElementById('adminGpsMap');
+      if (!mapEl || typeof L === 'undefined') return;
+
+      const lat = parseFloat(document.getElementById('cfgGpsLat')?.value || state.settings.gps_lat || '-7.2535');
+      const lng = parseFloat(document.getElementById('cfgGpsLng')?.value || state.settings.gps_lng || '109.0128');
+      const rad = parseFloat(document.getElementById('cfgGpsRadius')?.value || state.settings.gps_radius_meters || '250');
+      const safeLat = isNaN(lat) ? -7.2535 : lat;
+      const safeLng = isNaN(lng) ? 109.0128 : lng;
+      const safeRad = isNaN(rad) || rad <= 0 ? 250 : rad;
+
+      if (!adminMapInstance) {
+        adminMapInstance = L.map('adminGpsMap').setView([safeLat, safeLng], 16);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(adminMapInstance);
+
+        adminMapMarker = L.marker([safeLat, safeLng], { draggable: true }).addTo(adminMapInstance);
+        adminMapCircle = L.circle([safeLat, safeLng], {
+          radius: safeRad,
+          color: '#10b981',
+          fillColor: '#10b981',
+          fillOpacity: 0.18
+        }).addTo(adminMapInstance);
+
+        adminMapInstance.on('click', (e) => {
+          updateAdminMapPosition(e.latlng.lat, e.latlng.lng, true);
+        });
+
+        adminMapMarker.on('dragend', () => {
+          const pos = adminMapMarker.getLatLng();
+          updateAdminMapPosition(pos.lat, pos.lng, true);
+        });
+      } else {
+        adminMapInstance.invalidateSize();
+        updateAdminMapPosition(safeLat, safeLng, false);
+      }
+    }
+
+    function updateAdminMapPosition(lat, lng, shouldAutoName) {
+      const fixedLat = Number(lat).toFixed(6);
+      const fixedLng = Number(lng).toFixed(6);
+      const rad = parseFloat(document.getElementById('cfgGpsRadius')?.value || state.settings.gps_radius_meters || '250') || 250;
+
+      if (document.getElementById('cfgGpsLat')) document.getElementById('cfgGpsLat').value = fixedLat;
+      if (document.getElementById('cfgGpsLng')) document.getElementById('cfgGpsLng').value = fixedLng;
+
+      if (adminMapMarker) adminMapMarker.setLatLng([fixedLat, fixedLng]);
+      if (adminMapCircle) {
+        adminMapCircle.setLatLng([fixedLat, fixedLng]);
+        adminMapCircle.setRadius(rad);
+      }
+      if (adminMapInstance) adminMapInstance.panTo([fixedLat, fixedLng]);
+
+      if (shouldAutoName) {
+        lookupLocationNameFromCoords(false);
+      }
+    }
+
+    function syncMapFromInputs() {
+      const lat = parseFloat(document.getElementById('cfgGpsLat')?.value || '');
+      const lng = parseFloat(document.getElementById('cfgGpsLng')?.value || '');
+      if (!isNaN(lat) && !isNaN(lng) && adminMapInstance) {
+        updateAdminMapPosition(lat, lng, false);
+      }
+    }
+
+    async function lookupLocationNameFromCoords(notifyUser) {
+      const lat = parseFloat(document.getElementById('cfgGpsLat')?.value || '');
+      const lng = parseFloat(document.getElementById('cfgGpsLng')?.value || '');
+      if (isNaN(lat) || isNaN(lng)) return;
+
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`
+        );
+        const data = await res.json();
+        const placeName = data?.display_name || `Lokasi GPS (${lat.toFixed(6)}, ${lng.toFixed(6)})`;
+        if (document.getElementById('cfgGpsLocationName')) {
+          document.getElementById('cfgGpsLocationName').value = placeName;
+        }
+        if (notifyUser) alert('Nama lokasi diperbarui otomatis: ' + placeName);
+      } catch (_) {
+        const fallbackName = `Lokasi Koordinat (${lat.toFixed(6)}, ${lng.toFixed(6)})`;
+        if (document.getElementById('cfgGpsLocationName') && !document.getElementById('cfgGpsLocationName').value) {
+          document.getElementById('cfgGpsLocationName').value = fallbackName;
+        }
+      }
+    }
+
+    async function searchPlaceOnMap() {
+      const q = (document.getElementById('cfgMapSearchQuery')?.value || '').trim();
+      if (!q) return;
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(q)}`);
+        const list = await res.json();
+        if (Array.isArray(list) && list.length > 0) {
+          const item = list[0];
+          if (document.getElementById('cfgGpsLocationName')) {
+            document.getElementById('cfgGpsLocationName').value = item.display_name || q;
+          }
+          initOrRefreshAdminMap();
+          updateAdminMapPosition(parseFloat(item.lat), parseFloat(item.lon), false);
+        } else {
+          alert('Lokasi tidak ditemukan. Coba kata kunci lain atau klik langsung pada peta.');
+        }
+      } catch (_) {
+        alert('Gagal mencari lokasi pada peta.');
+      }
+    }
+
+    function useCurrentGpsForAdmin() {
+      if (!navigator.geolocation) {
+        alert('GPS tidak didukung pada perangkat ini.');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          initOrRefreshAdminMap();
+          updateAdminMapPosition(pos.coords.latitude, pos.coords.longitude, true);
+        },
+        (err) => alert('Gagal mengambil lokasi GPS: ' + err.message),
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function detectLiveUserGps() {
+      const statusEl = document.getElementById('userLiveGpsStatus');
+      if (!navigator.geolocation) {
+        if (statusEl) statusEl.textContent = 'GPS perangkat tidak tersedia.';
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          state.liveUserCoords = { lat, lng };
+
+          const targetLat = parseFloat(state.settings.gps_lat || '-7.2535');
+          const targetLng = parseFloat(state.settings.gps_lng || '109.0128');
+          const maxRad = parseFloat(state.settings.gps_radius_meters || '250');
+          const dist = Math.round(haversineMeters(lat, lng, targetLat, targetLng));
+
+          if (statusEl) {
+            const inside = isNaN(maxRad) || maxRad <= 0 || dist <= maxRad;
+            statusEl.textContent = inside
+              ? `✓ Posisi GPS Anda terdeteksi (${dist} m dari titik lokasi — dalam radius presensi)`
+              : `⚠️ Jarak GPS Anda ${dist} m dari titik lokasi (batas radius ${maxRad} m)`;
+            statusEl.className = inside
+              ? 'text-[11px] font-bold text-emerald-700'
+              : 'text-[11px] font-bold text-rose-700';
+          }
+        },
+        () => {
+          if (statusEl) statusEl.textContent = 'Aktifkan izin lokasi (GPS) HP saat mengirim presensi.';
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
     function requestBrowserNotificationPermission() {
@@ -1553,6 +2026,16 @@
       document.getElementById('authAlert').classList.add('hidden');
     }
 
+    function hydrateUserPhotoOnLogin(userObj) {
+      if (!userObj) return userObj;
+      const resolved = resolveUserPhoto(userObj);
+      if (resolved) {
+        userObj.photo_url = resolved;
+        saveUserPhotoToCache(userObj, resolved);
+      }
+      return userObj;
+    }
+
     async function handleLoginSubmit(e) {
       e.preventDefault();
       if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('GANTI_DENGAN_URL_WEB_APP_ANDA')) {
@@ -1569,7 +2052,8 @@
       try {
         const result = await apiPost({ action: 'login', identifier, password });
         if (result.status === 'ok' && result.user) {
-          state.user = result.user;
+          state.user = hydrateUserPhotoOnLogin(result.user);
+          state.uploadedKtaPhotoDataUrl = '';
           if (result.bootstrap) applyBootstrap(result.bootstrap);
           enterPortal();
         } else {
@@ -1608,7 +2092,8 @@
       try {
         const result = await apiPost(payload);
         if (result.status === 'ok' && result.user) {
-          state.user = result.user;
+          state.user = hydrateUserPhotoOnLogin(result.user);
+          state.uploadedKtaPhotoDataUrl = '';
           if (result.bootstrap) applyBootstrap(result.bootstrap);
           enterPortal();
         } else {
@@ -1763,7 +2248,8 @@
         });
 
         if (res.status === 'ok' && res.user) {
-          state.user = res.user;
+          state.user = hydrateUserPhotoOnLogin(res.user);
+          state.uploadedKtaPhotoDataUrl = '';
           if (res.bootstrap) applyBootstrap(res.bootstrap);
           enterPortal();
         } else {
@@ -1793,8 +2279,10 @@
 
     function handleLogout() {
       state.user = null;
+      state.uploadedKtaPhotoDataUrl = '';
       document.getElementById('portalSection').classList.add('hidden');
       document.getElementById('authSection').classList.remove('hidden');
+      applyKartiniLogo();
     }
 
     function openProfileModal() {
@@ -1841,7 +2329,7 @@
       }
     }
 
-    // --- FOTO ANGGOTA & KTA ---
+    // --- FOTO ANGGOTA & KTA (TERSIMPAN PERMANEN) ---
     function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1851,13 +2339,17 @@
       });
     }
 
-    async function handleQuickPhotoUpload(input) {
-      if (!input.files || !input.files[0] || !state.user) return;
-      const file = input.files[0];
+    async function persistMemberPhoto(file) {
+      if (!file || !state.user) return;
       const dataUrl = await readFileAsDataUrl(file);
       state.uploadedKtaPhotoDataUrl = dataUrl;
       state.user.photo_url = dataUrl;
+      saveUserPhotoToCache(state.user, dataUrl);
       renderAllViews();
+      renderKtaModal();
+
+      const statusEl = document.getElementById('photoSaveStatusText');
+      if (statusEl) statusEl.textContent = 'Menyimpan foto ke server...';
 
       try {
         const res = await apiPost({
@@ -1869,40 +2361,32 @@
           photo_filename: file.name,
           photo_mime: file.type
         });
-        if (res.status === 'ok' && res.user) {
-          state.user = Object.assign({}, state.user, res.user);
-          if (res.photo_url) state.user.photo_url = res.photo_url;
+        if (res.status === 'ok') {
+          const finalUrl = res.photo_url || res.user?.photo_url || dataUrl;
+          state.user.photo_url = finalUrl;
+          saveUserPhotoToCache(state.user, finalUrl);
+          if (Array.isArray(res.users)) {
+            state.users = res.users.map(hydrateUserPhotoOnLogin);
+          }
+          if (statusEl) statusEl.textContent = '✓ Foto tersimpan permanen';
           renderAllViews();
+          renderKtaModal();
+        } else {
+          if (statusEl) statusEl.textContent = '✓ Foto tersimpan lokal';
         }
-      } catch (_) {}
+      } catch (_) {
+        if (statusEl) statusEl.textContent = '✓ Foto tersimpan lokal';
+      }
+    }
+
+    async function handleQuickPhotoUpload(input) {
+      if (!input.files || !input.files[0] || !state.user) return;
+      await persistMemberPhoto(input.files[0]);
     }
 
     async function handleKtaPhotoUpload(input) {
       if (!input.files || !input.files[0] || !state.user) return;
-      const file = input.files[0];
-      const dataUrl = await readFileAsDataUrl(file);
-      state.uploadedKtaPhotoDataUrl = dataUrl;
-      state.user.photo_url = dataUrl;
-      renderKtaModal();
-      renderAllViews();
-
-      try {
-        const res = await apiPost({
-          action: 'uploadMemberPhoto',
-          id: state.user.id || '',
-          nama_akun: state.user.nama_akun || '',
-          nama_asli: state.user.nama_asli || '',
-          photo_base64: dataUrl,
-          photo_filename: file.name,
-          photo_mime: file.type
-        });
-        if (res.status === 'ok' && res.user) {
-          state.user = Object.assign({}, state.user, res.user);
-          if (res.photo_url) state.user.photo_url = res.photo_url;
-          renderKtaModal();
-          renderAllViews();
-        }
-      } catch (_) {}
+      await persistMemberPhoto(input.files[0]);
     }
 
     function openKtaModal() {
@@ -1919,7 +2403,7 @@
       const seed = String(u.id || u.nama_akun || u.nama_asli || 'KKG').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
       const ktaNum = u.kta_number || ('KTA-BMA-S1-' + seed.slice(0, 8).padEnd(6, '0'));
       const verifCode = u.kta_verified_code || ('VERIF-KKG-BUMIAYU-' + seed.slice(0, 10));
-      const photoSrc = state.uploadedKtaPhotoDataUrl || u.photo_url || '';
+      const photoSrc = resolveUserPhoto(u);
 
       document.getElementById('ktaCardSchool').textContent = u.asal_sekolah || 'SDN Bumiayu 05';
       document.getElementById('ktaCardName').textContent = u.nama_asli || 'Anggota KKG';
@@ -1946,7 +2430,9 @@
 
     function printKtaCard() {
       renderKtaModal();
+      document.body.classList.add('printing-kta');
       window.print();
+      setTimeout(() => document.body.classList.remove('printing-kta'), 500);
     }
 
     async function handleVerifyKtaCode() {
@@ -1990,7 +2476,19 @@
     function applyBootstrap(data) {
       if (!data) return;
       if (data.settings) state.settings = Object.assign({}, state.settings, data.settings);
-      if (Array.isArray(data.users)) state.users = data.users;
+      if (Array.isArray(data.users)) {
+        state.users = data.users.map(hydrateUserPhotoOnLogin);
+        if (state.user) {
+          const updatedSelf = state.users.find((u) =>
+            (state.user.id && u.id === state.user.id) ||
+            (state.user.nama_akun && String(u.nama_akun).toLowerCase() === String(state.user.nama_akun).toLowerCase()) ||
+            (state.user.nama_asli && String(u.nama_asli).toLowerCase() === String(state.user.nama_asli).toLowerCase())
+          );
+          if (updatedSelf) {
+            state.user = hydrateUserPhotoOnLogin(Object.assign({}, state.user, updatedSelf));
+          }
+        }
+      }
       if (Array.isArray(data.menuAdmins)) state.menuAdmins = data.menuAdmins;
       if (Array.isArray(data.notifications)) {
         const prevCount = state.lastNotifCount;
@@ -2018,6 +2516,7 @@
       document.getElementById('portalSection').classList.remove('hidden');
       closeMenuView();
       renderAllViews();
+      detectLiveUserGps();
       refreshFromServer();
     }
 
@@ -2055,8 +2554,9 @@
       document.getElementById('cfgMarquee').value = state.settings.marquee_text || '';
       document.getElementById('cfgLenteraUrl').value = state.settings.lentera_kartini_url || DEFAULT_LENTERA_URL;
       document.getElementById('cfgPresensiOpen').value = String(String(state.settings.presensi_open || 'true').toLowerCase() === 'true');
-      document.getElementById('cfgGpsLat').value = state.settings.gps_lat || '';
-      document.getElementById('cfgGpsLng').value = state.settings.gps_lng || '';
+      document.getElementById('cfgGpsLocationName').value = state.settings.gps_location_name || 'Sekretariat KKG R.A. Kartini Bumiayu SEKBIN 1, Kecamatan Bumiayu';
+      document.getElementById('cfgGpsLat').value = state.settings.gps_lat || '-7.2535';
+      document.getElementById('cfgGpsLng').value = state.settings.gps_lng || '109.0128';
       document.getElementById('cfgGpsRadius').value = state.settings.gps_radius_meters || '250';
       document.getElementById('cfgSignerName').value = state.settings.ttd_digital_nama || 'M. Didi Amrulloh, S.Pd.';
       document.getElementById('cfgSignerRole').value = state.settings.ttd_digital_jabatan || 'Ketua / Super Admin KKG R.A. Kartini Bumiayu SEKBIN 1';
@@ -2102,6 +2602,7 @@
       const signerRole = document.getElementById('cfgSignerRole').value.trim();
       const sigFile = document.getElementById('cfgSigFile').files?.[0];
       const stampFile = document.getElementById('cfgStampFile').files?.[0];
+      const logoFile = document.getElementById('cfgLogoFile').files?.[0];
 
       const payload = {
         action: 'saveOfficialSignatures',
@@ -2126,6 +2627,14 @@
         payload.stempel_basah_filename = stampFile.name;
         payload.stempel_basah_mime = stampFile.type;
       }
+      if (logoFile) {
+        const logoData = await readFileAsDataUrl(logoFile);
+        state.uploadedCertLogoDataUrl = logoData;
+        state.settings.kartini_logo_url = logoData;
+        payload.kartini_logo_base64 = logoData;
+        payload.kartini_logo_filename = logoFile.name;
+        payload.kartini_logo_mime = logoFile.type;
+      }
 
       state.settings.ttd_digital_nama = signerName;
       state.settings.ttd_digital_jabatan = signerRole;
@@ -2135,9 +2644,10 @@
         const res = await apiPost(payload);
         if (res.status === 'ok' && res.settings) {
           state.settings = Object.assign({}, state.settings, res.settings);
+          renderAllViews();
         }
       } catch (_) {}
-      alert('Tanda tangan digital & stempel basah berhasil disimpan.');
+      alert('Logo, tanda tangan digital & stempel basah berhasil disimpan permanen.');
     }
 
     async function handleSetUserRoleChange(userId, namaAsli, nextRole) {
@@ -2149,7 +2659,7 @@
         role: nextRole
       });
       if (res.status === 'ok' && Array.isArray(res.users)) {
-        state.users = res.users;
+        state.users = res.users.map(hydrateUserPhotoOnLogin);
       } else {
         const idx = state.users.findIndex((u) => u.id === userId || u.nama_asli === namaAsli);
         if (idx > -1) state.users[idx].role = nextRole;
@@ -2184,7 +2694,30 @@
       alert(`Admin menu "${menuName}" ditetapkan kepada ${adminName}.`);
     }
 
+    function applySignatureAndStampElements(sigImgEl, stampImgEl, fallbackEl, finalSig, finalStamp) {
+      if (sigImgEl) {
+        if (finalSig) {
+          sigImgEl.src = finalSig;
+          sigImgEl.classList.remove('hidden');
+        } else {
+          sigImgEl.classList.add('hidden');
+        }
+      }
+      if (stampImgEl) {
+        if (finalStamp) {
+          stampImgEl.src = finalStamp;
+          stampImgEl.classList.remove('hidden');
+        } else {
+          stampImgEl.classList.add('hidden');
+        }
+      }
+      if (fallbackEl) {
+        fallbackEl.classList.toggle('hidden', Boolean(finalSig || finalStamp));
+      }
+    }
+
     function renderAllViews() {
+      applyKartiniLogo();
       document.getElementById('marqueeText').textContent = state.settings.marquee_text || '';
 
       const lenteraUrl = state.settings.lentera_kartini_url || DEFAULT_LENTERA_URL;
@@ -2196,34 +2729,53 @@
         viewLinkBtn.textContent = `Buka Lentera Kartini (${lenteraUrl}) ↗`;
       }
 
+      const gpsLocName = state.settings.gps_location_name || 'Sekretariat KKG R.A. Kartini Bumiayu SEKBIN 1, Kecamatan Bumiayu';
+      const gpsLat = state.settings.gps_lat || '-7.2535';
+      const gpsLng = state.settings.gps_lng || '109.0128';
+      const gpsRad = state.settings.gps_radius_meters || '250';
+      if (document.getElementById('activeGpsLocationLabel')) {
+        document.getElementById('activeGpsLocationLabel').textContent = gpsLocName;
+      }
+      if (document.getElementById('activeGpsCoordsLabel')) {
+        document.getElementById('activeGpsCoordsLabel').textContent = `Koordinat: ${gpsLat}, ${gpsLng} • Radius Maksimal: ${gpsRad} m`;
+      }
+
+      const signerName = state.settings.ttd_digital_nama || 'M. Didi Amrulloh, S.Pd.';
+      const signerRole = state.settings.ttd_digital_jabatan || 'Ketua / Super Admin KKG R.A. Kartini Bumiayu SEKBIN 1';
+      const matchedSignerUser = (state.users || []).find((u) =>
+        String(u.nama_asli || '').trim().toLowerCase() === signerName.trim().toLowerCase()
+      );
+      const signerNipText = 'NIP. ' + (matchedSignerUser?.nip || state.user?.nip || '—');
+
       document.getElementById('kopInstansiText').textContent =
         state.settings.kop_surat_instansi || 'PEMERINTAH KABUPATEN BREBES • DINAS PENDIDIKAN PEMUDA DAN OLAH RAGA';
       document.getElementById('kopAlamatText').textContent =
         state.settings.kop_surat_alamat || 'Sekretariat Sekbin 1 Kecamatan Bumiayu, Kabupaten Brebes, Jawa Tengah';
-      document.getElementById('officialSignerNameLine').textContent =
-        state.settings.ttd_digital_nama || 'M. Didi Amrulloh, S.Pd.';
-      document.getElementById('officialSignerRoleLine').textContent =
-        state.settings.ttd_digital_jabatan || 'Ketua / Super Admin KKG R.A. Kartini Bumiayu SEKBIN 1';
+      document.getElementById('officialSignerNameLine').textContent = signerName;
+      document.getElementById('officialSignerNipLine').textContent = signerNipText;
+      document.getElementById('officialSignerRoleLine').textContent = signerRole;
 
-      const sigImg = document.getElementById('officialSignatureImg');
-      const stampImg = document.getElementById('officialStampImg');
-      const sigFb = document.getElementById('officialSigFallback');
+      document.getElementById('certSignerNameText').textContent = signerName;
+      document.getElementById('certSignerNipText').textContent = signerNipText;
+      document.getElementById('certSignerRoleText').textContent = signerRole;
+
       const finalSig = state.uploadedSigDataUrl || state.settings.ttd_digital_image_url || '';
       const finalStamp = state.uploadedStampDataUrl || state.settings.stempel_basah_image_url || '';
 
-      if (finalSig) {
-        sigImg.src = finalSig;
-        sigImg.classList.remove('hidden');
-      } else {
-        sigImg.classList.add('hidden');
-      }
-      if (finalStamp) {
-        stampImg.src = finalStamp;
-        stampImg.classList.remove('hidden');
-      } else {
-        stampImg.classList.add('hidden');
-      }
-      sigFb.classList.toggle('hidden', Boolean(finalSig || finalStamp));
+      applySignatureAndStampElements(
+        document.getElementById('officialSignatureImg'),
+        document.getElementById('officialStampImg'),
+        document.getElementById('officialSigFallback'),
+        finalSig,
+        finalStamp
+      );
+      applySignatureAndStampElements(
+        document.getElementById('certSignatureImg'),
+        document.getElementById('certStampImg'),
+        document.getElementById('certSigFallback'),
+        finalSig,
+        finalStamp
+      );
 
       const isOpen = String(state.settings.presensi_open || 'true').toLowerCase() === 'true';
       const pBadge = document.getElementById('presensiStatusBadge');
@@ -2243,7 +2795,7 @@
       document.getElementById('userMetaInfo').textContent =
         `Anggota KKG R.A. Kartini Bumiayu SEKBIN 1 • Jabatan: ${state.user.jabatan || 'Guru'}`;
 
-      const photoSrc = state.uploadedKtaPhotoDataUrl || state.user.photo_url || '';
+      const photoSrc = resolveUserPhoto(state.user);
       const qPhoto = document.getElementById('quickProfilePhotoImg');
       const qPh = document.getElementById('quickProfilePhotoPlaceholder');
       if (photoSrc) {
@@ -2370,6 +2922,9 @@
       const target = document.getElementById('view_' + viewKey);
       if (target) target.classList.remove('hidden');
       document.getElementById('activeMenuBadge').textContent = viewKey.replace('_', ' ').toUpperCase();
+
+      if (viewKey === 'presensi') detectLiveUserGps();
+      if (viewKey === 'sertifikat') updateCertificatePreview();
     }
 
     function closeMenuView() {
@@ -2546,6 +3101,28 @@
       reader.readAsDataURL(file);
     }
 
+    async function handleCertLogoUpload(input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const dataUrl = await readFileAsDataUrl(file);
+      state.uploadedCertLogoDataUrl = dataUrl;
+      state.settings.kartini_logo_url = dataUrl;
+      applyKartiniLogo();
+      updateCertificatePreview();
+
+      if (isSuperAdmin()) {
+        try {
+          await apiPost({
+            action: 'saveSettings',
+            kartini_logo_base64: dataUrl,
+            kartini_logo_filename: file.name,
+            kartini_logo_mime: file.type,
+            updated_by: state.user?.nama_asli || 'Super Admin'
+          });
+        } catch (_) {}
+      }
+    }
+
     function syncIdentityFromAttendance() {
       const namaInput = document.getElementById('memberCertNama').value.trim().toLowerCase() ||
         String(state.user?.nama_asli || '').trim().toLowerCase();
@@ -2567,12 +3144,21 @@
       const nip = document.getElementById('memberCertNip').value.trim();
       const sekolah = document.getElementById('memberCertSekolah').value.trim() || state.user?.asal_sekolah || 'Sekbin 1';
       const activity = document.getElementById('certActivityName').value.trim() || 'Pertemuan Rutin KKG R.A. Kartini Bumiayu SEKBIN 1';
-      const eventDate = document.getElementById('certEventDate').value.trim() || '15 Desember 2026';
+      const eventDate = document.getElementById('certEventDate').value.trim() || '16 Desember 2026';
 
       const matchedRoleObj = state.roleAssignments.find((r) =>
         String(r.nama_lengkap || '').trim().toLowerCase() === nama.toLowerCase()
       );
       const roleLabel = matchedRoleObj ? matchedRoleObj.role : 'Peserta';
+
+      const issuedCert = [...(state.certificates || [])].reverse().find((c) =>
+        String(c.nama_lengkap || '').trim().toLowerCase() === nama.toLowerCase() &&
+        String(c.activity_name || '').trim().toLowerCase() === activity.toLowerCase()
+      ) || [...(state.certificates || [])].reverse()[0];
+
+      const seed = (nama + '|' + activity + '|' + eventDate).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+      const certNumber = issuedCert?.cert_number || ('KKG-BMA-S1/2026/' + (seed.slice(-4) || '1001'));
+      const barcodeCode = issuedCert?.barcode_code || ('CERT-BMA-S1-' + (seed.slice(0, 10) || 'VERIFIED'));
 
       document.getElementById('certPreviewName').textContent = nama;
       document.getElementById('certPreviewIdentity').textContent =
@@ -2580,6 +3166,21 @@
       document.getElementById('certPreviewRole').textContent = roleLabel;
       document.getElementById('certPreviewActivity').textContent = activity;
       document.getElementById('certPreviewDate').textContent = `Tanggal: ${eventDate}`;
+      if (document.getElementById('certSignDateSpan')) {
+        document.getElementById('certSignDateSpan').textContent = eventDate;
+      }
+      if (document.getElementById('certNumberDisplay')) {
+        document.getElementById('certNumberDisplay').textContent = `Nomor: ${certNumber}`;
+      }
+      if (document.getElementById('certBarcodeText')) {
+        document.getElementById('certBarcodeText').textContent = barcodeCode;
+      }
+
+      const qrImg = document.getElementById('certQrImg');
+      if (qrImg) {
+        const qrPayload = encodeURIComponent(`SERTIFIKAT-KKG-BUMIAYU|${certNumber}|${barcodeCode}|${nama}|${roleLabel}|${activity}`);
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${qrPayload}`;
+      }
 
       const bgImg = document.getElementById('certTemplateBgImg');
       const tplUrl = (document.getElementById('certTemplateUrl')?.value || '').trim() || state.uploadedTemplateDataUrl;
@@ -2591,9 +3192,67 @@
       }
     }
 
+    async function handleVerifyCertificateCode() {
+      const codeVal = (document.getElementById('certVerifyInput')?.value || '').trim().toLowerCase();
+      const box = document.getElementById('certVerifyResultBox');
+      if (!codeVal) {
+        box.innerHTML = '<span class="text-rose-700 font-semibold">Masukkan Nomor Sertifikat atau Kode Barcode terlebih dahulu.</span>';
+        return;
+      }
+
+      const localMatch = (state.certificates || []).find((c) =>
+        String(c.barcode_code || '').trim().toLowerCase() === codeVal ||
+        String(c.cert_number || '').trim().toLowerCase() === codeVal ||
+        String(c.id || '').trim().toLowerCase() === codeVal
+      );
+
+      if (localMatch) {
+        box.innerHTML = `<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+          <strong>✓ SERTIFIKAT ASLI & TERDAFTAR:</strong> ${escapeHtml(localMatch.nama_lengkap)} — Peran: <strong>${escapeHtml(localMatch.role_kegiatan || 'Peserta')}</strong> pada kegiatan <em>${escapeHtml(localMatch.activity_name || '')}</em> (${escapeHtml(localMatch.cert_number || '')}).
+        </div>`;
+        return;
+      }
+
+      try {
+        const res = await apiGet('verifyCertificate', '&code=' + encodeURIComponent(codeVal));
+        if (res.status === 'ok' && res.valid && res.certificate) {
+          const cert = res.certificate;
+          box.innerHTML = `<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <strong>✓ SERTIFIKAT ASLI & TERDAFTAR:</strong> ${escapeHtml(cert.nama_lengkap)} — Peran: <strong>${escapeHtml(cert.role_kegiatan || 'Peserta')}</strong> pada kegiatan <em>${escapeHtml(cert.activity_name || '')}</em> (${escapeHtml(cert.cert_number || '')}).
+          </div>`;
+        } else {
+          box.innerHTML = `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800">
+            <strong>✕ TIDAK DITEMUKAN:</strong> Nomor atau kode barcode sertifikat belum tercatat pada sistem KKG R.A. Kartini Bumiayu SEKBIN 1.
+          </div>`;
+        }
+      } catch (_) {
+        box.innerHTML = '<span class="text-slate-500">Gagal mengecek keaslian sertifikat.</span>';
+      }
+    }
+
+    function injectLandscapePageStyle(enable) {
+      let styleTag = document.getElementById('dynamicLandscapePageStyle');
+      if (enable) {
+        if (!styleTag) {
+          styleTag = document.createElement('style');
+          styleTag.id = 'dynamicLandscapePageStyle';
+          document.head.appendChild(styleTag);
+        }
+        styleTag.textContent = '@page { size: A4 landscape; margin: 8mm; }';
+      } else if (styleTag) {
+        styleTag.remove();
+      }
+    }
+
     function downloadCertificatePdfNow() {
       updateCertificatePreview();
+      injectLandscapePageStyle(true);
+      document.body.classList.add('printing-certificate');
       window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing-certificate');
+        injectLandscapePageStyle(false);
+      }, 600);
     }
 
     async function handleIssueCertificateSubmit() {
@@ -2627,12 +3286,16 @@
         event_date: eventDate,
         template_mode: templateMode,
         template_url: templateUrl,
+        logo_url: getActiveKartiniLogoUrl(),
         recipients,
         issued_by: state.user.nama_asli || 'Super Admin'
       };
 
       if (state.uploadedTemplateDataUrl && !templateUrl) {
         payload.template_base64 = state.uploadedTemplateDataUrl;
+      }
+      if (state.uploadedCertLogoDataUrl) {
+        payload.logo_base64 = state.uploadedCertLogoDataUrl;
       }
 
       try {
@@ -2647,7 +3310,7 @@
       playAlertChime('Sertifikat PDF Diterbitkan: ' + activityName);
       renderAllViews();
       updateCertificatePreview();
-      window.print();
+      downloadCertificatePdfNow();
     }
 
     async function handleUpsertReportSubmit(e) {
@@ -3070,12 +3733,45 @@
       }).join('');
     }
 
+    function getFreshGeolocation() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) {
+          resolve(state.liveUserCoords || null);
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            state.liveUserCoords = coords;
+            resolve(coords);
+          },
+          () => resolve(state.liveUserCoords || null),
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      });
+    }
+
     async function handleSubmitAttendance(e) {
       e.preventDefault();
       const btn = document.getElementById('submitAttendanceBtn');
       if (btn) btn.disabled = true;
 
       try {
+        const coords = await getFreshGeolocation();
+        const targetLat = parseFloat(state.settings.gps_lat || '-7.2535');
+        const targetLng = parseFloat(state.settings.gps_lng || '109.0128');
+        const maxRadius = parseFloat(state.settings.gps_radius_meters || '250');
+        const locName = state.settings.gps_location_name || 'Sekretariat KKG R.A. Kartini Bumiayu SEKBIN 1, Kecamatan Bumiayu';
+
+        let distMeters = null;
+        if (coords && !isNaN(targetLat) && !isNaN(targetLng)) {
+          distMeters = Math.round(haversineMeters(coords.lat, coords.lng, targetLat, targetLng));
+          if (!isNaN(maxRadius) && maxRadius > 0 && distMeters > maxRadius) {
+            alert(`Lokasi Anda berada di luar radius presensi (${distMeters} m dari ${locName}, batas ${maxRadius} m).`);
+            return;
+          }
+        }
+
         const bioOk = await promptBiometricVerificationOnDevice('Presensi Kehadiran KKG');
         if (!bioOk) {
           alert('Verifikasi sidik jari dibatalkan. Presensi tidak dikirim.');
@@ -3094,6 +3790,10 @@
           asal_sekolah: document.getElementById('attSekolah').value.trim(),
           jabatan: document.getElementById('attJabatan').value || 'Guru',
           status_kehadiran: 'Hadir (Sidik Jari HP)',
+          latitude: coords ? coords.lat : '',
+          longitude: coords ? coords.lng : '',
+          location_name: locName,
+          distance_m: distMeters !== null ? distMeters : '',
           biometric_verified: true,
           peran_kegiatan: 'Peserta',
           timestamp: tsIso
@@ -3112,7 +3812,7 @@
 
         syncRoleAssignmentsFromAttendance();
         renderAllViews();
-        alert('Verifikasi sidik jari berhasil & presensi kehadiran dicatat.');
+        alert('Verifikasi sidik jari & lokasi GPS berhasil, presensi kehadiran dicatat.');
       } catch (err) {
         alert('Verifikasi sidik jari gagal: ' + (err.message || err));
       } finally {
@@ -3127,7 +3827,9 @@
 
     function downloadOfficialAttendanceSheet() {
       renderAttendanceSummary();
+      document.body.classList.add('printing-attendance');
       window.print();
+      setTimeout(() => document.body.classList.remove('printing-attendance'), 600);
     }
 
     function renderAttendanceSummary() {
@@ -3158,13 +3860,14 @@
                 <th class="py-2 px-2.5">Nama Lengkap</th>
                 <th class="py-2 px-2.5">Jabatan</th>
                 <th class="py-2 px-2.5">Asal Sekolah</th>
-                <th class="py-2 px-2.5">Waktu & Keaslian</th>
+                <th class="py-2 px-2.5">Waktu, Lokasi & Keaslian</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               ${list.reverse().map((a, i) => {
                 const timeText = a.timestamp ? String(a.timestamp).replace('T', ' ').slice(0, 16) : '-';
                 const authCode = 'AUTH-' + String(a.id || ('ATT' + (i + 1))).slice(-6);
+                const locText = a.location_name ? String(a.location_name).split(',')[0] : '';
                 return `
                   <tr>
                     <td class="py-2 px-2.5">${i + 1}</td>
@@ -3173,6 +3876,7 @@
                     <td class="py-2 px-2.5 text-slate-700">${escapeHtml(a.asal_sekolah || '')}</td>
                     <td class="py-2 px-2.5 text-slate-600">
                       <div>${escapeHtml(timeText)}</div>
+                      ${locText ? `<div class="text-[10px] text-slate-500">${escapeHtml(locText)}${a.distance_m !== '' && a.distance_m !== undefined ? ' (' + escapeHtml(a.distance_m) + 'm)' : ''}</div>` : ''}
                       <div class="text-[10px] font-mono text-emerald-700">✓ ${escapeHtml(authCode)}</div>
                     </td>
                   </tr>
@@ -3193,6 +3897,7 @@
         marquee_text: document.getElementById('cfgMarquee').value.trim(),
         lentera_kartini_url: document.getElementById('cfgLenteraUrl').value.trim() || DEFAULT_LENTERA_URL,
         presensi_open: document.getElementById('cfgPresensiOpen').value,
+        gps_location_name: document.getElementById('cfgGpsLocationName').value.trim(),
         gps_lat: document.getElementById('cfgGpsLat').value.trim(),
         gps_lng: document.getElementById('cfgGpsLng').value.trim(),
         gps_radius_meters: document.getElementById('cfgGpsRadius').value.trim(),
@@ -3209,7 +3914,7 @@
         state.settings = Object.assign({}, state.settings, payload);
       }
       renderAllViews();
-      alert('Pengaturan sistem berhasil disimpan.');
+      alert('Pengaturan sistem & lokasi GPS berhasil disimpan.');
     }
 
     function escapeHtml(str) {
