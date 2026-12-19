@@ -288,11 +288,6 @@
             <span>🫆</span>
             <span>Aktifkan Sidik Jari HP</span>
           </button>
-
-          <button type="button" id="certQuickActionBtn" onclick="openMenuView('sertifikat')"
-            class="px-3 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold">
-            🏅 <span id="certQuickStatusText">Unduh E-Sertifikat</span>
-          </button>
         </div>
       </div>
 
@@ -2400,15 +2395,15 @@ Kecamatan Bumiayu
         badgeEl.classList.add('hidden');
       }
 
-      const certQuickText = document.getElementById('certQuickStatusText');
+      //const certQuickText = document.getElementById('certQuickStatusText');
       const cardCertTag = document.getElementById('cardCertStatusTag');
       if (certCount > 0) {
         const latestCert = state.certificates[state.certificates.length - 1];
-        certQuickText.textContent = `E-Sertifikat Tersedia: ${latestCert.activity_name}`;
+        //certQuickText.textContent = `E-Sertifikat Tersedia: ${latestCert.activity_name}`;
         cardCertTag.textContent = 'Tersedia';
         cardCertTag.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
       } else {
-        certQuickText.textContent = 'Unduh E-Sertifikat';
+        //certQuickText.textContent = 'Unduh E-Sertifikat';
         cardCertTag.textContent = 'Sertifikat';
         cardCertTag.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-600 border border-amber-200';
       }
