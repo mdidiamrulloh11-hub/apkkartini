@@ -2053,9 +2053,17 @@ Kecamatan Bumiayu
 
     function printKtaCard() {
       renderKtaModal();
-      window.print();
-    }
+      document.body.classList.add('printing-kta');
 
+      const cleanup = () => {
+        document.body.classList.remove('printing-kta');
+        window.removeEventListener('afterprint', cleanup);
+      };
+
+      window.addEventListener('afterprint', cleanup);
+      window.print();
+      setTimeout(cleanup, 1500);
+    }
     async function handleVerifyKtaCode() {
       const codeVal = document.getElementById('ktaVerifyInput').value.trim();
       const codeLower = codeVal.toLowerCase();
