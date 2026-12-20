@@ -1581,7 +1581,127 @@ Kecamatan Bumiayu
       if (!menuKey) return false;
       return getAssignedMenusForCurrentUser().includes(menuKey);
     }
+let adminMap = null;
+let adminMarker = null;
+let adminCircle = null;
 
+function parseLatLngFromMapsText(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return null;
+
+  const patterns = [
+    /@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/,
+    /[?&](?:q|query|ll|center)=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/i,
+    /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/
+  ];
+
+  for (const re of patterns) {
+    const m = text.match(re);
+    if (m) {
+      const lat = parseFloat(m[1]);
+      const lng = parseFloat(m[2]);
+      if (isValidLatLng(lat, lng)) return { lat, lng };
+    }
+  }
+  return null;
+}
+
+function isValidLatLng(lat, lng) {
+  return Number.isFinite(lat) && Number.isFinite(lng) &&
+    lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+}
+
+function updateGoogleMapsPreviewLink(lat, lng) {
+  const link = document.getElementById('cfgGoogleMapsLink');
+  if (!link) return;
+  if (isValidLatLng(lat, lng)) {
+    link.href = `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+  }
+}
+
+function initOrUpdateAdminMap(lat, lng, radiusMeters) {
+  if (!window.L || !isValidLatLng(lat, lng)) return;
+  const container = document.getElementById('adminGpsMap');
+  if (!container || container.offsetParent === null) return;
+
+  const radius = Math.max(10, Number(radiusMeters) || 250);
+
+  if (!adminMap) {
+    adminMap = L.map('adminGpsMap').setView([lat, lng], 17);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(adminMap);
+
+    adminMarker = L.marker([lat, lng], { draggable: true }).addTo(adminMap);
+    adminCircle = L.circle([lat, lng], { radius }).addTo(adminMap);
+
+    adminMarker.on('dragend', () => {
+      const pos = adminMarker.getLatLng();
+      setCoordInputs(pos.lat, pos.lng, false);
+    });
+
+    adminMap.on('click', (e) => {
+      setCoordInputs(e.latlng.lat, e.latlng.lng, true);
+    });
+  } else {
+    adminMap.setView([lat, lng], adminMap.getZoom() || 17);
+    adminMarker.setLatLng([lat, lng]);
+    adminCircle.setLatLng([lat, lng]).setRadius(radius);
+  }
+
+  setTimeout(() => adminMap && adminMap.invalidateSize(), 150);
+}
+
+function setCoordInputs(lat, lng, recenterMap = true) {
+  const latEl = document.getElementById('cfgGpsLat');
+  const lngEl = document.getElementById('cfgGpsLng');
+  const radEl = document.getElementById('cfgGpsRadius');
+  if (!latEl || !lngEl) return;
+
+  latEl.value = Number(lat).toFixed(6);
+  lngEl.value = Number(lng).toFixed(6);
+  updateGoogleMapsPreviewLink(Number(lat), Number(lng));
+
+  const radius = Number(radEl?.value || state.settings.gps_radius_meters || 250);
+  if (recenterMap) {
+    initOrUpdateAdminMap(Number(lat), Number(lng), radius);
+  } else if (adminCircle) {
+    adminCircle.setLatLng([Number(lat), Number(lng)]).setRadius(Math.max(10, radius));
+  }
+}
+
+function syncMapCircleFromInputs() {
+  const lat = parseFloat(document.getElementById('cfgGpsLat')?.value);
+  const lng = parseFloat(document.getElementById('cfgGpsLng')?.value);
+  const radius = parseFloat(document.getElementById('cfgGpsRadius')?.value || 250);
+  updateGoogleMapsPreviewLink(lat, lng);
+  if (isValidLatLng(lat, lng)) {
+    initOrUpdateAdminMap(lat, lng, radius);
+  }
+}
+
+function applyMapsInputToCoords() {
+  const raw = document.getElementById('cfgMapsPaste')?.value || '';
+  const parsed = parseLatLngFromMapsText(raw);
+  if (!parsed) {
+    alert('Format link/koordinat belum dikenali. Gunakan link Google Maps bertitik (@lat,lng / ?q=lat,lng) atau tulis "lat, lng".');
+    return;
+  }
+  setCoordInputs(parsed.lat, parsed.lng, true);
+}
+
+function useCurrentGpsForSettings() {
+  if (!navigator.geolocation) {
+    alert('Perangkat tidak mendukung GPS browser.');
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    (pos) => setCoordInputs(pos.coords.latitude, pos.coords.longitude, true),
+    (err) => alert('Gagal mengambil GPS: ' + err.message),
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
     function toggleSuperAdminPanel() {
       if (!isSuperAdmin()) return;
       const body = document.getElementById('superAdminPanelBody');
