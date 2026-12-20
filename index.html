@@ -6,7 +6,7 @@
   <title>Rumah Kartini — KKG R.A. Kartini SEKBIN 1 Kecamatan Bumiayu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     @keyframes marqueeScroll {
       0% { transform: translateX(100%); }
@@ -411,40 +411,37 @@
         </form>
 
         <form id="settingsForm" onsubmit="handleSaveSettings(event)" class="space-y-3 text-xs">
-  <h5 class="font-bold text-amber-300">4. Teks Berjalan, Link Lentera Kartini, Status Presensi & Lokasi GPS</h5>
-  <div>
-    <label class="block text-indigo-200 font-semibold mb-1">Teks Berjalan (Marquee)</label>
-    <input id="cfgMarquee" type="text"
-      class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
-  </div>
-  <div>
-    <label class="block text-indigo-200 font-semibold mb-1">Tautan Aplikasi Lentera Kartini</label>
-    <input id="cfgLenteraUrl" type="url"
-      class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
-  </div>
-  <div class="grid grid-cols-2 gap-2.5">
-    <div>
-      <label class="block text-indigo-200 font-semibold mb-1">Status Presensi</label>
-      <select id="cfgPresensiOpen" class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white">
-        <option value="true">DIBUKA</option>
-        <option value="false">DITUTUP</option>
-      </select>
-    </div>
-    <div>
-      <label class="block text-indigo-200 font-semibold mb-1">Radius GPS (Meter)</label>
-      <input id="cfgGpsRadius" type="number" min="10" max="10000"
-        oninput="syncMapCircleFromInputs()"
-        class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
-    </div>
-  </div>
+          <h5 class="font-bold text-amber-300">4. Teks Berjalan, Link Lentera Kartini, Status Presensi & Radius GPS</h5>
+          <div>
+            <label class="block text-indigo-200 font-semibold mb-1">Teks Berjalan (Marquee)</label>
+            <input id="cfgMarquee" type="text"
+              class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
+          </div>
+          <div>
+            <label class="block text-indigo-200 font-semibold mb-1">Tautan Aplikasi Lentera Kartini</label>
+            <input id="cfgLenteraUrl" type="url"
+              class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-indigo-200 font-semibold mb-1">Status Presensi</label>
+              <select id="cfgPresensiOpen" class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white">
+                <option value="true">DIBUKA</option>
+                <option value="false">DITUTUP</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-indigo-200 font-semibold mb-1">Radius GPS (Meter)</label>
+              <input id="cfgGpsRadius" type="number" min="10" max="10000"
+                class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
+            </div>
+          </div>
 
-    </div>
-
-  <button type="submit"
-    class="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
-    Simpan Pengaturan Sistem
-  </button>
-</form>
+          <button type="submit"
+            class="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
+            Simpan Pengaturan Sistem
+          </button>
+        </form>
       </div>
 
       <!-- DAFTAR LAYANAN APLIKASI -->
@@ -1369,7 +1366,7 @@
   <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-600 leading-relaxed no-print">
     <p class="font-semibold text-slate-800">Pengembang:<br>
 Pengurus KKG R.A. Kartini<br>
-Kecamatan Bumiayu
+Kecamatan Bumiayu</p>
   </footer>
 
   <script>
@@ -1545,139 +1542,131 @@ Kecamatan Bumiayu
       if (!menuKey) return false;
       return getAssignedMenusForCurrentUser().includes(menuKey);
     }
-let adminMap = null;
-let adminMarker = null;
-let adminCircle = null;
 
-function parseLatLngFromMapsText(raw) {
-  const text = String(raw || '').trim();
-  if (!text) return null;
+    let adminMap = null;
+    let adminMarker = null;
+    let adminCircle = null;
 
-  const patterns = [
-    /@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/,
-    /[?&](?:q|query|ll|center)=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/i,
-    /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/
-  ];
+    function parseLatLngFromMapsText(raw) {
+      const text = String(raw || '').trim();
+      if (!text) return null;
 
-  for (const re of patterns) {
-    const m = text.match(re);
-    if (m) {
-      const lat = parseFloat(m[1]);
-      const lng = parseFloat(m[2]);
-      if (isValidLatLng(lat, lng)) return { lat, lng };
+      const patterns = [
+        /@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/,
+        /[?&](?:q|query|ll|center)=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/i,
+        /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/
+      ];
+
+      for (const re of patterns) {
+        const m = text.match(re);
+        if (m) {
+          const lat = parseFloat(m[1]);
+          const lng = parseFloat(m[2]);
+          if (isValidLatLng(lat, lng)) return { lat, lng };
+        }
+      }
+      return null;
     }
-  }
-  return null;
-}
 
-function isValidLatLng(lat, lng) {
-  return Number.isFinite(lat) && Number.isFinite(lng) &&
-    lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
-}
+    function isValidLatLng(lat, lng) {
+      return Number.isFinite(lat) && Number.isFinite(lng) &&
+        lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+    }
 
-function updateGoogleMapsPreviewLink(lat, lng) {
-  const link = document.getElementById('cfgGoogleMapsLink');
-  if (!link) return;
-  if (isValidLatLng(lat, lng)) {
-    link.href = `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
-  }
-}
+    function updateGoogleMapsPreviewLink(lat, lng) {
+      const link = document.getElementById('cfgGoogleMapsLink');
+      if (!link) return;
+      if (isValidLatLng(lat, lng)) {
+        link.href = `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+      }
+    }
 
-function initOrUpdateAdminMap(lat, lng, radiusMeters) {
-  if (!window.L || !isValidLatLng(lat, lng)) return;
-  const container = document.getElementById('adminGpsMap');
-  if (!container || container.offsetParent === null) return;
+    function initOrUpdateAdminMap(lat, lng, radiusMeters) {
+      if (!window.L || !isValidLatLng(lat, lng)) return;
+      const container = document.getElementById('adminGpsMap');
+      if (!container || container.offsetParent === null) return;
 
-  const radius = Math.max(10, Number(radiusMeters) || 250);
+      const radius = Math.max(10, Number(radiusMeters) || 250);
 
-  if (!adminMap) {
-    adminMap = L.map('adminGpsMap').setView([lat, lng], 17);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap'
-    }).addTo(adminMap);
+      if (!adminMap) {
+        adminMap = L.map('adminGpsMap').setView([lat, lng], 17);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(adminMap);
 
-    adminMarker = L.marker([lat, lng], { draggable: true }).addTo(adminMap);
-    adminCircle = L.circle([lat, lng], { radius }).addTo(adminMap);
+        adminMarker = L.marker([lat, lng], { draggable: true }).addTo(adminMap);
+        adminCircle = L.circle([lat, lng], { radius }).addTo(adminMap);
 
-    adminMarker.on('dragend', () => {
-      const pos = adminMarker.getLatLng();
-      setCoordInputs(pos.lat, pos.lng, false);
-    });
+        adminMarker.on('dragend', () => {
+          const pos = adminMarker.getLatLng();
+          setCoordInputs(pos.lat, pos.lng, false);
+        });
 
-    adminMap.on('click', (e) => {
-      setCoordInputs(e.latlng.lat, e.latlng.lng, true);
-    });
-  } else {
-    adminMap.setView([lat, lng], adminMap.getZoom() || 17);
-    adminMarker.setLatLng([lat, lng]);
-    adminCircle.setLatLng([lat, lng]).setRadius(radius);
-  }
+        adminMap.on('click', (e) => {
+          setCoordInputs(e.latlng.lat, e.latlng.lng, true);
+        });
+      } else {
+        adminMap.setView([lat, lng], adminMap.getZoom() || 17);
+        adminMarker.setLatLng([lat, lng]);
+        adminCircle.setLatLng([lat, lng]).setRadius(radius);
+      }
 
-  setTimeout(() => adminMap && adminMap.invalidateSize(), 150);
-}
+      setTimeout(() => adminMap && adminMap.invalidateSize(), 150);
+    }
 
-function setCoordInputs(lat, lng, recenterMap = true) {
-  const latEl = document.getElementById('cfgGpsLat');
-  const lngEl = document.getElementById('cfgGpsLng');
-  const radEl = document.getElementById('cfgGpsRadius');
-  if (!latEl || !lngEl) return;
+    function setCoordInputs(lat, lng, recenterMap = true) {
+      const radEl = document.getElementById('cfgGpsRadius');
+      state.settings.gps_lat = Number(lat).toFixed(6);
+      state.settings.gps_lng = Number(lng).toFixed(6);
+      updateGoogleMapsPreviewLink(Number(lat), Number(lng));
 
-  latEl.value = Number(lat).toFixed(6);
-  lngEl.value = Number(lng).toFixed(6);
-  updateGoogleMapsPreviewLink(Number(lat), Number(lng));
+      const radius = Number(radEl?.value || state.settings.gps_radius_meters || 250);
+      if (recenterMap) {
+        initOrUpdateAdminMap(Number(lat), Number(lng), radius);
+      } else if (adminCircle) {
+        adminCircle.setLatLng([Number(lat), Number(lng)]).setRadius(Math.max(10, radius));
+      }
+    }
 
-  const radius = Number(radEl?.value || state.settings.gps_radius_meters || 250);
-  if (recenterMap) {
-    initOrUpdateAdminMap(Number(lat), Number(lng), radius);
-  } else if (adminCircle) {
-    adminCircle.setLatLng([Number(lat), Number(lng)]).setRadius(Math.max(10, radius));
-  }
-}
+    function syncMapCircleFromInputs() {
+      const lat = parseFloat(state.settings?.gps_lat);
+      const lng = parseFloat(state.settings?.gps_lng);
+      const radius = parseFloat(document.getElementById('cfgGpsRadius')?.value || 250);
+      updateGoogleMapsPreviewLink(lat, lng);
+      if (isValidLatLng(lat, lng)) {
+        initOrUpdateAdminMap(lat, lng, radius);
+      }
+    }
 
-function syncMapCircleFromInputs() {
-  const lat = parseFloat(document.getElementById('cfgGpsLat')?.value);
-  const lng = parseFloat(document.getElementById('cfgGpsLng')?.value);
-  const radius = parseFloat(document.getElementById('cfgGpsRadius')?.value || 250);
-  updateGoogleMapsPreviewLink(lat, lng);
-  if (isValidLatLng(lat, lng)) {
-    initOrUpdateAdminMap(lat, lng, radius);
-  }
-}
+    function applyMapsInputToCoords() {
+      const raw = document.getElementById('cfgMapsPaste')?.value || '';
+      const parsed = parseLatLngFromMapsText(raw);
+      if (!parsed) {
+        alert('Format link/koordinat belum dikenali. Gunakan link Google Maps bertitik (@lat,lng / ?q=lat,lng) atau tulis "lat, lng".');
+        return;
+      }
+      setCoordInputs(parsed.lat, parsed.lng, true);
+    }
 
-function applyMapsInputToCoords() {
-  const raw = document.getElementById('cfgMapsPaste')?.value || '';
-  const parsed = parseLatLngFromMapsText(raw);
-  if (!parsed) {
-    alert('Format link/koordinat belum dikenali. Gunakan link Google Maps bertitik (@lat,lng / ?q=lat,lng) atau tulis "lat, lng".');
-    return;
-  }
-  setCoordInputs(parsed.lat, parsed.lng, true);
-}
+    function useCurrentGpsForSettings() {
+      if (!navigator.geolocation) {
+        alert('Perangkat tidak mendukung GPS browser.');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => setCoordInputs(pos.coords.latitude, pos.coords.longitude, true),
+        (err) => alert('Gagal mengambil GPS: ' + err.message),
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
 
-function useCurrentGpsForSettings() {
-  if (!navigator.geolocation) {
-    alert('Perangkat tidak mendukung GPS browser.');
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(
-    (pos) => setCoordInputs(pos.coords.latitude, pos.coords.longitude, true),
-    (err) => alert('Gagal mengambil GPS: ' + err.message),
-    { enableHighAccuracy: true, timeout: 10000 }
-  );
-}
     function toggleSuperAdminPanel() {
       if (!isSuperAdmin()) return;
       const body = document.getElementById('superAdminPanelBody');
       const chev = document.getElementById('superAdminPanelChevron');
       body.classList.toggle('hidden');
       chev.textContent = body.classList.contains('hidden') ? '▼' : '▲';
-      if (!body.classList.contains('hidden')) {
-    const lat = parseFloat(document.getElementById('cfgGpsLat')?.value || state.settings.gps_lat);
-    const lng = parseFloat(document.getElementById('cfgGpsLng')?.value || state.settings.gps_lng);
-    const radius = parseFloat(document.getElementById('cfgGpsRadius')?.value || state.settings.gps_radius_meters || 250);
-    initOrUpdateAdminMap(lat, lng, radius);
-  }
     }
 
     function requestBrowserNotificationPermission() {
@@ -2186,6 +2175,7 @@ function useCurrentGpsForSettings() {
       window.print();
       setTimeout(cleanup, 1500);
     }
+
     async function handleVerifyKtaCode() {
       const codeVal = document.getElementById('ktaVerifyInput').value.trim();
       const codeLower = codeVal.toLowerCase();
@@ -2306,15 +2296,10 @@ function useCurrentGpsForSettings() {
       document.getElementById('cfgMarquee').value = state.settings.marquee_text || '';
       document.getElementById('cfgLenteraUrl').value = state.settings.lentera_kartini_url || DEFAULT_LENTERA_URL;
       document.getElementById('cfgPresensiOpen').value = String(String(state.settings.presensi_open || 'true').toLowerCase() === 'true');
-      document.getElementById('cfgGpsLat').value = state.settings.gps_lat || '';
-      document.getElementById('cfgGpsLng').value = state.settings.gps_lng || '';
       document.getElementById('cfgGpsRadius').value = state.settings.gps_radius_meters || '250';
       document.getElementById('cfgSignerName').value = state.settings.ttd_digital_nama || 'M. Didi Amrulloh, S.Pd.';
       document.getElementById('cfgSignerRole').value = state.settings.ttd_digital_jabatan || 'Ketua / Super Admin KKG R.A. Kartini SEKBIN 1 Kecamatan Bumiayu';
-const lat = parseFloat(state.settings.gps_lat);
-const lng = parseFloat(state.settings.gps_lng);
-updateGoogleMapsPreviewLink(lat, lng);
-initOrUpdateAdminMap(lat, lng, state.settings.gps_radius_meters);
+
       const menuSelect = document.getElementById('assignMenuSelect');
       const allMenus = Object.values(MENU_VIEW_TO_KEY);
       menuSelect.innerHTML = allMenus.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
@@ -2564,15 +2549,11 @@ initOrUpdateAdminMap(lat, lng, state.settings.gps_radius_meters);
         badgeEl.classList.add('hidden');
       }
 
-      //const certQuickText = document.getElementById('certQuickStatusText');
       const cardCertTag = document.getElementById('cardCertStatusTag');
       if (certCount > 0) {
-        const latestCert = state.certificates[state.certificates.length - 1];
-        //certQuickText.textContent = `E-Sertifikat Tersedia: ${latestCert.activity_name}`;
         cardCertTag.textContent = 'Tersedia';
         cardCertTag.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
       } else {
-        //certQuickText.textContent = 'Unduh E-Sertifikat';
         cardCertTag.textContent = 'Sertifikat';
         cardCertTag.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-600 border border-amber-200';
       }
@@ -3667,8 +3648,8 @@ initOrUpdateAdminMap(lat, lng, state.settings.gps_radius_meters);
         marquee_text: document.getElementById('cfgMarquee').value.trim(),
         lentera_kartini_url: document.getElementById('cfgLenteraUrl').value.trim() || DEFAULT_LENTERA_URL,
         presensi_open: document.getElementById('cfgPresensiOpen').value,
-       gps_lat: (document.getElementById('cfgGpsLat')?.value || '').trim() || String(state.settings?.gps_lat || ''),
-      gps_lng: (document.getElementById('cfgGpsLng')?.value || '').trim() || String(state.settings?.gps_lng || ''),
+        gps_lat: String(state.settings?.gps_lat || ''),
+        gps_lng: String(state.settings?.gps_lng || ''),
         gps_radius_meters: document.getElementById('cfgGpsRadius').value.trim(),
         updated_by: state.user.nama_asli || 'Super Admin'
       };
