@@ -1708,6 +1708,12 @@ function useCurrentGpsForSettings() {
       const chev = document.getElementById('superAdminPanelChevron');
       body.classList.toggle('hidden');
       chev.textContent = body.classList.contains('hidden') ? '▼' : '▲';
+      if (!body.classList.contains('hidden')) {
+    const lat = parseFloat(document.getElementById('cfgGpsLat')?.value || state.settings.gps_lat);
+    const lng = parseFloat(document.getElementById('cfgGpsLng')?.value || state.settings.gps_lng);
+    const radius = parseFloat(document.getElementById('cfgGpsRadius')?.value || state.settings.gps_radius_meters || 250);
+    initOrUpdateAdminMap(lat, lng, radius);
+  }
     }
 
     function requestBrowserNotificationPermission() {
@@ -2341,7 +2347,10 @@ function useCurrentGpsForSettings() {
       document.getElementById('cfgGpsRadius').value = state.settings.gps_radius_meters || '250';
       document.getElementById('cfgSignerName').value = state.settings.ttd_digital_nama || 'M. Didi Amrulloh, S.Pd.';
       document.getElementById('cfgSignerRole').value = state.settings.ttd_digital_jabatan || 'Ketua / Super Admin KKG R.A. Kartini SEKBIN 1 Kecamatan Bumiayu';
-
+const lat = parseFloat(state.settings.gps_lat);
+const lng = parseFloat(state.settings.gps_lng);
+updateGoogleMapsPreviewLink(lat, lng);
+initOrUpdateAdminMap(lat, lng, state.settings.gps_radius_meters);
       const menuSelect = document.getElementById('assignMenuSelect');
       const allMenus = Object.values(MENU_VIEW_TO_KEY);
       menuSelect.innerHTML = allMenus.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
