@@ -436,45 +436,9 @@
         oninput="syncMapCircleFromInputs()"
         class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
     </div>
-    <div>
-      <label class="block text-indigo-200 font-semibold mb-1">Latitude GPS</label>
-      <input id="cfgGpsLat" type="text" placeholder="-7.253500"
-        oninput="syncMapCircleFromInputs()"
-        class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
-    </div>
-    <div>
-      <label class="block text-indigo-200 font-semibold mb-1">Longitude GPS</label>
-      <input id="cfgGpsLng" type="text" placeholder="109.012800"
-        oninput="syncMapCircleFromInputs()"
-        class="w-full px-3 py-2 rounded-xl bg-indigo-900/80 border border-indigo-700 text-white" />
-    </div>
   </div>
 
-  <div class="bg-indigo-950/70 border border-indigo-800 rounded-xl p-2.5 space-y-2">
-    <div class="flex gap-2">
-      <input id="cfgMapsPaste" type="text"
-        placeholder="Tempel link Google Maps atau 'lat, lng' lalu klik Terapkan"
-        class="flex-1 px-2.5 py-1.5 rounded-lg bg-indigo-900 border border-indigo-700 text-white text-[11px]" />
-      <button type="button" onclick="applyMapsInputToCoords()"
-        class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-[11px] shrink-0">
-        Terapkan
-      </button>
     </div>
-    <div class="flex flex-wrap gap-2">
-      <button type="button" onclick="useCurrentGpsForSettings()"
-        class="px-2.5 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-white font-semibold text-[11px]">
-        📍 Ambil GPS Saat Ini
-      </button>
-      <a id="cfgGoogleMapsLink" href="https://www.google.com/maps?q=-7.2535,109.0128" target="_blank" rel="noopener"
-        class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">
-        🗺️ Buka di Google Maps ↗
-      </a>
-    </div>
-    <div id="adminGpsMap" class="w-full h-44 rounded-lg overflow-hidden border border-indigo-700 bg-slate-900"></div>
-    <p class="text-[10px] text-indigo-300">
-      Klik peta atau geser pin untuk menentukan titik presensi; lingkaran menunjukkan radius validasi.
-    </p>
-  </div>
 
   <button type="submit"
     class="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
@@ -3703,8 +3667,8 @@ initOrUpdateAdminMap(lat, lng, state.settings.gps_radius_meters);
         marquee_text: document.getElementById('cfgMarquee').value.trim(),
         lentera_kartini_url: document.getElementById('cfgLenteraUrl').value.trim() || DEFAULT_LENTERA_URL,
         presensi_open: document.getElementById('cfgPresensiOpen').value,
-        gps_lat: document.getElementById('cfgGpsLat').value.trim(),
-        gps_lng: document.getElementById('cfgGpsLng').value.trim(),
+       gps_lat: (document.getElementById('cfgGpsLat')?.value || '').trim() || String(state.settings?.gps_lat || ''),
+      gps_lng: (document.getElementById('cfgGpsLng')?.value || '').trim() || String(state.settings?.gps_lng || ''),
         gps_radius_meters: document.getElementById('cfgGpsRadius').value.trim(),
         updated_by: state.user.nama_asli || 'Super Admin'
       };
