@@ -21,6 +21,8 @@
       animation-play-state: paused;
     }
     #printArea { display: none; }
+    .print-sign { display: none; }
+    @media print { .print-sign { display: block; } }
     @media print {
       body.printing-area > *:not(#printArea) { display: none !important; }
       body.printing-area #printArea { display: block !important; padding: 8mm; }
@@ -385,33 +387,19 @@
         </form>
 
         <form onsubmit="handleSaveOfficialSignaturesSubmit(event)" class="bg-indigo-900/60 border border-indigo-800 rounded-xl p-3.5 space-y-2.5 text-xs">
-          <h5 class="font-bold text-amber-300">3. Kop Surat, Tanda Tangan Digital & Stempel Basah Resmi</h5>
+          <h5 class="font-bold text-amber-300">3. Penandatangan Resmi, Tanda Tangan Digital & Stempel</h5>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-indigo-200 mb-1">Nama Penandatangan Resmi</label>
-              <input id="cfgSignerName" type="text"
-                class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" />
-            </div>
-            <div>
-              <label class="block text-indigo-200 mb-1">Jabatan Penandatangan</label>
-              <input id="cfgSignerRole" type="text"
-                class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" />
-            </div>
-            <div>
-              <label class="block text-indigo-200 mb-1">Insert Tanda Tangan Digital (Gambar/PNG)</label>
-              <input id="cfgSigFile" type="file" accept="image/*"
-                class="w-full px-2 py-1.5 rounded-xl bg-indigo-950 border border-indigo-700 text-white text-[11px]" />
-            </div>
-            <div>
-              <label class="block text-indigo-200 mb-1">Insert Stempel Basah KKG (Gambar/PNG)</label>
-              <input id="cfgStampFile" type="file" accept="image/*"
-                class="w-full px-2 py-1.5 rounded-xl bg-indigo-950 border border-indigo-700 text-white text-[11px]" />
-            </div>
+            <div><label class="block text-indigo-200 mb-1">Nama Ketua</label><input id="cfgKetuaNama" type="text" class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" /></div>
+            <div><label class="block text-indigo-200 mb-1">Nama Sekretaris</label><input id="cfgSekNama" type="text" class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" /></div>
+            <div><label class="block text-indigo-200 mb-1">NIP Ketua</label><input id="cfgKetuaNip" type="text" class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" /></div>
+            <div><label class="block text-indigo-200 mb-1">NIP Sekretaris</label><input id="cfgSekNip" type="text" class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" /></div>
+            <div><label class="block text-indigo-200 mb-1">Jabatan Ketua</label><input id="cfgKetuaJabatan" type="text" class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" /></div>
+            <div><label class="block text-indigo-200 mb-1">Jabatan Sekretaris</label><input id="cfgSekJabatan" type="text" class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" /></div>
+            <div><label class="block text-indigo-200 mb-1">Tanda Tangan Ketua (PNG)</label><input id="cfgSigFile" type="file" accept="image/*" class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" /></div>
+            <div><label class="block text-indigo-200 mb-1">Tanda Tangan Sekretaris (PNG)</label><input id="cfgSekSigFile" type="file" accept="image/*" class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" /></div>
+            <div><label class="block text-indigo-200 mb-1">Stempel KKG (PNG)</label><input id="cfgStampFile" type="file" accept="image/*" class="w-full px-3 py-2 rounded-xl bg-indigo-950 border border-indigo-700 text-white" /></div>
           </div>
-          <button type="submit"
-            class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold">
-            Simpan TTD Digital & Stempel Basah
-          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold">Simpan Penandatangan & Stempel</button>
         </form>
 
         <form id="settingsForm" onsubmit="handleSaveSettings(event)" class="space-y-3 text-xs">
@@ -492,7 +480,7 @@
                 class="font-extrabold text-sm text-sky-950 hover:underline">
                 Lentera Kartini ↗
               </a>
-              <a href="https://zonarimba89-boop.github.io/lenterakartini" target="_blank" rel="noopener"
+              <a href="https://zonarimba89-boop.github.io/lenterakartini" onclick="event.preventDefault(); openExternal(state.settings.lentera_kartini_url || DEFAULT_LENTERA_URL)"
                 class="shrink-0 px-2.5 py-1 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-[11px] font-bold">
                 Buka Aplikasi
               </a>
@@ -724,6 +712,7 @@
                 </p>
                 <p id="certPreviewDate" class="text-[11px] text-slate-500">Tanggal: 17 Desember 2026</p>
                 <p id="certPreviewNumber" class="text-[10px] font-mono text-slate-400"></p>
+                <div class="sign-block text-[9px] pt-2"></div>
               </div>
             </div>
           </div>
@@ -878,6 +867,7 @@
           </form>
 
           <div id="activityReportsFolders" class="space-y-3"></div>
+          <div class="sign-block print-sign text-[11px]"></div>
         </div>
 
         <!-- 5. LAPORAN KEUANGAN KKG -->
@@ -962,6 +952,7 @@
               <tbody id="financeTableBody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
+          <div class="sign-block print-sign text-[11px]"></div>
         </div>
 
         <!-- 6. SOCIAL MEDIA KKG -->
@@ -1015,6 +1006,7 @@
           </form>
 
           <div id="socialMediaCards" class="grid grid-cols-1 gap-3"></div>
+          <div class="sign-block print-sign text-[11px]"></div>
         </div>
 
         <!-- 7. PRESENSI KEHADIRAN KKG + DAFTAR HADIR RESMI -->
@@ -1100,26 +1092,9 @@
 
             <div id="attendanceListSummary" class="space-y-2 text-xs"></div>
 
-            <div class="pt-4 border-t border-slate-200 flex justify-end">
-              <div class="relative w-64 text-center text-xs space-y-1">
-                <p id="officialSignDateLine" class="text-[11px] text-slate-600">Bumiayu, <span id="attSignDateVal">17 Desember 2026</span></p>
-                <p id="officialSignerRoleLine" class="font-bold text-slate-800">Ketua / Super Admin KKG R.A. Kartini SEKBIN 1 Kecamatan Bumiayu</p>
-
-                <div class="relative h-20 flex items-center justify-center my-1">
-                  <img id="officialStampImg" src="" alt="Stempel Basah"
-                    class="hidden w-20 h-20 object-contain opacity-80 -ml-10 mix-blend-multiply" />
-                  <img id="officialSignatureImg" src="" alt="Tanda Tangan Digital"
-                    class="hidden h-14 object-contain -ml-6" />
-                  <span id="officialSigFallback" class="text-[10px] italic text-slate-400">
-                    [TTD Digital & Stempel Basah Resmi]
-                  </span>
-                </div>
-
-                <p id="officialSignerNameLine" class="font-extrabold text-slate-900 underline">M. Didi Amrulloh, S.Pd.</p>
-                <p class="text-[10px] text-emerald-700 font-semibold">
-                  ✓ Waktu & keaslian tercatat pada sistem Rumah Kartini
-                </p>
-              </div>
+            <div class="pt-4 border-t border-slate-200 text-[11px]">
+              <p class="text-right text-slate-600">Bumiayu, <span id="attSignDateVal"></span></p>
+              <div class="sign-block"></div>
             </div>
           </div>
         </div>
@@ -1230,6 +1205,7 @@
           </div>
           <img id="ktaQrCodeImg" src="" alt="QR Keaslian KTA" class="w-16 h-16 rounded-lg border border-slate-200 shrink-0" />
         </div>
+        <div class="sign-block bg-white rounded-xl p-1 text-[7px]"></div>
       </div>
 
       <div class="flex gap-2">
@@ -1808,6 +1784,27 @@ Kecamatan Bumiayu</p>
       } catch (_) {}
     }
 
+    // ===== TOKEN SESI (wajib dikirim ke Code.gs setelah login) =====
+    const TOKEN_KEY = 'rumah_kartini_token_v1';
+    let sessionToken = '';
+    try { sessionToken = localStorage.getItem(TOKEN_KEY) || ''; } catch (_) {}
+
+    function setToken(t) {
+      sessionToken = t || '';
+      try {
+        if (t) localStorage.setItem(TOKEN_KEY, t);
+        else localStorage.removeItem(TOKEN_KEY);
+      } catch (_) {}
+    }
+
+    // Simpan token pada data sidik jari akun yang sedang masuk
+    function linkTokenToPasskey() {
+      if (!state.user || !sessionToken) return;
+      getSavedPasskeys()
+        .filter((x) => x.nama_akun === state.user.nama_akun)
+        .forEach((x) => savePasskeyRecord(Object.assign({}, x, { token: sessionToken })));
+    }
+
     async function apiGet(action, extraQuery = '') {
       const url = `${GAS_WEB_APP_URL}?action=${encodeURIComponent(action)}${extraQuery}&_t=${Date.now()}`;
       const res = await fetch(url);
@@ -1815,13 +1812,19 @@ Kecamatan Bumiayu</p>
     }
 
     async function apiPost(payload) {
-      const merged = Object.assign({}, getActorIdentityPayload_(), payload);
+      const merged = Object.assign({ token: sessionToken }, getActorIdentityPayload_(), payload);
       const res = await fetch(GAS_WEB_APP_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(merged)
       });
-      return res.json();
+      const result = await res.json();
+      if (state.user && String(result.message || '').startsWith('Sesi berakhir')) {
+        setToken('');
+        handleLogout();
+        showAuthAlert(result.message);
+      }
+      return result;
     }
 
     function showAuthAlert(msg, isError = true) {
@@ -1869,7 +1872,9 @@ Kecamatan Bumiayu</p>
       try {
         const result = await apiPost({ action: 'login', identifier, password });
         if (result.status === 'ok' && result.user) {
+          setToken(result.token);
           state.user = result.user;
+          linkTokenToPasskey();
           loadUserNotifPrefs_();
           if (result.bootstrap) applyBootstrap(result.bootstrap);
           enterPortal();
@@ -1909,7 +1914,9 @@ Kecamatan Bumiayu</p>
       try {
         const result = await apiPost(payload);
         if (result.status === 'ok' && result.user) {
+          setToken(result.token);
           state.user = result.user;
+          linkTokenToPasskey();
           loadUserNotifPrefs_();
           if (result.bootstrap) applyBootstrap(result.bootstrap);
           enterPortal();
@@ -1954,67 +1961,67 @@ Kecamatan Bumiayu</p>
       localStorage.setItem(PASSKEY_STORAGE_KEY, JSON.stringify(list));
     }
 
-    async function promptBiometricVerificationOnDevice(labelText) {
-      if (!window.PublicKeyCredential || !navigator.credentials) {
-        return confirm(`${labelText}\n\nKonfirmasi verifikasi sidik jari / biometrik HP untuk melanjutkan?`);
+    async function biometricSupported() {
+      if (/; wv\)/.test(navigator.userAgent)) return false; // aplikasi APK (WebView)
+      if (!window.PublicKeyCredential || !navigator.credentials) return false;
+      try {
+        return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+      } catch (_) {
+        return false;
       }
-      const saved = getSavedPasskeys();
-      const challenge = crypto.getRandomValues(new Uint8Array(32));
+    }
 
-      if (saved.length > 0) {
-        const allowCredentials = saved.map((item) => ({
-          type: 'public-key',
-          id: fromBase64Url(item.credentialId)
-        }));
-        const assertion = await navigator.credentials.get({
-          publicKey: {
-            challenge,
-            allowCredentials,
-            userVerification: 'required',
-            timeout: 60000
-          }
-        });
-        return Boolean(assertion);
-      }
-
-      const userHandle = new TextEncoder().encode(String(state.user?.nama_akun || state.user?.id || 'presensi_kkg'));
+    async function createPasskey() {
+      const akun = String(state.user.nama_akun || state.user.id);
       const credential = await navigator.credentials.create({
         publicKey: {
-          challenge,
-          rp: { name: 'Rumah Kartini KKG R.A. Kartini SEKBIN 1 Kecamatan Bumiayu' },
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
+          rp: { name: 'Rumah Kartini' },
           user: {
-            id: userHandle,
-            name: String(state.user?.nama_akun || state.user?.nama_asli || 'anggota'),
-            displayName: String(state.user?.nama_asli || labelText || 'Presensi KKG')
+            id: new TextEncoder().encode(String(state.user.id || akun).slice(0, 60)),
+            name: akun,
+            displayName: String(state.user.nama_asli || akun)
           },
           pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-          authenticatorSelection: {
-            authenticatorAttachment: 'platform',
-            userVerification: 'required'
-          },
+          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
           timeout: 60000
         }
       });
+      if (!credential) return false;
+      const others = getSavedPasskeys().filter((x) => x.nama_akun !== state.user.nama_akun);
+      localStorage.setItem(PASSKEY_STORAGE_KEY, JSON.stringify(others));
+      savePasskeyRecord({
+        credentialId: toBase64Url(credential.rawId),
+        nama_akun: state.user.nama_akun || '',
+        nama_asli: state.user.nama_asli || '',
+        token: sessionToken
+      });
+      updateFingerprintBadge();
+      return true;
+    }
 
-      if (credential) {
-        savePasskeyRecord({
-          credentialId: toBase64Url(credential.rawId),
-          nama_akun: state.user?.nama_akun || '',
-          nama_asli: state.user?.nama_asli || ''
-        });
-        updateFingerprintBadge();
-        return true;
-      }
-      return false;
+    async function promptBiometricVerificationOnDevice() {
+      const mine = getSavedPasskeys().filter((x) => x.nama_akun === state.user.nama_akun);
+      if (!mine.length) return createPasskey();
+      const assertion = await navigator.credentials.get({
+        publicKey: {
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
+          allowCredentials: mine.map((x) => ({ type: 'public-key', id: fromBase64Url(x.credentialId) })),
+          userVerification: 'required',
+          timeout: 60000
+        }
+      });
+      return Boolean(assertion);
     }
 
     async function enrollFingerprintForCurrentUser() {
       if (!state.user) return;
+      if (!(await biometricSupported())) {
+        alert('Sidik jari tidak bisa dipakai di sini. Aplikasi APK jenis WebView tidak mendukungnya. Buka lewat Google Chrome dan pastikan kunci layar sidik jari HP sudah aktif.');
+        return;
+      }
       try {
-        const ok = await promptBiometricVerificationOnDevice('Aktivasi Sidik Jari HP');
-        if (ok) {
-          alert('Sidik jari HP berhasil diaktifkan untuk akun ini.');
-        }
+        if (await createPasskey()) alert('Sidik jari HP berhasil diaktifkan untuk akun ini.');
       } catch (err) {
         alert('Gagal mengaktifkan sidik jari HP: ' + (err.message || err));
       }
@@ -2057,6 +2064,12 @@ Kecamatan Bumiayu</p>
         const credId = toBase64Url(assertion.rawId);
         const matchedRecord = saved.find((x) => x.credentialId === credId) || saved[0];
 
+        if (!matchedRecord.token) {
+          showAuthAlert('Masuk sekali dengan password untuk mengaktifkan ulang sidik jari.');
+          return;
+        }
+        setToken(matchedRecord.token);
+
         const res = await apiPost({
           action: 'passkeyLogin',
           nama_akun: matchedRecord.nama_akun,
@@ -2094,6 +2107,7 @@ Kecamatan Bumiayu</p>
     }
 
     function handleLogout() {
+      setToken(''); // sidik jari menyimpan salinan tokennya sendiri
       state.user = null;
       state.uploadedKtaPhotoDataUrl = '';
       ['memberCertNama', 'memberCertNip', 'memberCertSekolah', 'attNama', 'attNip', 'attSekolah', 'loginPassword']
@@ -2163,59 +2177,54 @@ Kecamatan Bumiayu</p>
       });
     }
 
-    async function handleQuickPhotoUpload(input) {
-      if (!input.files || !input.files[0] || !state.user) return;
-      const file = input.files[0];
-      const dataUrl = await readFileAsDataUrl(file);
-      state.uploadedKtaPhotoDataUrl = dataUrl;
-      state.user.photo_url = dataUrl;
-      renderAllViews();
+    // Perkecil gambar agar unggahan cepat dan tidak gagal
+    async function shrinkImage(file, max, type) {
+      const src = await readFileAsDataUrl(file);
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(1, max / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * k);
+          c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL(type, 0.85));
+        };
+        img.onerror = () => reject(new Error('Format gambar tidak didukung.'));
+        img.src = src;
+      });
+    }
 
+    async function savePhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file || !state.user) return;
       try {
+        const dataUrl = await shrinkImage(file, 800, 'image/jpeg');
+        state.uploadedKtaPhotoDataUrl = dataUrl;
+        renderAllViews();
         const res = await apiPost({
           action: 'uploadMemberPhoto',
           id: state.user.id || '',
           nama_akun: state.user.nama_akun || '',
           nama_asli: state.user.nama_asli || '',
           photo_base64: dataUrl,
-          photo_filename: file.name,
-          photo_mime: file.type
+          photo_filename: 'Foto_' + (state.user.id || 'anggota') + '.jpg',
+          photo_mime: 'image/jpeg'
         });
-        if (res.status === 'ok') {
-          if (res.user) state.user = Object.assign({}, state.user, res.user);
-          if (res.photo_url) state.user.photo_url = res.photo_url;
-          renderAllViews();
-        }
-      } catch (_) {}
+        if (res.status !== 'ok') throw new Error(res.message || 'Server menolak.');
+        state.user = Object.assign({}, state.user, res.user, { photo_url: res.photo_url });
+        renderAllViews();
+        alert('Foto berhasil disimpan.');
+      } catch (err) {
+        state.uploadedKtaPhotoDataUrl = '';
+        if (state.user) renderAllViews();
+        alert('Foto BELUM tersimpan: ' + err.message);
+      } finally {
+        input.value = '';
+      }
     }
-
-    async function handleKtaPhotoUpload(input) {
-      if (!input.files || !input.files[0] || !state.user) return;
-      const file = input.files[0];
-      const dataUrl = await readFileAsDataUrl(file);
-      state.uploadedKtaPhotoDataUrl = dataUrl;
-      state.user.photo_url = dataUrl;
-      renderKtaModal();
-      renderAllViews();
-
-      try {
-        const res = await apiPost({
-          action: 'uploadMemberPhoto',
-          id: state.user.id || '',
-          nama_akun: state.user.nama_akun || '',
-          nama_asli: state.user.nama_asli || '',
-          photo_base64: dataUrl,
-          photo_filename: file.name,
-          photo_mime: file.type
-        });
-        if (res.status === 'ok') {
-          if (res.user) state.user = Object.assign({}, state.user, res.user);
-          if (res.photo_url) state.user.photo_url = res.photo_url;
-          renderKtaModal();
-          renderAllViews();
-        }
-      } catch (_) {}
-    }
+    const handleQuickPhotoUpload = savePhoto;
+    const handleKtaPhotoUpload = savePhoto;
 
     function openKtaModal() {
       renderKtaModal();
@@ -2357,8 +2366,8 @@ Kecamatan Bumiayu</p>
 
     async function refreshFromServer() {
       try {
-        const res = await apiGet('getBootstrap');
-        if (res.status === 'ok' && res.data) {
+        const res = await apiPost({ action: 'getBootstrap' });
+        if (res.status === 'ok' && res.data && state.user) {
           applyBootstrap(res.data);
         }
       } catch (_) {}
@@ -2390,8 +2399,7 @@ Kecamatan Bumiayu</p>
       setField('cfgLenteraUrl', state.settings.lentera_kartini_url || DEFAULT_LENTERA_URL);
       setField('cfgPresensiOpen', String(String(state.settings.presensi_open || 'true').toLowerCase() === 'true'));
       setField('cfgGpsRadius', state.settings.gps_radius_meters || '250');
-      setField('cfgSignerName', state.settings.ttd_digital_nama || 'M. Didi Amrulloh, S.Pd.');
-      setField('cfgSignerRole', state.settings.ttd_digital_jabatan || 'Ketua / Super Admin KKG R.A. Kartini SEKBIN 1 Kecamatan Bumiayu');
+      SIGNER_FIELDS.forEach(([id, key]) => setField(id, String(state.settings[key] || '')));
 
       if (pendingGps) Object.assign(state.settings, pendingGps);
       showGpsText();
@@ -2422,7 +2430,8 @@ Kecamatan Bumiayu</p>
                   <p class="font-bold text-white truncate">${escapeHtml(u.nama_asli)}</p>
                   <p class="text-[10px] text-indigo-300 truncate">${escapeHtml(u.asal_sekolah || '')} • ${escapeHtml(currentRole)}</p>
                 </div>
-                <select onchange="handleSetUserRoleChange('${escapeHtml(u.id)}', '${escapeHtml(u.nama_asli)}', this.value)"
+                <select data-uid="${escapeHtml(u.id)}" data-nama="${escapeHtml(u.nama_asli)}"
+                  onchange="handleSetUserRoleChange(this.dataset.uid, this.dataset.nama, this.value)"
                   class="px-2 py-1 rounded bg-indigo-900 border border-indigo-700 text-white text-[11px] font-semibold">
                   <option value="MEMBER" ${currentRole === 'MEMBER' ? 'selected' : ''}>Anggota</option>
                   <option value="ADMIN" ${currentRole === 'ADMIN' ? 'selected' : ''}>Admin</option>
@@ -2434,51 +2443,58 @@ Kecamatan Bumiayu</p>
         : '<p class="text-indigo-300">Belum ada daftar anggota lain di sheet Users.</p>';
     }
 
+    const SIGNER_FIELDS = [
+      ['cfgKetuaNama', 'ketua_nama'], ['cfgKetuaNip', 'ketua_nip'], ['cfgKetuaJabatan', 'ketua_jabatan'],
+      ['cfgSekNama', 'sekretaris_nama'], ['cfgSekNip', 'sekretaris_nip'], ['cfgSekJabatan', 'sekretaris_jabatan']
+    ];
+
+    // Ketua di kiri, stempel di tengah, sekretaris di kanan
+    function signatureBlockHtml() {
+      const st = state.settings;
+      const pic = (url, h) => url ? `<img src="${escapeHtml(driveImg(url))}" alt="" style="height:${h}px;margin:0 auto;display:block;object-fit:contain">` : '';
+      const person = (title, name, nip, sig) => `
+        <td style="width:37%;vertical-align:bottom;text-align:center">
+          <div>${escapeHtml(title)}</div>
+          <div style="height:48px">${pic(sig, 48)}</div>
+          <div style="font-weight:bold;text-decoration:underline">${escapeHtml(name || '................')}</div>
+          <div>NIP. ${escapeHtml(String(nip || '-').replace(/^'/, ''))}</div>
+        </td>`;
+      return `<table style="width:100%;table-layout:fixed;color:#0f172a"><tr>
+        ${person(st.ketua_jabatan || 'Ketua', st.ketua_nama, st.ketua_nip, st.ttd_ketua_image_url)}
+        <td style="width:26%;vertical-align:middle;text-align:center">${pic(st.stempel_basah_image_url, 64)}</td>
+        ${person(st.sekretaris_jabatan || 'Sekretaris', st.sekretaris_nama, st.sekretaris_nip, st.ttd_sekretaris_image_url)}
+      </tr></table>`;
+    }
+
+    function renderSignatureBlocks() {
+      const html = signatureBlockHtml();
+      document.querySelectorAll('.sign-block').forEach((el) => { el.innerHTML = html; });
+    }
+
     async function handleSaveOfficialSignaturesSubmit(e) {
       e.preventDefault();
       if (!isSuperAdmin()) return;
-
-      const signerName = document.getElementById('cfgSignerName').value.trim();
-      const signerRole = document.getElementById('cfgSignerRole').value.trim();
-      const sigFile = document.getElementById('cfgSigFile').files?.[0];
-      const stampFile = document.getElementById('cfgStampFile').files?.[0];
-
-      const payload = {
-        action: 'saveOfficialSignatures',
-        ttd_digital_nama: signerName,
-        ttd_digital_jabatan: signerRole,
-        updated_by: state.user.nama_asli || 'Super Admin'
-      };
-
-      if (sigFile) {
-        const sigData = await readFileAsDataUrl(sigFile);
-        state.uploadedSigDataUrl = sigData;
-        state.settings.ttd_digital_image_url = sigData;
-        payload.ttd_digital_base64 = sigData;
-        payload.ttd_digital_filename = sigFile.name;
-        payload.ttd_digital_mime = sigFile.type;
-      }
-      if (stampFile) {
-        const stampData = await readFileAsDataUrl(stampFile);
-        state.uploadedStampDataUrl = stampData;
-        state.settings.stempel_basah_image_url = stampData;
-        payload.stempel_basah_base64 = stampData;
-        payload.stempel_basah_filename = stampFile.name;
-        payload.stempel_basah_mime = stampFile.type;
-      }
-
-      state.settings.ttd_digital_nama = signerName;
-      state.settings.ttd_digital_jabatan = signerRole;
-      renderAllViews();
-
+      const payload = { action: 'saveOfficialSignatures' };
+      SIGNER_FIELDS.forEach(([id, key]) => { payload[key] = document.getElementById(id).value.trim(); });
+      const files = [['cfgSigFile', 'ttd_ketua'], ['cfgSekSigFile', 'ttd_sekretaris'], ['cfgStampFile', 'stempel_basah']];
       try {
-        const res = await apiPost(payload);
-        if (res.status === 'ok' && res.settings) {
-          state.settings = Object.assign({}, state.settings, res.settings);
-          renderAllViews();
+        for (const [id, name] of files) {
+          const file = document.getElementById(id).files?.[0];
+          if (!file) continue;
+          payload[name + '_base64'] = await shrinkImage(file, 600, 'image/png');
+          payload[name + '_filename'] = name + '.png';
+          payload[name + '_mime'] = 'image/png';
         }
-      } catch (_) {}
-      alert('Tanda tangan digital & stempel basah berhasil disimpan.');
+        const res = await apiPost(payload);
+        if (res.status !== 'ok') throw new Error(res.message || 'Server menolak.');
+        state.settings = Object.assign({}, state.settings, res.settings);
+        SIGNER_FIELDS.forEach(([id]) => { delete document.getElementById(id).dataset.dirty; });
+        files.forEach(([id]) => { document.getElementById(id).value = ''; });
+        renderAllViews();
+        alert('Penandatangan & stempel berhasil disimpan.');
+      } catch (err) {
+        alert('Belum tersimpan: ' + err.message);
+      }
     }
 
     async function handleSetUserRoleChange(userId, namaAsli, nextRole) {
@@ -2492,8 +2508,9 @@ Kecamatan Bumiayu</p>
       if (res.status === 'ok' && Array.isArray(res.users)) {
         state.users = res.users;
       } else {
-        const idx = state.users.findIndex((u) => u.id === userId || u.nama_asli === namaAsli);
-        if (idx > -1) state.users[idx].role = nextRole;
+        renderSuperAdminControls();
+        alert(res.message || 'Gagal mengubah status.');
+        return;
       }
       renderSuperAdminControls();
       alert(`Status ${namaAsli} diubah menjadi ${nextRole}.`);
@@ -2518,10 +2535,8 @@ Kecamatan Bumiayu</p>
       if (res.status === 'ok' && Array.isArray(res.menuAdmins)) {
         state.menuAdmins = res.menuAdmins;
       } else {
-        const idx = state.menuAdmins.findIndex((m) => m.menu_name === menuName);
-        const item = { menu_name: menuName, admin_name: adminName, admin_account: adminAccount };
-        if (idx > -1) state.menuAdmins[idx] = item;
-        else state.menuAdmins.push(item);
+        alert(res.message || 'Gagal menunjuk admin menu.');
+        return;
       }
       renderAllViews();
       alert(`Admin menu "${menuName}" ditetapkan kepada ${adminName}.`);
@@ -2547,30 +2562,7 @@ Kecamatan Bumiayu</p>
       }
       document.getElementById('kopAlamatText').textContent =
         state.settings.kop_surat_alamat || 'Sekretariat Sekbin 1 Kecamatan Bumiayu, Kabupaten Brebes, Jawa Tengah';
-      document.getElementById('officialSignerNameLine').textContent =
-        state.settings.ttd_digital_nama || 'M. Didi Amrulloh, S.Pd.';
-      document.getElementById('officialSignerRoleLine').textContent =
-        state.settings.ttd_digital_jabatan || 'Ketua / Super Admin KKG R.A. Kartini SEKBIN 1 Kecamatan Bumiayu';
-
-      const sigImg = document.getElementById('officialSignatureImg');
-      const stampImg = document.getElementById('officialStampImg');
-      const sigFb = document.getElementById('officialSigFallback');
-      const finalSig = state.uploadedSigDataUrl || state.settings.ttd_digital_image_url || '';
-      const finalStamp = state.uploadedStampDataUrl || state.settings.stempel_basah_image_url || '';
-
-      if (finalSig) {
-        sigImg.src = driveImg(finalSig);
-        sigImg.classList.remove('hidden');
-      } else {
-        sigImg.classList.add('hidden');
-      }
-      if (finalStamp) {
-        stampImg.src = driveImg(finalStamp);
-        stampImg.classList.remove('hidden');
-      } else {
-        stampImg.classList.add('hidden');
-      }
-      sigFb.classList.toggle('hidden', Boolean(finalSig || finalStamp));
+      renderSignatureBlocks();
 
       const isOpen = String(state.settings.presensi_open || 'true').toLowerCase() === 'true';
       const pBadge = document.getElementById('presensiStatusBadge');
@@ -2685,10 +2677,22 @@ Kecamatan Bumiayu</p>
       renderKtaModal();
     }
 
+    // Di APK, tab baru sering tidak terbuka, jadi buka di layar yang sama
+    function openExternal(url) {
+      if (/; wv\)/.test(navigator.userAgent)) location.href = url;
+      else window.open(url, '_blank', 'noopener');
+    }
+    ['lenteraDirectLink', 'lenteraViewLinkBtn'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        e.preventDefault();
+        openExternal(e.currentTarget.href);
+      });
+    });
+
     function openMenuView(viewKey) {
       if (viewKey === 'lentera_kartini') {
         const url = state.settings.lentera_kartini_url || DEFAULT_LENTERA_URL;
-        window.open(url, '_blank', 'noopener');
+        openExternal(url);
         return;
       }
       if (viewKey === 'kta') {
@@ -2953,6 +2957,7 @@ Kecamatan Bumiayu</p>
         existingMap[item.key] = item.role;
       });
 
+      const manualRows = state.roleAssignments.filter((r) => String(r.key).startsWith('MANUAL-'));
       state.roleAssignments = state.attendance.map((att, idx) => {
         const key = att.id || `${att.nama_lengkap}_${idx}`;
         return {
@@ -2964,7 +2969,7 @@ Kecamatan Bumiayu</p>
           asal_sekolah: att.asal_sekolah || '',
           role: existingMap[key] || att.peran_kegiatan || 'Peserta'
         };
-      });
+      }).concat(manualRows);
     }
 
     function addManualRoleRow() {
@@ -3580,6 +3585,25 @@ Kecamatan Bumiayu</p>
       `).join('');
     }
 
+    function getPosition(options) {
+      return new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, options));
+    }
+
+    // Coba GPS akurat dulu, lalu lokasi jaringan bila terlalu lama
+    async function readLocation() {
+      if (!navigator.geolocation) return null;
+      try {
+        return await getPosition({ enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+      } catch (err) {
+        if (err.code === 1) return null; // izin ditolak
+        try {
+          return await getPosition({ enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
+        } catch (_) {
+          return null;
+        }
+      }
+    }
+
     async function handleSubmitAttendance(e) {
       e.preventDefault();
       const isOpen = String(state.settings.presensi_open || 'true').toLowerCase() === 'true';
@@ -3588,83 +3612,59 @@ Kecamatan Bumiayu</p>
         return;
       }
 
-      const namaLengkap = document.getElementById('attNama').value.trim();
-      const jabatanVal = document.getElementById('attJabatan').value;
-
-      const hasFingerprint = Boolean(window.PublicKeyCredential && navigator.credentials);
-      let biometricOk = false;
-      try {
-        biometricOk = await promptBiometricVerificationOnDevice(`Presensi Kehadiran: ${namaLengkap}`);
-      } catch (err) {
-        alert('Verifikasi sidik jari HP dibatalkan atau gagal: ' + (err.message || err));
-        return;
-      }
-
-      if (!biometricOk) {
-        alert('Verifikasi sidik jari HP diperlukan untuk mencatat presensi.');
-        return;
-      }
-
       const btn = document.getElementById('submitAttendanceBtn');
+      const label = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳</span><span>Mengambil GPS & Mencatat Presensi...</span>';
+      try {
+        let verified = false;
+        if (await biometricSupported()) {
+          try {
+            verified = await promptBiometricVerificationOnDevice();
+            if (!verified) return;
+          } catch (err) {
+            if (!['NotSupportedError', 'SecurityError'].includes(err.name)) {
+              alert('Verifikasi sidik jari dibatalkan atau gagal. Coba lagi, atau tekan "Aktifkan Sidik Jari HP" untuk mendaftar ulang.');
+              return;
+            }
+          }
+        }
 
-      const sendAttendance = async (lat, lng) => {
-        const chosenDateIso = document.getElementById('attDate').value || todayLocal();
-        const payload = {
+        btn.innerHTML = '<span>⏳</span><span>Mengambil GPS & Mencatat Presensi...</span>';
+        const pos = await readLocation();
+        if (!pos && !isSuperAdmin()) {
+          alert('Lokasi tidak terbaca. Aktifkan GPS, izinkan akses lokasi untuk aplikasi ini, lalu coba lagi.');
+          return;
+        }
+
+        const res = await apiPost({
           action: 'submitAttendance',
           activity_name: document.getElementById('attActivity').value.trim(),
-          attendance_date: chosenDateIso,
-          nama_lengkap: namaLengkap,
+          attendance_date: document.getElementById('attDate').value || todayLocal(),
+          nama_lengkap: document.getElementById('attNama').value.trim(),
           nama_akun: state.user?.nama_akun || '',
           nip: document.getElementById('attNip').value.trim(),
           asal_sekolah: document.getElementById('attSekolah').value.trim(),
-          jabatan: jabatanVal,
-          status_kehadiran: hasFingerprint ? 'Hadir (Sidik Jari HP)' : 'Hadir (Konfirmasi Manual)',
+          jabatan: document.getElementById('attJabatan').value,
           peran_kegiatan: 'Peserta',
-          biometric_verified: hasFingerprint,
-          latitude: lat,
-          longitude: lng
-        };
-        const res = await apiPost(payload);
+          biometric_verified: verified,
+          latitude: pos ? pos.coords.latitude : '',
+          longitude: pos ? pos.coords.longitude : '',
+          accuracy: pos ? pos.coords.accuracy : ''
+        });
         if (res.status === 'ok') {
           if (res.attendance) state.attendance = res.attendance;
           syncRoleAssignmentsFromAttendance();
           renderAttendanceSummary();
           renderRoleAssignmentList();
-          alert('Presensi berhasil dicatat.');
+          alert(verified ? 'Presensi berhasil dicatat.' : 'Presensi berhasil dicatat (tanpa sidik jari).');
         } else {
           alert(res.message || 'Gagal mencatat presensi.');
         }
-      };
-
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          async (pos) => {
-            try { await sendAttendance(pos.coords.latitude, pos.coords.longitude); }
-            finally {
-              btn.disabled = false;
-              btn.innerHTML = '<span>🫆</span><span>Kirim Presensi Kehadiran (Verifikasi Sidik Jari HP)</span>';
-            }
-          },
-          async () => {
-            try {
-              if (isSuperAdmin()) await sendAttendance('', '');
-              else alert('Lokasi tidak terbaca. Aktifkan GPS dan izinkan akses lokasi, lalu coba lagi.');
-            }
-            finally {
-              btn.disabled = false;
-              btn.innerHTML = '<span>🫆</span><span>Kirim Presensi Kehadiran (Verifikasi Sidik Jari HP)</span>';
-            }
-          },
-          { enableHighAccuracy: true, timeout: 8000 }
-        );
-      } else {
-        try { await sendAttendance('', ''); }
-        finally {
-          btn.disabled = false;
-          btn.innerHTML = '<span>🫆</span><span>Kirim Presensi Kehadiran (Verifikasi Sidik Jari HP)</span>';
-        }
+      } catch (err) {
+        alert('Gagal mengirim presensi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = label;
       }
     }
 
@@ -3734,9 +3734,30 @@ Kecamatan Bumiayu</p>
       `;
     }
 
-    function downloadOfficialAttendanceSheet() {
-      renderAttendanceSummary();
-      printElement(document.getElementById('attendanceListSummary').parentElement);
+    async function downloadOfficialAttendanceSheet() {
+      const btn = document.getElementById('downloadAttendanceSheetBtn');
+      const tanggal = document.getElementById('filterAttendanceDate').value || todayLocal();
+      document.getElementById('attendancePdfLink')?.remove();
+      btn.disabled = true;
+      btn.textContent = 'Membuat PDF...';
+      try {
+        const res = await apiPost({ action: 'cetakPresensi', tanggal });
+        if (res.status === 'ok' && res.url) {
+          const link = document.createElement('a');
+          link.id = 'attendancePdfLink';
+          link.href = res.url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.className = 'block w-full text-center text-xs font-bold underline text-blue-800';
+          link.textContent = '📄 Buka PDF Daftar Hadir ' + formatIndonesianDateFromIso(tanggal);
+          btn.parentElement.appendChild(link);
+        } else {
+          alert(res.message || 'Gagal membuat PDF.');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📥 Unduh / Cetak Daftar Hadir Resmi';
+      }
     }
 
     async function handleSaveSettings(e) {
@@ -3777,12 +3798,34 @@ Kecamatan Bumiayu</p>
         .replace(/"/g, '&quot;');
     }
 
+    async function resumeSession() {
+      if (!sessionToken || state.user) return;
+      showAuthAlert('Memulihkan sesi masuk...', false);
+      try {
+        const res = await apiPost({ action: 'passkeyLogin' });
+        if (res.status === 'ok' && res.user) {
+          state.user = res.user;
+          loadUserNotifPrefs_();
+          if (res.bootstrap) applyBootstrap(res.bootstrap);
+          document.getElementById('authAlert').classList.add('hidden');
+          enterPortal();
+        } else {
+          if (String(res.message || '').startsWith('Sesi berakhir')) setToken('');
+          showAuthAlert(res.message || 'Gagal memulihkan sesi.');
+        }
+      } catch (_) {
+        showAuthAlert('Tidak ada koneksi. Sesi dipulihkan otomatis saat internet kembali.');
+        window.addEventListener('online', resumeSession, { once: true });
+      }
+    }
+
     (async function initApp() {
       applyKartiniLogo();
       const todayIso = todayLocal();
       if (document.getElementById('attDate')) document.getElementById('attDate').value = todayIso;
       if (document.getElementById('finDate')) document.getElementById('finDate').value = todayIso;
       if (document.getElementById('savDate')) document.getElementById('savDate').value = todayIso;
+      document.getElementById('filterAttendanceDate').value = todayIso;
       renderSocialMedia();
       renderActivityReports();
       renderFinance();
@@ -3790,16 +3833,10 @@ Kecamatan Bumiayu</p>
       renderSavings();
 
       if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('GANTI_DENGAN_URL_WEB_APP_ANDA')) return;
-      try {
-        const res = await apiGet('getBootstrap');
-        if (res.status === 'ok' && res.data) {
-          applyBootstrap(res.data);
-        }
-      } catch (_) {}
-
       setInterval(() => {
         if (state.user) refreshFromServer();
       }, 30000);
+      await resumeSession();
     })();
   </script>
 </body>
