@@ -1985,15 +1985,10 @@ Kecamatan Bumiayu</p>
     }
     const BIOMETRIC_HELP = 'Aplikasi APK ini tidak mendukung sidik jari web. Presensi tetap bisa dikirim (tercatat "tanpa sidik jari"). Untuk sidik jari, buka Rumah Kartini lewat Google Chrome.';
 
+    // Coba saja di mana pun; kalau APK menolak, ditangani saat error
     async function biometricSupported() {
       try { if (localStorage.getItem('rk_no_fingerprint')) return false; } catch (_) {}
-      if (/; wv\)/.test(navigator.userAgent)) return false; // aplikasi APK (WebView)
-      if (!window.PublicKeyCredential || !navigator.credentials) return false;
-      try {
-        return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
-      } catch (_) {
-        return false;
-      }
+      return Boolean(window.PublicKeyCredential && navigator.credentials);
     }
 
     async function createPasskey() {
@@ -2043,7 +2038,7 @@ Kecamatan Bumiayu</p>
       if (!state.user) return;
       try { localStorage.removeItem('rk_no_fingerprint'); } catch (_) {}
       if (!(await biometricSupported())) {
-        alert(BIOMETRIC_HELP);
+        alert('Sidik jari web tidak tersedia di aplikasi/browser ini (WebAuthn tidak ada).');
         return;
       }
       try {
@@ -2051,7 +2046,7 @@ Kecamatan Bumiayu</p>
       } catch (err) {
         if (isBiometricBlocked(err)) {
           try { localStorage.setItem('rk_no_fingerprint', '1'); } catch (_) {}
-          alert(BIOMETRIC_HELP);
+          alert(BIOMETRIC_HELP + '\n\nRincian: ' + err.name + ' - ' + err.message);
         } else {
           alert('Gagal mengaktifkan sidik jari HP: ' + (err.message || err));
         }
@@ -3659,7 +3654,7 @@ Kecamatan Bumiayu</p>
           } catch (err) {
             if (isBiometricBlocked(err)) {
               try { localStorage.setItem('rk_no_fingerprint', '1'); } catch (_) {}
-            } else {
+            } else if (!(/; wv\)/.test(navigator.userAgent) && confirm('Sidik jari gagal (' + err.name + '). Kirim presensi TANPA sidik jari?'))) {
               alert('Verifikasi sidik jari dibatalkan atau gagal. Coba lagi, atau tekan "Aktifkan Sidik Jari HP" untuk mendaftar ulang.');
               return;
             }
