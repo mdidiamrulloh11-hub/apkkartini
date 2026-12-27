@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#1e3a8a" />
   <title>Rumah Kartini — KKG R.A. Kartini SEKBIN 1 Kecamatan Bumiayu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -1369,6 +1371,8 @@ Kecamatan Bumiayu</p>
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby3nimdKtcstdLoGhTxtDfcvq-b4m0DV7oRiFJktnPQclLBGfOoJiyxpVM_K4VXkEeQ7Q/exec';
     const KARTINI_LOGO_URL = './logo-kartini.jpg.jpeg';
     const PASSKEY_STORAGE_KEY = 'rumah_kartini_passkey_v1';
+    const APP_VERSION = '2026-12-27';
+    let versionWarned = false;
     const DEFAULT_LENTERA_URL = 'https://zonarimba89-boop.github.io/lenterakartini';
 
     const MENU_VIEW_TO_KEY = {
@@ -1610,20 +1614,23 @@ Kecamatan Bumiayu</p>
     });
 
     function parseLatLngFromMapsText(raw) {
-      const text = String(raw || '').trim();
+      let text = String(raw || '').trim();
+      try { text = decodeURIComponent(text); } catch (_) {}
       if (!text) return null;
-
+      const num = '(-?\\d+(?:\\.\\d+)?)';
       const patterns = [
-        /@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/,
-        /[?&](?:q|query|ll|center)=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/i,
-        /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/
+        new RegExp('!3d' + num + '!4d' + num),
+        new RegExp('[?&](?:q|query|ll|center|destination)=(?:loc:)?' + num + '[,\\s+]+' + num, 'i'),
+        new RegExp('/(?:search|place|dir)/' + num + ',[\\s+]*' + num),
+        new RegExp('@' + num + ',' + num),
+        new RegExp('^\\(?\\s*' + num + '\\s*[,;\\s]\\s*' + num + '\\s*\\)?$'),
+        /^(-?\d+,\d+)\s*[;\s]\s*(-?\d+,\d+)$/
       ];
-
       for (const re of patterns) {
         const m = text.match(re);
         if (m) {
-          const lat = parseFloat(m[1]);
-          const lng = parseFloat(m[2]);
+          const lat = parseFloat(m[1].replace(',', '.'));
+          const lng = parseFloat(m[2].replace(',', '.'));
           if (isValidLatLng(lat, lng)) return { lat, lng };
         }
       }
@@ -1703,14 +1710,21 @@ Kecamatan Bumiayu</p>
       }
     }
 
-    function applyMapsInputToCoords() {
-      const raw = document.getElementById('cfgMapsPaste')?.value || '';
-      const parsed = parseLatLngFromMapsText(raw);
+    async function applyMapsInputToCoords() {
+      const raw = (document.getElementById('cfgMapsPaste')?.value || '').trim();
+      let parsed = parseLatLngFromMapsText(raw);
+      const link = raw.match(/https?:\/\/\S+/);
+      if (!parsed && link) {
+        const res = await apiPost({ action: 'resolveMaps', url: link[0] });
+        if (res.status === 'ok') parsed = { lat: Number(res.lat), lng: Number(res.lng) };
+        else { alert(res.message || 'Link tidak bisa dibaca.'); return; }
+      }
       if (!parsed) {
-        alert('Format link/koordinat belum dikenali. Gunakan link Google Maps bertitik (@lat,lng / ?q=lat,lng) atau tulis "lat, lng".');
+        alert('Belum dikenali. Tempel link Google Maps, atau angka seperti -7.2535, 109.0128');
         return;
       }
       setCoordInputs(parsed.lat, parsed.lng, true);
+      alert('Titik dipakai. Tekan "Simpan Pengaturan Sistem" agar tersimpan.');
     }
 
     function useCurrentGpsForSettings() {
@@ -1819,6 +1833,9 @@ Kecamatan Bumiayu</p>
         body: JSON.stringify(merged)
       });
       const result = await res.json();
+      if (String(result.message || '').includes('permissionType')) {
+        result.message = 'Server masih memakai Code.gs lama. Tempel Code.gs baru lalu Deploy dengan New version.';
+      }
       if (state.user && String(result.message || '').startsWith('Sesi berakhir')) {
         setToken('');
         handleLogout();
@@ -1961,7 +1978,15 @@ Kecamatan Bumiayu</p>
       localStorage.setItem(PASSKEY_STORAGE_KEY, JSON.stringify(list));
     }
 
+    // APK tertentu menolak sidik jari web ("RP ID cannot be validated")
+    function isBiometricBlocked(err) {
+      return /RP ID|relying party/i.test(String(err?.message || '')) ||
+        ['NotSupportedError', 'SecurityError'].includes(err?.name);
+    }
+    const BIOMETRIC_HELP = 'Aplikasi APK ini tidak mendukung sidik jari web. Presensi tetap bisa dikirim (tercatat "tanpa sidik jari"). Untuk sidik jari, buka Rumah Kartini lewat Google Chrome.';
+
     async function biometricSupported() {
+      try { if (localStorage.getItem('rk_no_fingerprint')) return false; } catch (_) {}
       if (/; wv\)/.test(navigator.userAgent)) return false; // aplikasi APK (WebView)
       if (!window.PublicKeyCredential || !navigator.credentials) return false;
       try {
@@ -2016,14 +2041,20 @@ Kecamatan Bumiayu</p>
 
     async function enrollFingerprintForCurrentUser() {
       if (!state.user) return;
+      try { localStorage.removeItem('rk_no_fingerprint'); } catch (_) {}
       if (!(await biometricSupported())) {
-        alert('Sidik jari tidak bisa dipakai di sini. Aplikasi APK jenis WebView tidak mendukungnya. Buka lewat Google Chrome dan pastikan kunci layar sidik jari HP sudah aktif.');
+        alert(BIOMETRIC_HELP);
         return;
       }
       try {
         if (await createPasskey()) alert('Sidik jari HP berhasil diaktifkan untuk akun ini.');
       } catch (err) {
-        alert('Gagal mengaktifkan sidik jari HP: ' + (err.message || err));
+        if (isBiometricBlocked(err)) {
+          try { localStorage.setItem('rk_no_fingerprint', '1'); } catch (_) {}
+          alert(BIOMETRIC_HELP);
+        } else {
+          alert('Gagal mengaktifkan sidik jari HP: ' + (err.message || err));
+        }
       }
     }
 
@@ -2085,7 +2116,7 @@ Kecamatan Bumiayu</p>
           showAuthAlert(res.message || 'Autentikasi sidik jari berhasil, tetapi akun tidak ditemukan di server.');
         }
       } catch (err) {
-        showAuthAlert('Verifikasi sidik jari dibatalkan atau gagal: ' + (err.message || err));
+        showAuthAlert(/RP ID/i.test(err.message || '') ? 'APK ini tidak mendukung sidik jari. Silakan masuk dengan password.' : 'Verifikasi sidik jari dibatalkan atau gagal: ' + (err.message || err));
       }
     }
 
@@ -2319,6 +2350,10 @@ Kecamatan Bumiayu</p>
 
     function applyBootstrap(data) {
       if (!data) return;
+      if (!versionWarned && data.versi !== APP_VERSION && String(state.user?.role || '').toUpperCase() === 'SUPER ADMIN') {
+        versionWarned = true;
+        alert('Code.gs di server belum versi terbaru. Tempel Code.gs baru, lalu Deploy > Manage deployments > New version.');
+      }
       if (data.settings) state.settings = Object.assign({}, state.settings, data.settings);
       if (Array.isArray(data.users)) {
         state.users = data.users;
@@ -3622,7 +3657,9 @@ Kecamatan Bumiayu</p>
             verified = await promptBiometricVerificationOnDevice();
             if (!verified) return;
           } catch (err) {
-            if (!['NotSupportedError', 'SecurityError'].includes(err.name)) {
+            if (isBiometricBlocked(err)) {
+              try { localStorage.setItem('rk_no_fingerprint', '1'); } catch (_) {}
+            } else {
               alert('Verifikasi sidik jari dibatalkan atau gagal. Coba lagi, atau tekan "Aktifkan Sidik Jari HP" untuk mendaftar ulang.');
               return;
             }
