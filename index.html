@@ -134,8 +134,7 @@
       <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Akses Portal Rumah Kartini</h2>
-          <p class="text-xs text-slate-500 leading-snug">
-          </p>
+          <p class="text-xs text-slate-500 leading-snug"></p>
         </div>
         <div class="flex gap-1 bg-slate-100 p-1 rounded-xl text-xs font-semibold">
           <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="px-3 py-1.5 rounded-lg bg-blue-800 text-white">Masuk</button>
@@ -1438,15 +1437,6 @@ Kecamatan Bumiayu</p>
       uploadedStampDataUrl: ''
     };
 
-    function getActorIdentityPayload_() {
-      if (!state.user) return {};
-      return {
-        actor: state.user.nama_asli || state.user.nama_akun || '',
-        actor_account: state.user.nama_akun || '',
-        actor_id: state.user.id || ''
-      };
-    }
-
     function getNotifPrefStorageKey_() {
       const uKey = String(state.user?.id || state.user?.nama_akun || state.user?.nama_asli || 'guest').trim().toLowerCase();
       return `rumah_kartini_notif_pref_${uKey}`;
@@ -1553,7 +1543,6 @@ Kecamatan Bumiayu</p>
       if (el) el.textContent = `Titik: ${state.settings.gps_lat}, ${state.settings.gps_lng}${pendingGps ? ' (belum disimpan)' : ''}`;
     }
 
-    // Isi kolom pengaturan, kecuali yang sedang diubah pengguna
     function setField(id, value) {
       const el = document.getElementById(id);
       if (el && !el.dataset.dirty && el !== document.activeElement) el.value = value;
@@ -1565,19 +1554,16 @@ Kecamatan Bumiayu</p>
       document.querySelectorAll('[data-dirty]').forEach((el) => delete el.dataset.dirty);
     }
 
-    // Tanggal menurut jam HP (bukan UTC)
     function todayLocal() {
       const d = new Date();
       return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     }
 
-    // Agar gambar dari Google Drive bisa tampil
     function driveImg(url) {
       const m = String(url || '').match(/drive\.google\.com\/(?:uc\?(?:[^#]*&)?id=|file\/d\/)([\w-]+)/);
       return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : String(url || '');
     }
 
-    // Aplikasi APK (WebView) umumnya tidak bisa mencetak
     function safePrint() {
       if (/; wv\)/.test(navigator.userAgent)) {
         alert('Cetak / simpan PDF tidak didukung di aplikasi APK ini. Silakan buka Rumah Kartini lewat Google Chrome.');
@@ -1602,15 +1588,15 @@ Kecamatan Bumiayu</p>
     }
 
     function fileTooBig(file) {
-      if (file && file.size >= 4500000) {
-        alert('File terlalu besar (maksimal 4,5 MB). Unggah ke Google Drive lalu tempel tautannya.');
+      if (file && file.size >= 3800000) {
+        alert('File terlalu besar (maksimal ~3,8 MB untuk unggahan langsung). Unggah ke Google Drive lalu tempel tautannya.');
         return true;
       }
       return false;
     }
 
     window.addEventListener('unhandledrejection', () => {
-      alert('Gagal terhubung ke server. Periksa internet lalu coba lagi.');
+      // Ditangani per panggilan agar tidak memunculkan alert ganda
     });
 
     function parseLatLngFromMapsText(raw) {
@@ -1657,31 +1643,33 @@ Kecamatan Bumiayu</p>
 
       const radius = Math.max(10, Number(radiusMeters) || 250);
 
-      if (!adminMap) {
-        adminMap = L.map('adminGpsMap').setView([lat, lng], 17);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19,
-          attribution: '&copy; OpenStreetMap'
-        }).addTo(adminMap);
+      try {
+        if (!adminMap) {
+          adminMap = L.map('adminGpsMap').setView([lat, lng], 17);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+          }).addTo(adminMap);
 
-        adminMarker = L.marker([lat, lng], { draggable: true }).addTo(adminMap);
-        adminCircle = L.circle([lat, lng], { radius }).addTo(adminMap);
+          adminMarker = L.marker([lat, lng], { draggable: true }).addTo(adminMap);
+          adminCircle = L.circle([lat, lng], { radius }).addTo(adminMap);
 
-        adminMarker.on('dragend', () => {
-          const pos = adminMarker.getLatLng();
-          setCoordInputs(pos.lat, pos.lng, false);
-        });
+          adminMarker.on('dragend', () => {
+            const pos = adminMarker.getLatLng();
+            setCoordInputs(pos.lat, pos.lng, false);
+          });
 
-        adminMap.on('click', (e) => {
-          setCoordInputs(e.latlng.lat, e.latlng.lng, true);
-        });
-      } else {
-        adminMap.setView([lat, lng], adminMap.getZoom() || 17);
-        adminMarker.setLatLng([lat, lng]);
-        adminCircle.setLatLng([lat, lng]).setRadius(radius);
-      }
+          adminMap.on('click', (e) => {
+            setCoordInputs(e.latlng.lat, e.latlng.lng, true);
+          });
+        } else {
+          adminMap.setView([lat, lng], adminMap.getZoom() || 17);
+          adminMarker.setLatLng([lat, lng]);
+          adminCircle.setLatLng([lat, lng]).setRadius(radius);
+        }
 
-      setTimeout(() => adminMap && adminMap.invalidateSize(), 150);
+        setTimeout(() => adminMap && adminMap.invalidateSize(), 180);
+      } catch (_) {}
     }
 
     function setCoordInputs(lat, lng, recenterMap = true) {
@@ -1798,7 +1786,7 @@ Kecamatan Bumiayu</p>
       } catch (_) {}
     }
 
-    // ===== TOKEN SESI (wajib dikirim ke Code.gs setelah login) =====
+    // ===== TOKEN SESI =====
     const TOKEN_KEY = 'rumah_kartini_token_v1';
     let sessionToken = '';
     try { sessionToken = localStorage.getItem(TOKEN_KEY) || ''; } catch (_) {}
@@ -1811,12 +1799,19 @@ Kecamatan Bumiayu</p>
       } catch (_) {}
     }
 
-    // Simpan token pada data sidik jari akun yang sedang masuk
     function linkTokenToPasskey() {
       if (!state.user || !sessionToken) return;
       getSavedPasskeys()
         .filter((x) => x.nama_akun === state.user.nama_akun)
         .forEach((x) => savePasskeyRecord(Object.assign({}, x, { token: sessionToken })));
+    }
+
+    function clearTokenFromPasskeysForCurrentUser() {
+      if (!state.user) return;
+      const updated = getSavedPasskeys().map((x) =>
+        x.nama_akun === state.user.nama_akun ? Object.assign({}, x, { token: '' }) : x
+      );
+      localStorage.setItem(PASSKEY_STORAGE_KEY, JSON.stringify(updated));
     }
 
     async function apiGet(action, extraQuery = '') {
@@ -1826,19 +1821,26 @@ Kecamatan Bumiayu</p>
     }
 
     async function apiPost(payload) {
-      const merged = Object.assign({ token: sessionToken }, getActorIdentityPayload_(), payload);
-      const res = await fetch(GAS_WEB_APP_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(merged)
-      });
-      const result = await res.json();
+      const merged = Object.assign({ token: sessionToken }, payload);
+      let result;
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(merged)
+        });
+        result = await res.json();
+      } catch (err) {
+        return { status: 'error', message: 'Koneksi ke server terputus. Coba lagi.', networkError: true };
+      }
+
       if (String(result.message || '').includes('permissionType')) {
         result.message = 'Server masih memakai Code.gs lama. Tempel Code.gs baru lalu Deploy dengan New version.';
       }
       if (state.user && String(result.message || '').startsWith('Sesi berakhir')) {
         setToken('');
-        handleLogout();
+        clearTokenFromPasskeysForCurrentUser();
+        handleLogout(false);
         showAuthAlert(result.message);
       }
       return result;
@@ -1978,17 +1980,21 @@ Kecamatan Bumiayu</p>
       localStorage.setItem(PASSKEY_STORAGE_KEY, JSON.stringify(list));
     }
 
-    // APK tertentu menolak sidik jari web ("RP ID cannot be validated")
     function isBiometricBlocked(err) {
       return /RP ID|relying party/i.test(String(err?.message || '')) ||
         ['NotSupportedError', 'SecurityError'].includes(err?.name);
     }
     const BIOMETRIC_HELP = 'Aplikasi APK ini tidak mendukung sidik jari web. Presensi tetap bisa dikirim (tercatat "tanpa sidik jari"). Untuk sidik jari, buka Rumah Kartini lewat Google Chrome.';
 
-    // Coba saja di mana pun; kalau APK menolak, ditangani saat error
     async function biometricSupported() {
       try { if (localStorage.getItem('rk_no_fingerprint')) return false; } catch (_) {}
-      return Boolean(window.PublicKeyCredential && navigator.credentials);
+      if (/; wv\)/.test(navigator.userAgent)) return false;
+      if (!window.PublicKeyCredential || !navigator.credentials) return false;
+      try {
+        return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+      } catch (_) {
+        return false;
+      }
     }
 
     async function createPasskey() {
@@ -2038,7 +2044,7 @@ Kecamatan Bumiayu</p>
       if (!state.user) return;
       try { localStorage.removeItem('rk_no_fingerprint'); } catch (_) {}
       if (!(await biometricSupported())) {
-        alert('Sidik jari web tidak tersedia di aplikasi/browser ini (WebAuthn tidak ada).');
+        alert(BIOMETRIC_HELP);
         return;
       }
       try {
@@ -2046,7 +2052,7 @@ Kecamatan Bumiayu</p>
       } catch (err) {
         if (isBiometricBlocked(err)) {
           try { localStorage.setItem('rk_no_fingerprint', '1'); } catch (_) {}
-          alert(BIOMETRIC_HELP + '\n\nRincian: ' + err.name + ' - ' + err.message);
+          alert(BIOMETRIC_HELP);
         } else {
           alert('Gagal mengaktifkan sidik jari HP: ' + (err.message || err));
         }
@@ -2132,8 +2138,17 @@ Kecamatan Bumiayu</p>
       }
     }
 
-    function handleLogout() {
-      setToken(''); // sidik jari menyimpan salinan tokennya sendiri
+    function handleLogout(notifyServer = true) {
+      const oldToken = sessionToken;
+      if (notifyServer && oldToken) {
+        fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'logout', token: oldToken })
+        }).catch(() => {});
+      }
+      clearTokenFromPasskeysForCurrentUser();
+      setToken('');
       state.user = null;
       state.uploadedKtaPhotoDataUrl = '';
       ['memberCertNama', 'memberCertNip', 'memberCertSekolah', 'attNama', 'attNip', 'attSekolah', 'loginPassword']
@@ -2203,7 +2218,6 @@ Kecamatan Bumiayu</p>
       });
     }
 
-    // Perkecil gambar agar unggahan cepat dan tidak gagal
     async function shrinkImage(file, max, type) {
       const src = await readFileAsDataUrl(file);
       return new Promise((resolve, reject) => {
@@ -2395,6 +2409,7 @@ Kecamatan Bumiayu</p>
     }
 
     async function refreshFromServer() {
+      if (document.hidden || !state.user) return;
       try {
         const res = await apiPost({ action: 'getBootstrap' });
         if (res.status === 'ok' && res.data && state.user) {
@@ -2478,7 +2493,6 @@ Kecamatan Bumiayu</p>
       ['cfgSekNama', 'sekretaris_nama'], ['cfgSekNip', 'sekretaris_nip'], ['cfgSekJabatan', 'sekretaris_jabatan']
     ];
 
-    // Ketua di kiri, stempel di tengah, sekretaris di kanan
     function signatureBlockHtml() {
       const st = state.settings;
       const pic = (url, h) => url ? `<img src="${escapeHtml(driveImg(url))}" alt="" style="height:${h}px;margin:0 auto;display:block;object-fit:contain">` : '';
@@ -2707,7 +2721,6 @@ Kecamatan Bumiayu</p>
       renderKtaModal();
     }
 
-    // Di APK, tab baru sering tidak terbuka, jadi buka di layar yang sama
     function openExternal(url) {
       if (/; wv\)/.test(navigator.userAgent)) location.href = url;
       else window.open(url, '_blank', 'noopener');
@@ -2815,8 +2828,7 @@ Kecamatan Bumiayu</p>
         title: nextTitle.trim() || target.title,
         event_date: nextDate.trim(),
         pdf_url: nextPdfUrl.trim(),
-        message: nextMessage.trim(),
-        updated_by: state.user?.nama_asli || 'Super Admin'
+        message: nextMessage.trim()
       };
 
       const res = await apiPost(updatedPayload);
@@ -2878,7 +2890,7 @@ Kecamatan Bumiayu</p>
       playAlertChime(title);
       const dateStr = document.getElementById('invDate').value.trim();
       const text = encodeURIComponent(`*KKG R.A. Kartini SEKBIN 1 Kecamatan Bumiayu*\n${title}${dateStr ? '\nWaktu: ' + dateStr : ''}`);
-      window.open(`https://wa.me/?text=${text}`, '_blank');
+      openExternal(`https://wa.me/?text=${text}`);
     }
 
     async function handlePublishInvitationSubmit(e) {
@@ -2905,8 +2917,7 @@ Kecamatan Bumiayu</p>
         pdf_url: pdfUrl,
         pdf_base64: pdfBase64,
         pdf_filename: pdfFilename,
-        message: document.getElementById('invMessage').value.trim(),
-        created_by: state.user.nama_asli || 'Super Admin'
+        message: document.getElementById('invMessage').value.trim()
       };
       const res = await apiPost(payload);
       if (res.status === 'ok') {
@@ -3077,6 +3088,7 @@ Kecamatan Bumiayu</p>
     function handleCertTemplateUpload(input) {
       if (!input.files || !input.files[0]) return;
       const file = input.files[0];
+      if (fileTooBig(file)) { input.value = ''; return; }
       state.uploadedTemplateFileName = file.name;
       state.uploadedTemplateMime = file.type || 'image/png';
       const reader = new FileReader();
@@ -3177,8 +3189,7 @@ Kecamatan Bumiayu</p>
         event_date: eventDate,
         template_mode: templateMode,
         template_url: templateUrl,
-        recipients,
-        issued_by: state.user.nama_asli || 'Super Admin'
+        recipients
       };
 
       if (state.uploadedTemplateDataUrl && !templateUrl) {
@@ -3229,8 +3240,7 @@ Kecamatan Bumiayu</p>
         title,
         pdf_url: pdfUrl,
         pdf_base64: pdfBase64,
-        pdf_filename: pdfFilename,
-        updated_by: state.user.nama_asli || 'Super Admin'
+        pdf_filename: pdfFilename
       };
 
       const res = await apiPost(payload);
@@ -3290,9 +3300,9 @@ Kecamatan Bumiayu</p>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     ${item.pdf_url
-                      ? `<a href="${escapeHtml(item.pdf_url)}" target="_blank" rel="noopener" download
+                      ? `<a href="${escapeHtml(item.pdf_url)}" target="_blank" rel="noopener"
                           class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white font-semibold">
-                          Download
+                          Buka / Unduh
                         </a>`
                       : `<span class="text-[11px] text-slate-400">Belum ada file</span>`
                     }
@@ -3401,7 +3411,7 @@ Kecamatan Bumiayu</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             ${w.file_url
-              ? `<a href="${escapeHtml(w.file_url)}" target="_blank" rel="noopener" download="${escapeHtml(w.file_name || w.title || 'karya')}"
+              ? `<a href="${escapeHtml(w.file_url)}" target="_blank" rel="noopener"
                   class="px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white font-semibold">
                   Unduh
                 </a>`
@@ -3435,8 +3445,7 @@ Kecamatan Bumiayu</p>
         school_name: schoolName,
         tx_type: txType,
         amount,
-        notes,
-        updated_by: state.user.nama_asli || 'Super Admin'
+        notes
       });
       if (res.status === 'ok' && Array.isArray(res.savings)) {
         state.savings = res.savings;
@@ -3502,8 +3511,7 @@ Kecamatan Bumiayu</p>
         tx_type: document.getElementById('finType').value,
         category: (document.getElementById('finCategory')?.value || 'Kas KKG').trim(),
         amount: Number(document.getElementById('finAmount').value),
-        description: document.getElementById('finDesc').value.trim(),
-        created_by: state.user.nama_asli || 'Super Admin'
+        description: document.getElementById('finDesc').value.trim()
       };
       const res = await apiPost(payload);
       if (res.status === 'ok') {
@@ -3577,8 +3585,7 @@ Kecamatan Bumiayu</p>
         handle: document.getElementById('socHandle').value.trim(),
         url: document.getElementById('socUrl').value.trim(),
         description: document.getElementById('socDesc').value.trim(),
-        is_active: true,
-        updated_by: state.user.nama_asli || 'Super Admin'
+        is_active: true
       };
       const res = await apiPost(payload);
       if (res.status === 'ok') {
@@ -3619,13 +3626,12 @@ Kecamatan Bumiayu</p>
       return new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, options));
     }
 
-    // Coba GPS akurat dulu, lalu lokasi jaringan bila terlalu lama
     async function readLocation() {
       if (!navigator.geolocation) return null;
       try {
         return await getPosition({ enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
       } catch (err) {
-        if (err.code === 1) return null; // izin ditolak
+        if (err.code === 1) return null;
         try {
           return await getPosition({ enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
         } catch (_) {
@@ -3654,7 +3660,7 @@ Kecamatan Bumiayu</p>
           } catch (err) {
             if (isBiometricBlocked(err)) {
               try { localStorage.setItem('rk_no_fingerprint', '1'); } catch (_) {}
-            } else if (!(/; wv\)/.test(navigator.userAgent) && confirm('Sidik jari gagal (' + err.name + '). Kirim presensi TANPA sidik jari?'))) {
+            } else {
               alert('Verifikasi sidik jari dibatalkan atau gagal. Coba lagi, atau tekan "Aktifkan Sidik Jari HP" untuk mendaftar ulang.');
               return;
             }
@@ -3769,11 +3775,12 @@ Kecamatan Bumiayu</p>
     async function downloadOfficialAttendanceSheet() {
       const btn = document.getElementById('downloadAttendanceSheetBtn');
       const tanggal = document.getElementById('filterAttendanceDate').value || todayLocal();
+      const activity_name = document.getElementById('attActivity')?.value.trim() || '';
       document.getElementById('attendancePdfLink')?.remove();
       btn.disabled = true;
       btn.textContent = 'Membuat PDF...';
       try {
-        const res = await apiPost({ action: 'cetakPresensi', tanggal });
+        const res = await apiPost({ action: 'cetakPresensi', tanggal, activity_name });
         if (res.status === 'ok' && res.url) {
           const link = document.createElement('a');
           link.id = 'attendancePdfLink';
@@ -3802,8 +3809,7 @@ Kecamatan Bumiayu</p>
         presensi_open: document.getElementById('cfgPresensiOpen').value,
         gps_lat: String(state.settings?.gps_lat || ''),
         gps_lng: String(state.settings?.gps_lng || ''),
-        gps_radius_meters: document.getElementById('cfgGpsRadius').value.trim(),
-        updated_by: state.user.nama_asli || 'Super Admin'
+        gps_radius_meters: document.getElementById('cfgGpsRadius').value.trim()
       };
       const res = await apiPost(payload);
       if (res.status === 'ok') {
@@ -3842,13 +3848,23 @@ Kecamatan Bumiayu</p>
           document.getElementById('authAlert').classList.add('hidden');
           enterPortal();
         } else {
-          if (String(res.message || '').startsWith('Sesi berakhir')) setToken('');
-          showAuthAlert(res.message || 'Gagal memulihkan sesi.');
+          if (String(res.message || '').startsWith('Sesi berakhir')) {
+            setToken('');
+            showAuthAlert(res.message);
+          } else {
+            document.getElementById('authAlert').classList.add('hidden');
+          }
         }
       } catch (_) {
         showAuthAlert('Tidak ada koneksi. Sesi dipulihkan otomatis saat internet kembali.');
         window.addEventListener('online', resumeSession, { once: true });
       }
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
 
     (async function initApp() {
@@ -3866,8 +3882,8 @@ Kecamatan Bumiayu</p>
 
       if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('GANTI_DENGAN_URL_WEB_APP_ANDA')) return;
       setInterval(() => {
-        if (state.user) refreshFromServer();
-      }, 30000);
+        if (state.user && !document.hidden) refreshFromServer();
+      }, 120000);
       await resumeSession();
     })();
   </script>
